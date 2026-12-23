@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuthGenix // Premium Tool Engine</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%233b82f6'><path d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/otpauth/9.2.2/otpauth.umd.min.js"></script>
+    <style>
+        /* ── THEMES ── */
+        :root, .theme-light {
+            --bg-base: linear-gradient(150deg, #fdf4ff 0%, #ede9fe 40%, #e0f2fe 100%);
+            --card-bg: rgba(255,255,255,0.88);
+            --card-border: rgba(139,92,246,0.18);
+            --text-main: #1e1b4b;
+            --text-muted: #6b7280;
+            --primary: #8b5cf6;
+            --primary-hover: #7c3aed;
+            --primary-soft: rgba(139,92,246,0.13);
+            --input-bg: rgba(255,255,255,0.95);
+            --shadow: 0 20px 60px -15px rgba(139,92,246,0.2);
+            --danger: #f43f5e;
+            --success: #10b981;
+        }
+
+        .theme-ocean {
+            --bg-base: radial-gradient(ellipse at 20% 50%, #0c4a6e 0%, #020617 45%, #0f172a 100%);
+            --card-bg: rgba(15,23,42,0.8);
+            --card-border: rgba(45,212,191,0.2);
+            --text-main: #f0fdfa;
+            --text-muted: #5eead4;
+            --primary: #2dd4bf;
+            --primary-hover: #14b816;
+            --primary-soft: rgba(45,212,191,0.14);
+            --input-bg: rgba(2,6,23,0.75);
+            --shadow: 0 25px 60px -10px rgba(0,0,0,0.65);
+        }
+
+        .theme-cyber {
+            --bg-base: radial-gradient(ellipse at 80% 20%, #3b0764 0%, #0c0a09 40%, #1c1917 100%);
+            --card-bg: rgba(28,25,23,0.82);
+            --card-border: rgba(250,204,21,0.2);
+            --text-main: #fefce8;
+            --text-muted: #fde047;
+            --primary: #facc15;
+            --primary-hover: #eab308;
+            --primary-soft: rgba(250,204,21,0.14);
+            --input-bg: rgba(12,10,9,0.8);
+            --shadow: 0 25px 60px -10px rgba(0,0,0,0.7);
+        }
+
+        .theme-ios {
+            --bg-base: linear-gradient(180deg, #000 0%, #111 50%, #1a1a1c 100%);
+            --card-bg: rgba(22,22,24,0.9);
+            --card-border: rgba(255,255,255,0.08);
+            --text-main: #f5f5f7;
+            --text-muted: rgba(235,235,245,0.5);
+            --primary: #30d158;
+            --primary-hover: #28c84c;
+            --primary-soft: rgba(48,209,88,0.15);
+            --input-bg: rgba(44,44,46,0.8);
+            --shadow: 0 20px 50px rgba(0,0,0,0.8);
+        }
+
+        /* ── RESET ── */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background: var(--bg-base);
+            background-attachment: fixed;
+            color: var(--text-main);
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            display: flex; justify-content: center; align-items: center;
+            min-height: 100vh;
+            transition: background 0.5s ease, color 0.3s ease;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── PRELOADER ── */
+        #preloader {
+            position: fixed; inset: 0; z-index: 9999;
+            background: var(--bg-base);
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            transition: opacity 0.5s, visibility 0.5s;
+            backdrop-filter: blur(16px);
+        }
+        .loader-ring {
+            width: 70px; height: 70px; position: relative;
+            display: flex; justify-content: center; align-items: center;
+        }
+        .loader-ring::after {
+            content: ""; position: absolute; inset: 0;
+            border: 2.5px solid transparent;
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 0.85s linear infinite;
+        }
+        .loader-logo {
+            width: 26px; height: 26px;
+            stroke: var(--primary); stroke-width: 2.5;
+            fill: none; stroke-linecap: round; stroke-linejoin: round;
+            animation: pulse 1.6s ease-in-out infinite alternate;
+        }
+        .loader-text {
+            margin-top: 18px; font-size: 11px; font-weight: 700;
+            letter-spacing: 4px; text-transform: uppercase;
+            color: var(--text-main); opacity: 0.6;
+            animation: blink 1.4s ease-in-out infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        @keyframes pulse {
+            from { filter: drop-shadow(0 0 3px var(--primary)); transform: scale(0.9); }
+            to   { filter: drop-shadow(0 0 14px var(--primary)); transform: scale(1.12); }
+        }
+        @keyframes blink { 0%,100%{opacity:.3} 50%{opacity:.85} }
+
+        /* ── SHELL ── */
+        .app-wrapper {
+            width: 100%; display: flex;
+            justify-content: center; align-items: center;
+            padding: 12px;
+        }
+        .app-container {
+            background: var(--card-bg);
+            backdrop-filter: blur(24px) saturate(1.5);
+            -webkit-backdrop-filter: blur(24px) saturate(1.5);
+            border: 1.5px solid var(--card-border);
+            width: 100%; max-width: 400px;
+            min-height: 540px; max-height: 96vh;
+            border-radius: 24px;
+            box-shadow: var(--shadow);
+            display: flex; flex-direction: column;
+            overflow: hidden; position: relative;
+            transition: all 0.35s ease;
+        }
+
+        /* ── HEADER ── */
+        .header {
+            padding: 16px 18px 4px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .logo-container { display: flex; align-items: center; gap: 9px; }
+        .logo-icon {
+            width: 22px; height: 22px;
+            stroke: var(--primary); stroke-width: 2.5;
+            fill: none; stroke-linecap: round; stroke-linejoin: round;
+            filter: drop-shadow(0 0 6px var(--primary));
+        }
+        .header h2 {
+            font-size: 15.5px; font-weight: 700;
+            letter-spacing: -0.3px; color: var(--text-main);
+        }
+        .header-icons { display: flex; gap: 6px; }
+        .theme-btn {
+            width: 36px; height: 36px;
+            border-radius: 50%;
+            background: var(--input-bg);
+            border: 1.5px solid var(--card-border);
+            cursor: pointer; color: var(--text-main);
+            display: flex; justify-content: center; align-items: center;
+            font-size: 14px;
+            transition: all 0.25s ease;
+        }
+        .theme-btn:hover {
+            background: var(--primary-soft);
+            border-color: var(--primary);
+            transform: scale(1.1) rotate(12deg);
+        }
+
+        /* ── CONTENT ── */
+        .content {
+            padding: 10px 16px 16px;
+            flex-grow: 1; overflow-y: auto;
+            scrollbar-width: none;
+        }
+        .content::-webkit-scrollbar { display: none; }
+
+        h3 {
+            font-size: 13px; font-weight: 650;
+            margin-bottom: 4px; color: var(--text-main);
+        }
+        p.desc {
+            font-size: 11.5px; color: var(--text-muted);
+            margin-bottom: 13px; line-height: 1.5; opacity: 0.85;
+        }
+
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px; }
+
+        /* ── BUTTONS ── */
+        .btn {
+            background: var(--input-bg);
+            color: var(--text-main);
+            border: 1.5px solid var(--card-border);
+            padding: 12.5px 10px;
+            border-radius: 50px;
+            font-size: 12px; font-weight: 600;
+            cursor: pointer; width: 100%;
+            transition: all 0.25s ease;
+            letter-spacing: -0.1px;
+        }
+        .btn:hover {
+            background: var(--primary-soft);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px -4px color-mix(in srgb, var(--primary) 30%, transparent);
+        }
+        .btn:active { transform: scale(0.96); }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #0a0a0a !important;
+            border: none; font-weight: 700;
+            box-shadow: 0 6px 20px -4px color-mix(in srgb, var(--primary) 50%, transparent);
+        }
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            filter: brightness(1.1);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 28px -4px color-mix(in srgb, var(--primary) 55%, transparent);
+        }
+
+        /* ── INPUTS ── */
+        .input-group { margin-bottom: 10px; }
+        .input-box {
+            width: 100%;
+            padding: 12.5px 14px;
+            border: 1.5px solid var(--card-border);
+            background: var(--input-bg);
+            color: var(--text-main);
+            border-radius: 14px;
+            font-size: 12.5px;
+            outline: none;
+            transition: all 0.25s ease;
+            font-family: inherit;
+        }
+        .input-box:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-soft);
+        }
+        .input-box::placeholder { color: var(--text-muted); opacity: 0.6; }
+        textarea.input-box { min-height: 85px; resize: vertical; line-height: 1.45; }
+
+        /* ── SWITCH ── */
+        .switch { position: relative; display: inline-block; width: 38px; height: 20px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider {
+            position: absolute; cursor: pointer; inset: 0;
+            background: rgba(128,128,128,0.2);
+            border: 1px solid var(--card-border);
+            border-radius: 20px; transition: .3s;
+        }
+        .slider:before {
+            position: absolute; content: "";
+            height: 14px; width: 14px; left: 2px; bottom: 2px;
+            background: var(--text-main);
+            border-radius: 50%; transition: .3s;
+        }
+        input:checked + .slider { background: var(--primary); border-color: var(--primary); }
+        input:checked + .slider:before { transform: translateX(18px); background: #fff; }
+
+        /* ── CARDS ── */
+        .data-card {
+            background: var(--input-bg);
+            border: 1.5px solid var(--card-border);
+            padding: 14px;
+            border-radius: 16px;
+            margin-bottom: 12px;
+            transition: border-color 0.25s;
+        }
+        .data-card:hover { border-color: color-mix(in srgb, var(--primary) 40%, var(--card-border)); }
+
+        .clickable-data {
+            color: var(--primary); font-weight: 600;
+            cursor: pointer; padding: 10px 12px;
+            background: var(--card-bg);
+            border: 1.5px solid var(--card-border);
+            border-radius: 12px;
+            transition: all 0.2s ease;
+            display: inline-block; margin: 2px;
+            font-size: 12.5px;
+        }
+        .clickable-data:hover {
+            border-color: var(--primary);
+            background: var(--primary-soft);
+            transform: scale(1.02);
+        }
+
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--card-border), transparent);
+            margin: 14px 0;
+        }
+
+        /* ── 2FA TIMER BADGE ── */
+        .totp-timer-badge {
+            font-size: 10px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 50px;
+            background: var(--primary-soft);
+            color: var(--primary);
+            border: 1px solid var(--card-border);
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .totp-timer-badge.expiring {
+            color: var(--danger);
+            background: rgba(244, 63, 94, 0.12);
+            border-color: rgba(244, 63, 94, 0.35);
+        }
+
+        /* ── FOOTER ── */
+        .footer {
+            text-align: center; padding: 12px;
+            font-size: 10px; color: var(--text-muted);
+            border-top: 1px solid var(--card-border);
+            letter-spacing: 0.5px;
+        }
+
+        /* ── TOAST ── */
+        #toast {
+            visibility: hidden; min-width: 160px;
+            background: var(--text-main); color: var(--card-bg);
+            text-align: center; border-radius: 50px;
+            padding: 11px 20px; position: fixed; z-index: 100;
+            bottom: 28px; left: 50%;
+            transform: translate(-50%, 24px);
+            font-size: 12px; font-weight: 600;
+            opacity: 0;
+            transition: 0.35s cubic-bezier(0.34, 1.5, 0.64, 1);
+            box-shadow: 0 12px 32px rgba(0,0,0,0.3);
+        }
+        #toast.show {
+            visibility: visible; opacity: 1;
+            transform: translate(-50%, 0);
+        }
+
+        .fade-in { animation: fadeIn 0.35s cubic-bezier(0.16,1,0.3,1) forwards; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        #olfOutput {
+            background: var(--card-bg) !important;
+            border-radius: 12px !important;
+            border: 1.5px solid var(--card-border) !important;
+        }
+    </style>
+</head>
+<body class="theme-ocean">
+
+<div id="preloader">
+    <div class="loader-ring">
+        <svg class="loader-logo" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
+    </div>
+    <div class="loader-text">AuthGenix</div>
+</div>
+
+<div class="app-wrapper" id="mainAppWrapper">
+    <div class="app-container">
+        <div class="header">
+            <div class="logo-container">
+                <svg class="logo-icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
+                <h2 id="page-title"></h2>
+            </div>
+            <div class="header-icons">
+                <button class="theme-btn" onclick="showMainMenu()" title="Home">🏠</button>
+                <button class="theme-btn" onclick="cycleTheme()" id="themeIcon" title="Change Theme">🌊</button>
+            </div>
+        </div>
+        
+        <div class="content fade-in" id="app-content"></div>
+
+        <div class="footer">
+            <div style="font-weight: 600; letter-spacing: 0.5px;">
+                AuthGenix // Secure Hub
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="toast">✅ Copied</div>
+
+<script>
+    // ── SEED POOLS FOR RANDOM NAME & MATCHING USERNAME GENERATION ──
+    const seedPools = {
+        bd: {
+            male: [
+                "Tanvir", "Rakib", "Sajid", "Fahim", "Naim", "Arif", "Zahid", "Mahmud", "Shakil", "Rohan",
+                "Mehedi", "Tarek", "Imran", "Sabbir", "Ashik", "Rayhan", "Nadim", "Farhan", "Tamim", "Arafat",
+                "Rifat", "Siam", "Abir", "Nayeem", "Hasib", "Jubayer", "Maruf", "Nasim", "Shuvo", "Tawsif",
+                "Mushfiq", "Taskin", "Litton", "Soumya", "Najmul", "Afif", "Taijul", "Rubel", "Anamul", "Imrul",
+                "Nafees", "Alok", "Tapash", "Aftab", "Naeem", "Shafiul", "Nazmul", "Nasir", "Sohag", "Mithun",
+                "Nurul", "Mahedi", "Naimur", "Ariful", "Abu", "Khaled", "Yasir", "Shadman", "Zakir", "Towhid",
+                "Tanzid", "Parvez", "Shamim", "Rishad", "Tanzim", "Nahid", "Jaker", "Salman", "Adnan", "Sadman",
+                "Tahmid", "Ishfaq", "Abrar", "Ahnaf", "Daiyan", "Zayan", "Ayman", "Safwan", "Redwan", "Ridwan",
+                "Arman", "Kamran", "Irfan", "Zishan", "Rashed", "Faisal", "Sohel", "Jihad", "Shanto", "hridoy"
+            ],
+            female: [
+                "Nusrat", "Sadia", "Tasnim", "Farzana", "Mim", "Sumaiya", "Jannat", "Tanjina", "Samia", "Lamia",
+                "Mahiya", "Anika", "Nadia", "Raisa", "Maliha", "Humaira", "Sanjida", "Afia", "Tahmina", "Sharmin",
+                "Faria", "Sabrina", "Laboni", "Nabila", "Ishrat", "Tania", "Rupa", "Puja", "Promi", "Mithila",
+                "Tanjin", "Safa", "Sabila", "Tasnuba", "Arin", "Pori", "Mahi", "Bidya", "Joya", "Dilara",
+                "Suborna", "Shomi", "Bipasha", "Aupee", "Richi", "Tisha", "Bindu", "Shokh", "Sarika", "Orsha",
+                "Purnima", "Apu", "Bubly", "Keya", "Toma", "Airin", "Nigar", "Salma", "Rumana", "Fargana",
+                "Nahida", "Ritu", "Fahima", "Shamima", "Lata", "Khadija", "Panna", "Sultana", "Rabeya", "Marufa",
+                "Zarin", "Tasnia", "Fabiha", "Maisa", "Samiha", "Nawshin", "Zeba", "Bushra", "Muntaha", "Atiya",
+                "Ayesha", "Fatema", "Mariam", "Halima", "Amina", "Rukaiya", "Sumona", "Nishi", "Tumpa", "Moni"
+            ],
+            last: [
+                "Ahmed", "Hossain", "Islam", "Rahman", "Khan", "Hasan", "Mahmud", "Alam", "Sikder", "Sarkar",
+                "Uddin", "Mia", "Sheikh", "Munshi", "Kabir", "Azad", "Bashar", "Haque", "Karim", "Latif",
+                "Molla", "Mannan", "Rana", "Akter", "Begum", "Khatun", "Sultana", "Parvin", "Nahar", "Jahan",
+                "Mirza", "Dewan", "Gazi", "Kazi", "Syed", "Mir", "Shah", "Roy", "Das", "Saha",
+                "Sen", "Bose", "Dutta", "Mondal", "Biswas", "Halder", "Bari", "Fakir", "ali", "miah"
+            ]
+        },
+        usa: {
+            male: [
+                "Liam", "Noah", "Oliver", "Elijah", "James", "William", "Lucas", "Henry", "Jack", "Levi",
+                "Mateo", "Daniel", "Michael", "Mason", "Ethan", "Logan", "Owen", "Samuel", "Jacob", "Asher",
+                "Aiden", "John", "Joseph", "Wyatt", "David", "Leo", "Luke", "Julian", "Hudson", "Matthew",
+                "Ezra", "Gabriel", "Carter", "Isaac", "Jayden", "Luca", "Anthony", "Dylan", "Lincoln", "Thomas",
+                "Elias", "Josiah", "Charles", "Caleb", "Miles", "Jaxon", "Isaiah", "Andrew", "Joshua", "Nathan",
+                "Nolan", "Adrian", "Eli", "Aaron", "Ryan", "Angel", "Cooper", "Waylon", "Easton", "Kai",
+                "Landon", "Colton", "Roman", "Axel", "Brooks", "Robert", "Ian", "Wesley", "Hunter", "Jordan",
+                "Jose", "Silas", "Parker", "Beau", "Weston", "Austin", "Connor", "Carson", "Xavier", "Cole"
+            ],
+            female: [
+                "Olivia", "Emma", "Amelia", "Sophia", "Ava", "Mia", "Evelyn", "Luna", "Harper", "Camila",
+                "Sofia", "Emily", "Chloe", "Mila", "Violet", "Gianna", "Aria", "Ella", "Avery", "Hazel",
+                "Nora", "Layla", "Lily", "Aurora", "Nova", "Ellie", "Grace", "Isla", "Willow", "Zoe",
+                "Riley", "Stella", "Eliana", "Ivy", "Emilia", "Zoey", "Naomi", "Hannah", "Lucy", "Elena",
+                "Maya", "Leah", "Paisley", "Addison", "Natalie", "Everly", "Delilah", "Kinsley", "Ruby", "Sophie",
+                "Alice", "Claire", "Audrey", "Sadie", "Autumn", "Quinn", "Cora", "Athena", "Hailey", "Aubrey",
+                "Emery", "Anna", "Iris", "Bella", "Eloise", "Skylar", "Jade", "Arianna", "Maria", "Lydia",
+                "Sarah", "Nevaeh", "Ayla", "vera", "rose", "daisy", "haley", "brooke", "paige", "fiona"
+            ],
+            last: [
+                "Smith", "Johnson", "Brown", "Jones", "Garcia", "Miller", "Davis", "Wilson", "Thomas", "Taylor",
+                "Moore", "Jackson", "Martin", "Lee", "Perez", "White", "Harris", "Clark", "Lewis", "Walker",
+                "Young", "Allen", "King", "Wright", "Scott", "Torres", "Nguyen", "Hill", "Flores", "Green",
+                "Adams", "Nelson", "Baker", "Hall", "Rivera", "Mitchell", "Carter", "Roberts", "Gomez", "Evans",
+                "Turner", "Diaz", "Parker", "Cruz", "Edwards", "Collins", "Reyes", "Cook", "Morgan", "Bell"
+            ]
+        },
+        uk: {
+            male: [
+                "Arthur", "George", "Harry", "Charlie", "Leo", "Finley", "Alfie", "Freddie", "Archie", "Theo",
+                "Oscar", "Edward", "Toby", "Jude", "Rory", "Tommy", "Hugo", "Callum", "Reuben", "Louie",
+                "Jasper", "Felix", "Ollie", "Stanley", "Albie", "Angus", "Caleb", "Dylan", "Reggie", "Rupert",
+                "Oakley", "Sonny", "Blake", "Brody", "Jenson", "Harvey", "Alex", "Frankie", "Ronnie", "Ralph",
+                "Milo", "Kian", "Luka", "Elliot", "Ezra", "Rowan", "Chester", "Hector", "Otis", "Leon",
+                "Myles", "Jesse", "Ellis", "Lewis", "Kyle", "Craig", "Ross", "Kieran", "Declan", "Conor",
+                "Sean", "Niall", "Gareth", "Rhys", "Owen", "Lloyd", "Alec", "Fraser", "Hamish", "Gavin"
+            ],
+            female: [
+                "Isla", "Freya", "Willow", "Rosie", "Grace", "Daisy", "Sienna", "Poppy", "Elsie", "Phoebe",
+                "Evie", "Maisie", "Imogen", "Alice", "Ruby", "Millie", "Esme", "Maya", "Bonnie", "Harriet",
+                "Molly", "Bella", "Zara", "Erin", "Mabel", "Robyn", "Holly", "Clara", "Nancy", "Violet",
+                "Amber", "Orla", "Rose", "Darcey", "Lyla", "Iris", "Thea", "Hallie", "Maeve", "Lottie",
+                "Heidi", "Eliza", "Emilia", "Nia", "Ayla", "Katie", "Lauren", "Hannah", "Amy", "Megan",
+                "Gemma", "Hayley", "Jade", "Kelly", "Nicola", "Rachel", "Zoe", "Caitlin", "Fiona", "Georgia"
+            ],
+            last: [
+                "Davies", "Evans", "Walker", "Wright", "Hall", "Green", "Wood", "Bailey", "Cooper", "Ward",
+                "Turner", "Watson", "Morgan", "Bell", "Hunter", "Stewart", "Murray", "Bennett", "Shaw", "Simpson",
+                "Ellis", "Graham", "Chapman", "Palmer", "Knight", "Mason", "Gray", "Hunt", "Powell", "Cox",
+                "Holmes", "Mills", "Barnes", "Pearson", "Lloyd", "Butler", "Russell", "Barker", "Fisher", "Stevens",
+                "Jenkins", "Dixon", "Foster", "Rogers", "Reid", "Price", "Hughes", "Owen", "Ross", "Thomson"
+            ]
+        },
+        fr: {
+            male: [
+                "Gabriel", "Leo", "Raphael", "Louis", "Mael", "Jules", "Adam", "Lucas", "Hugo", "Sacha",
+                "Liam", "Paul", "Ethan", "Nolan", "Timeo", "Aaron", "Gabin", "Enzo", "Victor", "Mathis",
+                "Antoine", "Clement", "Maxime", "Theo", "Romain", "Bastien", "Arthur", "Tiago", "Nael", "Malo",
+                "Eliott", "Marcel", "Noah", "Eden", "Leon", "Gaspard", "Robin", "Charles", "Marius", "Milo",
+                "Martin", "Lyam", "Amir", "Evan", "Simon", "Yanis", "Nino", "Camille", "Nicolas", "Julien",
+                "Pierre", "Thomas", "Benoit", "Vincent", "Jerome", "David", "Olivier", "Laurent", "Patrick", "Michel"
+            ],
+            female: [
+                "Jade", "Louise", "Ambre", "Alba", "Emma", "Rose", "Alice", "Romy", "Anna", "Lina",
+                "Chloe", "Mia", "Lea", "Ines", "Julia", "Iris", "Giulia", "Agathe", "Lou", "Manon",
+                "Camille", "Sarah", "Eva", "Zoe", "Nina", "Jeanne", "Leonie", "Adele", "Alma", "Charlie",
+                "Louna", "Margaux", "Olivia", "Alix", "Elena", "Romane", "Celia", "Anais", "Oceane", "Pauline",
+                "Laura", "Marine", "Julie", "Marion", "Lucie", "Claire", "Amelie", "Audrey", "Celine", "Elodie"
+            ],
+            last: [
+                "Martin", "Bernard", "Thomas", "Petit", "Robert", "Richard", "Durand", "Dubois", "Moreau", "Laurent",
+                "Simon", "Michel", "Leroy", "Roux", "David", "Morel", "Girard", "Bonnet", "Dupont", "Lambert",
+                "Rousseau", "Vincent", "Muller", "Faure", "Andre", "Mercier", "Blanc", "Guerin", "Boyer", "Garnier",
+                "Francois", "Legrand", "Garcia", "Perrin", "Robin", "Clement", "Morin", "Nicolas", "Henry", "Roussel",
+                "Mathieu", "Gautier", "Masson", "Duval", "Denis", "Dumont", "Marie", "Lemaire", "Noel", "Meyer"
+            ]
+        },
+        in: {
+            male: [
+                "Aarav", "Vivaan", "Aditya", "Vihaan", "Arjun", "Sai", "Reyansh", "Ayaan", "Krishna", "Ishaan",
+                "Shaurya", "Atharv", "Advik", "Pranav", "Aaryan", "Dhruv", "Kabir", "Ritvik", "Aarush", "Kian",
+                "Darsh", "Veer", "Rohan", "Rahul", "Karan", "Vikram", "Nikhil", "Rishabh", "Yash", "Harsh",
+                "Ayush", "Tushar", "Gaurav", "Ankit", "Manish", "Saurabh", "Shubham", "Deepak", "Pankaj", "Amit",
+                "Sumit", "Vikas", "Rajesh", "Suresh", "Ramesh", "Mahesh", "Dinesh", "Sanjay", "Ajay", "Vijay",
+                "Manoj", "Vinod", "Ashok", "Anil", "Sunil", "Prakash", "Santosh", "Sachin", "Virat", "Rohit"
+            ],
+            female: [
+                "Saanvi", "Aanya", "Aadhya", "Ananya", "Pari", "Anika", "Navya", "Diya", "Myra", "Sara",
+                "Ira", "Ahana", "Anvi", "Prisha", "Riya", "Aarohi", "Meera", "Pooja", "Neha", "Shreya",
+                "Kavya", "Nisha", "Tanvi", "Sneha", "Kritika", "Divya", "Aditi", "Tanya", "Ishita", "Priya",
+                "Anjali", "Swati", "Komal", "Payal", "Roshni", "Simran", "Muskan", "Khushi", "Palak", "Mansi",
+                "Nikita", "Shruti", "Bhavna", "Garima", "Sakshi", "Shivani", "Sonali", "Rupali", "Deepika", "Alia"
+            ],
+            last: [
+                "Sharma", "Verma", "Gupta", "Bhatia", "Saxena", "Kapoor", "Singh", "Patel", "Reddy", "Nair",
+                "Iyer", "Joshi", "Mehta", "Shah", "Agarwal", "Mishra", "Pandey", "Tiwari", "Chauhan", "Rathore",
+                "Yadav", "Sinha", "Dubey", "Sen", "Bose", "Das", "Roy", "Ghosh", "Datta", "Mitra",
+                "Naidu", "Rao", "Gowda", "Hegde", "Shetty", "Menon", "Pillai", "Kurup", "Gill", "Dhillon",
+                "Sidhu", "Sandhu", "Grewal", "Bajwa", "Cheema", "Brar", "Chawla", "kumar", "verma", "rana"
+            ]
+        },
+        cn: {
+            male: [
+                "Wei", "Hao", "Yi", "Yu", "Jie", "Bo", "Feng", "Lei", "Yang", "Jian",
+                "Ming", "Jun", "Tao", "Peng", "Xiang", "Chao", "Xuan", "Chen", "Liang", "Zhi",
+                "Kai", "Long", "Rui", "Gang", "Bin", "Heng", "Kun", "Sen", "Zhen", "Hong",
+                "Zihan", "Yuxuan", "Haoran", "Zixuan", "Yichen", "Haoyu", "Zimo", "Yinuo", "Yuhang", "Zihao",
+                "Junjie", "Ziang", "Jiahao", "Tianyu", "Zeyu", "Mingze", "Wenbo", "Yubo", "Zhihao", "Junhao"
+            ],
+            female: [
+                "Fang", "Na", "Min", "Jing", "Li", "Qiang", "Yan", "Juan", "Xia", "Xiu",
+                "Ling", "Ying", "Hui", "Mei", "Lan", "Qian", "Xin", "Yun", "Ting", "Yue",
+                "Shan", "Dan", "Rong", "Xue", "Lin", "Ping", "Hong", "Shu", "Wen", "Zhen",
+                "Yinuo", "Yuxuan", "Zihan", "Yutong", "Xinyi", "Zixuan", "Kexin", "Yuhan", "Shihan", "Mengyao",
+                "Chenxi", "Zitong", "Yuxi", "Xiyan", "Ruoxi", "Yuning", "Jiaqi", "Yuqi", "Siqi", "Ziqi"
+            ],
+            last: [
+                "Wang", "Li", "Zhang", "Liu", "Chen", "Yang", "Huang", "Zhao", "Wu", "Zhou",
+                "Xu", "Sun", "Ma", "Zhu", "Hu", "Guo", "He", "Gao", "Lin", "Luo",
+                "Zheng", "Liang", "Xie", "Song", "Tang", "Han", "Feng", "Deng", "Cao", "Peng",
+                "Zeng", "Xiao", "Tian", "Dong", "Yuan", "Pan", "Yu", "Jiang", "Cai", "Du",
+                "Ye", "Cheng", "Su", "Wei", "Lv", "Ding", "Ren", "Shen", "Yao", "Lu"
+            ]
+        }
+    };
+
+    const MAX_USERNAME_LEN = 17; // Matches length of "jihad_hasan_01255" (17 chars max)
+
+    function capitalizeClean(str) {
+        const clean = (str || '').replace(/[^a-zA-Z]/g, '');
+        if (!clean) return "Alex";
+        return clean.charAt(0).toUpperCase() + clean.slice(1).toLowerCase();
+    }
+
+    // Builds username from exact first & last name + 2-digit random number, capped at 17 chars max
+    function buildBoundedUsername(firstName, lastName) {
+        const fClean = firstName.toLowerCase().replace(/[^a-z0-9]/g, '');
+        const lClean = lastName.toLowerCase().replace(/[^a-z0-9]/g, '');
+        const rand2Digit = Math.floor(10 + Math.random() * 90); // Always 2 digits (10-99)
+        const suffix = `_${rand2Digit}`; // 3 chars (e.g. "_48")
+        
+        let base = lClean ? `${fClean}_${lClean}` : fClean;
+        const maxBaseLength = MAX_USERNAME_LEN - suffix.length; // 14 chars max for name part
+        
+        if (base.length > maxBaseLength) {
+            base = base.substring(0, maxBaseLength).replace(/_+$/, '');
+        }
+        return `${base}${suffix}`;
+    }
+
+    // Picks a random Full Name & matching bounded Username (ensuring First+Last fits cleanly)
+    function getRandomIdentity(country, gender) {
+        const pool = seedPools[country] || seedPools.bd;
+        const firstPool = pool[gender] || pool.male;
+        const lastPool = pool.last;
+
+        let f = "Jihad";
+        let l = "Hasan";
+
+        for (let attempt = 0; attempt < 25; attempt++) {
+            const candidateF = capitalizeClean(firstPool[Math.floor(Math.random() * firstPool.length)]);
+            const candidateL = capitalizeClean(lastPool[Math.floor(Math.random() * lastPool.length)]);
+            if ((candidateF.length + 1 + candidateL.length) <= 14) {
+                f = candidateF;
+                l = candidateL;
+                break;
+            }
+        }
+
+        const username = buildBoundedUsername(f, l);
+        return { f, l, username };
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        setTimeout(() => {
+            const preloader = document.getElementById('preloader');
+            if(preloader) {
+                preloader.style.opacity = '0';
+                preloader.style.visibility = 'hidden';
+                setTimeout(() => { preloader.style.display = 'none'; }, 500);
+            }
+        }, 600); 
+    });
+
+    // ── THEME ENGINE ──
+    const themeSequence = ['theme-light', 'theme-ocean', 'theme-cyber', 'theme-ios'];
+    const themeData = {
+        'theme-light': { emoji: '☀️', name: 'Light Theme' },
+        'theme-ocean': { emoji: '🌊', name: 'Ocean Aqua' },
+        'theme-cyber': { emoji: '🚀', name: 'Cyber Neon' },
+        'theme-ios': { emoji: '🍏', name: 'iOS Dark' }
+    };
+
+    let currentTheme = localStorage.getItem('jih4d_theme') || 'theme-ocean';
+    if (!themeSequence.includes(currentTheme)) {
+        currentTheme = 'theme-ocean';
+    }
+    
+    document.body.className = currentTheme;
+    updateThemeIcon(currentTheme);
+
+    function cycleTheme() {
+        let currentIndex = themeSequence.indexOf(currentTheme);
+        let nextIndex = (currentIndex + 1) % themeSequence.length;
+        let newTheme = themeSequence[nextIndex];
+        
+        document.body.className = newTheme;
+        localStorage.setItem('jih4d_theme', newTheme);
+        currentTheme = newTheme;
+        
+        updateThemeIcon(newTheme);
+        showToastMessage(themeData[newTheme].emoji + " " + themeData[newTheme].name + " Applied!");
+    }
+
+    function updateThemeIcon(themeName) {
+        let themeIcon = document.getElementById('themeIcon');
+        if(themeIcon) {
+            themeIcon.innerText = themeData[themeName].emoji;
+        }
+    }
+
+    let autoPasteEnabled = false;
+    let vaultPassword = localStorage.getItem('jih4d_vault_pass') || '';
+
+    // ── ACTIVE 2FA LIVE REFRESH TIMERS ──
+    const active2FATimers = {};
+
+    function clear2FATimer(targetId) {
+        if (active2FATimers[targetId]) {
+            clearInterval(active2FATimers[targetId]);
+            delete active2FATimers[targetId];
+        }
+    }
+
+    function clearAll2FATimers() {
+        Object.keys(active2FATimers).forEach(clear2FATimer);
+    }
+
+    function saveVaultPassword(val) {
+        vaultPassword = val;
+        localStorage.setItem('jih4d_vault_pass', val);
+    }
+
+    function copyText(text, message) {
+        if(text) {
+            navigator.clipboard.writeText(text).then(() => showToastMessage(message || "✅ Copied!"));
+        } else {
+            showToastMessage(message);
+        }
+    }
+
+    function showToastMessage(message) {
+        let toast = document.getElementById("toast");
+        toast.innerText = message;
+        toast.className = "show";
+        setTimeout(() => { 
+            toast.className = toast.className.replace("show", ""); 
+        }, 2000);
+    }
+
+    function toggle2FAMode(checked, manualId, autoId, resultId) {
+        autoPasteEnabled = checked; 
+        clear2FATimer(resultId);
+        document.getElementById(manualId).style.display = checked ? 'none' : 'block';
+        document.getElementById(autoId).style.display = checked ? 'block' : 'none';
+        document.getElementById(resultId).innerHTML = ''; 
+        let inp = document.getElementById(manualId).querySelector('input');
+        if(inp) inp.value = '';
+    }
+
+    function toggleOTPMode(checked, manualId, autoId, resultId) {
+        autoPasteEnabled = checked;
+        document.getElementById(manualId).style.display = checked ? 'none' : 'block';
+        document.getElementById(autoId).style.display = checked ? 'block' : 'none';
+        document.getElementById(resultId).innerHTML = ''; 
+        let inp = document.getElementById(manualId).querySelector('input');
+        if(inp) inp.value = '';
+    }
+
+    function manualProcessOTP(inputId, targetId) {
+        let text = document.getElementById(inputId).value;
+        executeOTPCore(text, targetId, false);
+    }
+
+    function autoPasteProcessOTP(targetId) {
+        navigator.clipboard.readText().then(text => {
+            executeOTPCore(text, targetId, true);
+        }).catch(() => {
+            document.getElementById(targetId).innerHTML = `<div style="color:var(--danger); font-size:11px; text-align:center; padding:8px; border:1px solid var(--danger); border-radius:6px; margin-top:8px;">⚠️ Browser permission denied</div>`;
+        });
+    }
+
+    function executeOTPCore(text, targetId, isAuto) {
+        const resultDiv = document.getElementById(targetId);
+        if (!text.trim()) { resultDiv.innerHTML = ``; return; }
+
+        let match = text.match(/\b\d{3}[\s-]?\d{3,5}\b|\b\d{5,8}\b/);
+        
+        if (match) {
+            let code = match[0].replace(/[\s-]/g, ''); 
+            let pastedTextHTML = isAuto ? `<div style="font-size: 9px; color: var(--text-muted); margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">SMS: ${text}</div>` : '';
+
+            resultDiv.innerHTML = `
+                <div class="clickable-data fade-in" style="width: 100%; text-align: center; border-color: var(--primary); padding: 12px; margin-top: 8px; margin-bottom: 0;" onclick="copyText('${code}', '💬 Code Copied: ${code}')">
+                    ${pastedTextHTML}
+                    <div style="font-size: 20px; font-weight: 700; color: var(--primary); letter-spacing: 3px;">${code}</div>
+                </div>
+            `;
+            if(isAuto) { copyText(code, `💬 Auto Copied: ${code}`); }
+        } else {
+            let displaySecret = text.length > 25 ? text.substring(0, 25) + '...' : text;
+            resultDiv.innerHTML = `
+                <div style="color:var(--danger); font-size:10px; text-align:center; margin-top:8px; padding: 8px; border: 1px dashed var(--danger); border-radius: 8px; background: rgba(239, 68, 68, 0.05);">
+                    <span style="font-weight: 600;">No Code Found:</span> ${displaySecret}
+                </div>
+            `; 
+        }
+    }
+
+    function manualProcessMail(inputId, targetId) {
+        let text = document.getElementById(inputId).value;
+        executeMailCore(text, targetId, false);
+    }
+
+    function autoPasteProcessMail(targetId) {
+        navigator.clipboard.readText().then(text => {
+            executeMailCore(text, targetId, true);
+        }).catch(() => {
+            document.getElementById(targetId).innerHTML = `<div style="color:var(--danger); font-size:11px; text-align:center; padding:8px; border:1px solid var(--danger); border-radius:6px; margin-top:8px;">⚠️ Browser permission denied</div>`;
+        });
+    }
+
+    function executeMailCore(text, targetId, isAuto) {
+        const resultDiv = document.getElementById(targetId);
+        if (!text.trim()) { resultDiv.innerHTML = ``; return; }
+
+        let emails = text.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g);
+        
+        if (emails && emails.length > 0) {
+            let uniqueEmails = [...new Set(emails)];
+            let html = isAuto ? `<div style="font-size: 9px; color: var(--text-muted); margin-bottom: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Text: ${text}</div>` : '';
+
+            uniqueEmails.forEach(email => {
+                html += `
+                    <div class="clickable-data fade-in" style="width: 100%; text-align: center; border-color: var(--primary); padding: 10px; margin-top: 4px; margin-bottom: 4px;" onclick="copyText('${email}', '📧 Mail Copied: ${email}')">
+                        <div style="font-size: 14px; font-weight: 600; color: var(--primary);">${email}</div>
+                    </div>
+                `;
+            });
+            resultDiv.innerHTML = html;
+            if(isAuto) { copyText(uniqueEmails[0], `📧 Auto Copied: ${uniqueEmails[0]}`); }
+        } else {
+            let displaySecret = text.length > 25 ? text.substring(0, 25) + '...' : text;
+            resultDiv.innerHTML = `
+                <div style="color:var(--danger); font-size:10px; text-align:center; margin-top:8px; padding: 8px; border: 1px dashed var(--danger); border-radius: 8px; background: rgba(239, 68, 68, 0.05);">
+                    <span style="font-weight: 600;">No Mail Found:</span> ${displaySecret}
+                </div>
+            `; 
+        }
+    }
+
+    function manualProcess2FA(inputId, targetId) {
+        let secret = document.getElementById(inputId).value.replace(/\s+/g, '').toUpperCase();
+        execute2FACore(secret, targetId, false);
+    }
+
+    function autoPasteProcess2FA(targetId) {
+        navigator.clipboard.readText().then(text => {
+            let secret = text.replace(/\s+/g, '').toUpperCase();
+            execute2FACore(secret, targetId, true);
+        }).catch(() => {
+            clear2FATimer(targetId);
+            document.getElementById(targetId).innerHTML = `<div style="color:var(--danger); font-size:11px; text-align:center; padding:8px; border:1px solid var(--danger); border-radius:6px; margin-top:8px;">⚠️ Browser permission denied</div>`;
+        });
+    }
+
+    // ── LIVE AUTO-UPDATING 2FA ENGINE (UPDATES EVERY SECOND, AUTO-ROTATES CODE EVERY 30s) ──
+    function execute2FACore(secret, targetId, isAuto) {
+        clear2FATimer(targetId);
+        const resultDiv = document.getElementById(targetId);
+        if (!secret) { resultDiv.innerHTML = ``; return; }
+
+        let displaySecret = secret.length > 25 ? secret.substring(0, 25) + '...' : secret;
+
+        try {
+            let totp = new OTPAuth.TOTP({ 
+                algorithm: 'SHA1', 
+                digits: 6, 
+                period: 30, 
+                secret: OTPAuth.Secret.fromBase32(secret) 
+            });
+
+            let lastCode = null;
+            let initialCopyDone = false;
+
+            const renderTick = () => {
+                const container = document.getElementById(targetId);
+                if (!container) {
+                    clear2FATimer(targetId);
+                    return;
+                }
+
+                const code = totp.generate();
+                const remaining = 30 - (Math.floor(Date.now() / 1000) % 30);
+                const expiringClass = remaining <= 5 ? 'expiring' : '';
+                let pastedKeyHTML = isAuto ? `<div style="font-size: 9px; color: var(--text-muted); margin-bottom: 4px;">Key: ${displaySecret}</div>` : '';
+
+                container.innerHTML = `
+                    <div class="clickable-data" style="width: 100%; text-align: center; border-color: var(--primary); padding: 12px; margin-top: 8px; margin-bottom: 0;" onclick="copyText('${code}', '🔑 Token Copied: ${code}')">
+                        ${pastedKeyHTML}
+                        <div style="display: flex; justify-content: center; align-items: center; gap: 10px;">
+                            <div style="font-size: 20px; font-weight: 700; color: var(--primary); letter-spacing: 3px;">${code}</div>
+                            <span class="totp-timer-badge ${expiringClass}">⏱ ${remaining}s</span>
+                        </div>
+                    </div>
+                `;
+
+                if (isAuto && !initialCopyDone) {
+                    initialCopyDone = true;
+                    lastCode = code;
+                    copyText(code, `🔑 Auto Copied: ${code}`);
+                } else if (lastCode && lastCode !== code) {
+                    lastCode = code;
+                } else {
+                    lastCode = code;
+                }
+            };
+
+            renderTick();
+            active2FATimers[targetId] = setInterval(renderTick, 1000);
+        } catch { 
+            resultDiv.innerHTML = `
+                <div style="color:var(--danger); font-size:10px; text-align:center; margin-top:8px; padding: 8px; border: 1px dashed var(--danger); border-radius: 8px; background: rgba(239, 68, 68, 0.05);">
+                    <span style="font-weight: 600;">Invalid Key:</span> ${displaySecret}
+                </div>
+            `; 
+        }
+    }
+
+    function getToggleUI(title, funcName, manualId, autoId, resultId) {
+        return `
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                <div style="font-size: 11px; font-weight: 600; color: var(--text-main); text-transform: uppercase; letter-spacing: 0.5px;">${title}</div>
+                <div style="display: flex; align-items: center; gap: 6px;">
+                    <span style="font-size: 10px; color: var(--text-muted); font-weight: 500;">Auto Paste</span>
+                    <label class="switch" style="transform: scale(0.7); transform-origin: right center; margin: 0;">
+                        <input type="checkbox" onchange="${funcName}(this.checked, '${manualId}', '${autoId}', '${resultId}')" ${autoPasteEnabled ? 'checked' : ''}>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+        `;
+    }
+
+    function toggleBoxLogic(containerId, btnId, boxName, inpId, resId) {
+        let container = document.getElementById(containerId); 
+        let btn = document.getElementById(btnId);
+        
+        if (container.style.display === 'none' || container.style.display === '') { 
+            container.style.display = 'block'; 
+            btn.innerText = `- Remove ${boxName}`; 
+        } else { 
+            container.style.display = 'none'; 
+            btn.innerText = `+ Add ${boxName}`; 
+            clear2FATimer(resId);
+            let inp = document.getElementById(inpId); 
+            if(inp) inp.value = ''; 
+            document.getElementById(resId).innerHTML = ''; 
+        }
+    }
+
+    function toggleFirst2FABox() { toggleBoxLogic('first2FAContainer', 'toggle1st2FABtn', 'Quick 2FA (1) Box', 'secretKeyProfile', 'profile2FAResult'); }
+    function toggleExtra2FABox() { toggleBoxLogic('extra2FAContainer', 'toggle2FABtn', '2nd 2FA Box', 'secretKeyProfile_2', 'profile2FAResult_2'); }
+    function toggleOTPBox() { toggleBoxLogic('otpContainer', 'toggleOTPBtn', 'Quick OTP Box', 'smsTextProfile', 'profileOTPResult'); }
+    function toggleMailBox() { toggleBoxLogic('mailContainer', 'toggleMailBtn', 'Mail Box', 'mailTextProfile', 'profileMailResult'); }
+
+    function getCommonBoxesHTML() {
+        return `
+            <div class="data-card fade-in" id="first2FAContainer" style="display: none; margin-bottom: 5px;">
+                ${getToggleUI('Quick 2FA (1)', 'toggle2FAMode', 'manualProfile2FA', 'autoProfile2FA', 'profile2FAResult')}
+                <div id="manualProfile2FA" style="display: ${autoPasteEnabled ? 'none' : 'block'};">
+                    <input type="text" id="secretKeyProfile" class="input-box" placeholder="PASTE SECRET KEY 1 HERE" oninput="manualProcess2FA('secretKeyProfile', 'profile2FAResult')">
+                </div>
+                <div id="autoProfile2FA" style="display: ${autoPasteEnabled ? 'block' : 'none'};">
+                    <button class="btn btn-primary" onclick="autoPasteProcess2FA('profile2FAResult')">Auto Paste & Decrypt 1</button>
+                </div>
+                <div id="profile2FAResult"></div>
+            </div>
+
+            <div class="data-card fade-in" id="extra2FAContainer" style="display: none; margin-bottom: 5px;">
+                ${getToggleUI('Quick 2FA (2)', 'toggle2FAMode', 'manualProfile2FA_2', 'autoProfile2FA_2', 'profile2FAResult_2')}
+                <div id="manualProfile2FA_2" style="display: ${autoPasteEnabled ? 'none' : 'block'};">
+                    <input type="text" id="secretKeyProfile_2" class="input-box" placeholder="PASTE SECRET KEY 2 HERE" oninput="manualProcess2FA('secretKeyProfile_2', 'profile2FAResult_2')">
+                </div>
+                <div id="autoProfile2FA_2" style="display: ${autoPasteEnabled ? 'block' : 'none'};">
+                    <button class="btn btn-primary" onclick="autoPasteProcess2FA('profile2FAResult_2')">Auto Paste & Decrypt 2</button>
+                </div>
+                <div id="profile2FAResult_2"></div>
+            </div>
+
+            <div class="data-card fade-in" id="otpContainer" style="display: none; margin-bottom: 5px;">
+                ${getToggleUI('Quick OTP', 'toggleOTPMode', 'manualProfileOTP', 'autoProfileOTP', 'profileOTPResult')}
+                <div id="manualProfileOTP" style="display: ${autoPasteEnabled ? 'none' : 'block'};">
+                    <input type="text" id="smsTextProfile" class="input-box" placeholder="PASTE FULL SMS HERE" oninput="manualProcessOTP('smsTextProfile', 'profileOTPResult')">
+                </div>
+                <div id="autoProfileOTP" style="display: ${autoPasteEnabled ? 'block' : 'none'};">
+                    <button class="btn btn-primary" onclick="autoPasteProcessOTP('profileOTPResult')">Auto Paste & Extract</button>
+                </div>
+                <div id="profileOTPResult"></div>
+            </div>
+
+            <div class="data-card fade-in" id="mailContainer" style="display: none; margin-bottom: 5px;">
+                ${getToggleUI('Extract Mail', 'toggleOTPMode', 'manualProfileMail', 'autoProfileMail', 'profileMailResult')}
+                <div id="manualProfileMail" style="display: ${autoPasteEnabled ? 'none' : 'block'};">
+                    <input type="text" id="mailTextProfile" class="input-box" placeholder="PASTE TEXT TO EXTRACT MAIL" oninput="manualProcessMail('mailTextProfile', 'profileMailResult')">
+                </div>
+                <div id="autoProfileMail" style="display: ${autoPasteEnabled ? 'block' : 'none'};">
+                    <button class="btn btn-primary" onclick="autoPasteProcessMail('profileMailResult')">Auto Paste & Extract Mail</button>
+                </div>
+                <div id="profileMailResult"></div>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 4px; margin-bottom: 10px; padding: 0 4px;">
+                <span id="toggle1st2FABtn" onclick="toggleFirst2FABox()" style="color: var(--primary); font-size: 11px; cursor: pointer; font-weight: 600; padding: 4px;">+ Add Quick 2FA (1) Box</span>
+                <span id="toggle2FABtn" onclick="toggleExtra2FABox()" style="color: var(--primary); font-size: 11px; cursor: pointer; font-weight: 600; padding: 4px;">+ Add 2nd 2FA Box</span>
+                <span id="toggleOTPBtn" onclick="toggleOTPBox()" style="color: var(--primary); font-size: 11px; cursor: pointer; font-weight: 600; padding: 4px;">+ Add Quick OTP Box</span>
+                <span id="toggleMailBtn" onclick="toggleMailBox()" style="color: var(--primary); font-size: 11px; cursor: pointer; font-weight: 600; padding: 4px;">+ Add Mail Box</span>
+            </div>
+        `;
+    }
+
+    const countryNames = {'bd': 'Bangladesh', 'usa': 'USA', 'uk': 'UK', 'fr': 'France', 'in': 'India', 'cn': 'China'};
+    const contentDiv = document.getElementById('app-content');
+    
+    function renderView(html, title = '') {
+        clearAll2FATimers();
+        document.getElementById('page-title').innerText = title;
+        contentDiv.classList.remove("fade-in"); 
+        void contentDiv.offsetWidth; 
+        contentDiv.innerHTML = html; 
+        contentDiv.classList.add("fade-in");
+    }
+
+    function showMainMenu() {
+        renderView(`
+            <div class="data-card">
+                <h3 style="font-size: 14px; margin-bottom: 10px;">Vault Configuration</h3>
+                <input type="text" class="input-box" placeholder="Set global password here..." value="${vaultPassword}" oninput="saveVaultPassword(this.value)">
+                <div style="display: flex; justify-content: flex-start; align-items: center; margin-top: 12px; padding: 0 4px;">
+                    <a href="javascript:void(0)" style="color: var(--primary); font-size: 11px; font-weight: 700; text-decoration: none; letter-spacing: 0.5px;">Contact Developer (JIH4D)</a>
+                </div>
+            </div>
+
+            <div class="grid-2" style="margin-top: 16px;">
+                <button class="btn" onclick="showCustomNameView()">Custom Name</button>
+                <button class="btn" onclick="showSmsExtractor()">One-Line Format</button>
+                <button class="btn" onclick="show2FA()">2FA Core</button>
+                <button class="btn" onclick="showPlatformMenu()">Identity</button>
+            </div>
+        `, 'Dashboard');
+    }
+
+    function showCustomNameView() {
+        renderView(`
+            <p class="desc">Enter a custom name to generate matching random 2-digit usernames.</p>
+            
+            <div class="data-card">
+                <input type="text" id="customNameInput" class="input-box" placeholder="Enter Custom Name (e.g., Jihad Hasan)">
+                <button class="btn btn-primary" style="margin-top: 10px;" onclick="generateCustomIdentity()">Generate Username</button>
+            </div>
+
+            <div class="data-card fade-in" style="text-align:center; margin-bottom: 14px; min-height: 40px; display: none;" id="custom-identity-result"></div>
+
+            ${getCommonBoxesHTML()}
+
+            <div style="margin-top: 10px; width: 100%;">
+                <button class="btn" style="width: 100%;" onclick="showMainMenu()">Back to Hub</button>
+            </div>
+        `, 'Custom Name');
+    }
+
+    function generateCustomIdentity() {
+        let inputVal = document.getElementById('customNameInput').value.trim();
+        let resultDiv = document.getElementById('custom-identity-result');
+        
+        if (!inputVal) {
+            return showToastMessage("⚠️ Please enter a name first");
+        }
+
+        let parts = inputVal.split(/\s+/);
+        let fName = parts[0] || '';
+        let lName = parts.slice(1).join('_') || '';
+        let generatedUsername = buildBoundedUsername(fName, lName);
+        
+        let safeInputVal = inputVal.replace(/'/g, "\\'");
+        let resultTextHTML = `
+            <div class="clickable-data fade-in" style="font-size: 16px; width:100%; text-align:center; margin-bottom:8px;" onclick="copyText('${safeInputVal}', '👤 Name Copied!')">${inputVal}</div>
+            <div class="clickable-data fade-in" style="font-size: 15px; width:100%; text-align:center;" onclick="copyText('${generatedUsername}', '📸 Username Copied!')">${generatedUsername}</div>
+        `;
+        
+        let passwordBlockHTML = vaultPassword ? `
+            <div class="divider fade-in" style="margin: 10px 0;"></div>
+            <div class="fade-in" style="font-size:11px; color:var(--text-muted); margin-bottom:6px; font-weight: 500;">Vault Password</div>
+            <div class="clickable-data fade-in" style="font-size: 13px; width:100%; text-align:center;" onclick="copyText('${vaultPassword.replace(/'/g, "\\'")}', '🔑 Password Copied!')">${vaultPassword}</div>
+        ` : '';
+        
+        resultDiv.style.display = 'block'; 
+        resultDiv.innerHTML = resultTextHTML + passwordBlockHTML;
+    }
+
+    function showSmsExtractor() {
+        renderView(`
+            <p class="desc">Username + Password + Cookies → One Line (Google Sheets)</p>
+
+            <div class="data-card">
+                <div class="input-group">
+                    <input type="text" id="olfUsername" class="input-box" placeholder="Username">
+                </div>
+                <div class="input-group" style="display:flex; gap:8px; align-items:center;">
+                    <input type="password" id="olfPassword" class="input-box" placeholder="Saved Password" style="flex:1;">
+                    <button class="btn" style="width:auto; padding:10px 12px; font-size:12px;" onclick="toggleOlfPassword()">👁</button>
+                </div>
+                <div class="input-group">
+                    <textarea id="olfCookies" class="input-box" placeholder="Paste cookies here" style="min-height:90px; resize:vertical; font-family:Consolas,monospace; font-size:12px;"></textarea>
+                </div>
+                <div class="input-group">
+                    <input type="text" id="olfScriptUrl" class="input-box" placeholder="Google Script URL (https://script.google.com/.../exec)">
+                </div>
+
+                <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:4px;">
+                    <button class="btn btn-primary" style="flex:1; min-width:120px;" onclick="olfGenerate()">Generate One-Line</button>
+                    <button class="btn" style="flex:1; min-width:100px;" onclick="olfSavePassword()">Save Pass</button>
+                    <button class="btn" style="flex:1; min-width:100px;" onclick="olfSaveUrl()">Save URL</button>
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;">
+                    <button class="btn" style="flex:1; min-width:100px;" onclick="olfClearPass()">Clear Pass</button>
+                    <button class="btn" style="flex:1; min-width:100px;" onclick="olfCopy()">Copy Output</button>
+                    <button class="btn" style="flex:1; min-width:100px;" onclick="olfDownload()">TXT Download</button>
+                </div>
+
+                <div id="olfStatus" style="font-size:11px; color:var(--primary); margin-top:10px; min-height:16px;"></div>
+
+                <div style="font-size:11px; color:var(--text-muted); margin:12px 0 6px; font-weight:600;">One-line Format (Username|Password|Cookies)</div>
+                <div id="olfOutput" class="clickable-data" style="width:100%; min-height:60px; text-align:left; white-space:pre-wrap; word-break:break-all; font-family:Consolas,monospace; font-size:12px; padding:12px; margin:0;"></div>
+            </div>
+
+            <div style="margin-top: 10px; width: 100%;">
+                <button class="btn" style="width: 100%;" onclick="showMainMenu()">Back to Hub</button>
+            </div>
+        `, 'One-Line Format');
+
+        setTimeout(() => {
+            const savedPass = localStorage.getItem('oneLineFormatterPassword');
+            const savedUrl  = localStorage.getItem('oneLineFormatterScriptUrl');
+            if (savedPass) document.getElementById('olfPassword').value = savedPass;
+            if (savedUrl)  document.getElementById('olfScriptUrl').value = savedUrl;
+            if (savedPass || savedUrl) {
+                const st = document.getElementById('olfStatus');
+                if (st) st.textContent = (savedPass && savedUrl) ? 'Saved password & Script URL loaded.' : (savedPass ? 'Saved password loaded.' : 'Saved Script URL loaded.');
+            }
+        }, 50);
+    }
+
+    // ===== One-Line Formatter helpers =====
+    const OLF_PASS_KEY = "oneLineFormatterPassword";
+    const OLF_URL_KEY  = "oneLineFormatterScriptUrl";
+
+    function olfStatus(msg) {
+        const el = document.getElementById('olfStatus');
+        if (el) el.textContent = msg || '';
+    }
+
+    function toggleOlfPassword() {
+        const inp = document.getElementById('olfPassword');
+        if (inp) inp.type = inp.type === 'password' ? 'text' : 'password';
+    }
+
+    function olfSavePassword() {
+        const p = document.getElementById('olfPassword')?.value || '';
+        if (!p) { olfStatus('Enter a password first.'); return; }
+        try {
+            localStorage.setItem(OLF_PASS_KEY, p);
+            olfStatus('Password saved.');
+        } catch (e) {
+            olfStatus('Cannot save password (storage blocked).');
+        }
+    }
+
+    function olfSaveUrl() {
+        const url = (document.getElementById('olfScriptUrl')?.value || '').trim();
+        if (!url) { olfStatus('Enter Script URL first.'); return; }
+        try {
+            localStorage.setItem(OLF_URL_KEY, url);
+            olfStatus('Script URL saved.');
+        } catch (e) {
+            olfStatus('Cannot save URL (storage blocked).');
+        }
+    }
+
+    function olfClearPass() {
+        try { localStorage.removeItem(OLF_PASS_KEY); } catch (e) {}
+        const inp = document.getElementById('olfPassword');
+        if (inp) inp.value = '';
+        olfStatus('Saved password cleared.');
+    }
+
+    async function olfGenerate() {
+        const u = (document.getElementById('olfUsername')?.value || '').trim();
+        const c = (document.getElementById('olfCookies')?.value || '').trim();
+        let p = document.getElementById('olfPassword')?.value || '';
+        if (!p) {
+            try { p = localStorage.getItem(OLF_PASS_KEY) || ''; } catch (e) {}
+        }
+        let scriptUrl = (document.getElementById('olfScriptUrl')?.value || '').trim();
+        if (!scriptUrl) {
+            try { scriptUrl = localStorage.getItem(OLF_URL_KEY) || ''; } catch (e) {}
+        }
+
+        if (!u || !p || !c) {
+            olfStatus('Username, password এবং cookies—সবগুলো পূরণ করুন.');
+            return;
+        }
+        if (!scriptUrl) {
+            olfStatus('Google Script URL দিন।');
+            return;
+        }
+
+        const oneLine = u + '|' + p + '|' + c;
+        const outEl = document.getElementById('olfOutput');
+        if (outEl) outEl.textContent = oneLine;
+
+        olfStatus('Generating & sending to Google Sheets...');
+        try {
+            await fetch(scriptUrl, {
+                method: 'POST',
+                mode: 'no-cors',
+                redirect: 'follow',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({ oneLine: oneLine })
+            });
+            olfStatus('One-line generated + Google Sheets-এ পাঠানো হয়েছে ✓');
+        } catch (err) {
+            olfStatus('Generated, কিন্তু Sheets-এ পাঠাতে সমস্যা হয়েছে।');
+            console.error(err);
+        }
+    }
+
+    async function olfCopy() {
+        const out = (document.getElementById('olfOutput')?.textContent || '').trim();
+        if (!out) { olfStatus('আগে Generate করুন.'); return; }
+        try {
+            await navigator.clipboard.writeText(out);
+            olfStatus('Output copied.');
+            showToastMessage('✅ Output Copied!');
+        } catch (e) {
+            olfStatus('Copy failed. Output manually copy করুন.');
+        }
+    }
+
+    function olfDownload() {
+        const out = (document.getElementById('olfOutput')?.textContent || '').trim();
+        if (!out) { olfStatus('আগে Generate করুন.'); return; }
+        const blob = new Blob([out + '\n'], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'one-line-format.txt';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        olfStatus('TXT file downloaded.');
+    }
+
+    function show2FA() {
+        renderView(`
+            <p class="desc">Extract security tokens easily (Auto-refreshes every 30s).</p>
+            
+            <div class="data-card">
+                ${getToggleUI('Decrypt Token', 'toggle2FAMode', 'manualMain2FA', 'autoMain2FA', 'totpResult')}
+                <div id="manualMain2FA" style="display: ${autoPasteEnabled ? 'none' : 'block'};">
+                    <input type="text" id="secretKey" class="input-box" placeholder="PASTE SECRET KEY HERE" oninput="manualProcess2FA('secretKey', 'totpResult')">
+                </div>
+                <div id="autoMain2FA" style="display: ${autoPasteEnabled ? 'block' : 'none'};">
+                    <button class="btn btn-primary" onclick="autoPasteProcess2FA('totpResult')">Auto Paste & Decrypt</button>
+                </div>
+                <div id="totpResult"></div>
+            </div>
+
+            <div style="margin-top: 10px; width: 100%;">
+                <button class="btn" style="width: 100%;" onclick="showMainMenu()">Back to Hub</button>
+            </div>
+        `, '2FA Decryptor');
+    }
+
+    let selPlat = '', selCoun = '';
+
+    function showPlatformMenu() {
+        renderView(`
+            <p class="desc">Select target platform.</p>
+            <div class="grid-3">
+                <button class="btn btn-primary" onclick="selectPlatform('fb')">Facebook</button>
+                <button class="btn btn-primary" onclick="selectPlatform('ig')">Instagram</button>
+                <button class="btn btn-primary" onclick="selectPlatform('tt')">TikTok</button>
+            </div>
+            
+            <div style="margin-top: 14px; width: 100%;">
+                <button class="btn" style="width: 100%;" onclick="showMainMenu()">Back to Hub</button>
+            </div>
+        `, 'Identity Generator');
+    }
+
+    function selectPlatform(p) {
+        selPlat = p;
+        let regionHTML = p === 'tt' 
+            ? `<div class="grid-3"><button class="btn" onclick="selectCountry('bd')">BGD</button></div>`
+            : `<div class="grid-3">
+                <button class="btn" onclick="selectCountry('bd')">BGD</button>
+                <button class="btn" onclick="selectCountry('in')">IND</button>
+                <button class="btn" onclick="selectCountry('cn')">CHN</button>
+                <button class="btn" onclick="selectCountry('usa')">USA</button>
+                <button class="btn" onclick="selectCountry('uk')">GBR</button>
+                <button class="btn" onclick="selectCountry('fr')">FRA</button>
+               </div>`;
+
+        renderView(`
+            <p class="desc">Choose geographic region.</p>
+            ${regionHTML}
+            <div style="margin-top: 14px; width: 100%;">
+                <button class="btn" style="width: 100%;" onclick="showPlatformMenu()">Back</button>
+            </div>
+        `, 'Select Locale');
+    }
+
+    function selectCountry(c) {
+        selCoun = c;
+        let genderHTML = selPlat === 'tt'
+            ? `<div class="grid-2"><button class="btn" onclick="initIdentityView('male')">Male</button></div>`
+            : `<div class="grid-2">
+                <button class="btn" onclick="initIdentityView('male')">Male</button>
+                <button class="btn" onclick="initIdentityView('female')">Female</button>
+               </div>`;
+
+        renderView(`
+            <p class="desc">Choose identity type.</p>
+            ${genderHTML}
+            <div style="margin-top: 14px; width: 100%;">
+                <button class="btn" style="width: 100%;" onclick="selectPlatform(selPlat)">Back</button>
+            </div>
+        `, 'Select Gender');
+    }
+
+    function generateIdentityData(g) {
+        let { f, l, username } = getRandomIdentity(selCoun, g);
+        let fullName = `${f} ${l}`;
+        let resultTextHTML = '';
+
+        if (selPlat === 'fb') {
+            resultTextHTML += `
+                <div class="clickable-data fade-in" style="font-size: 16px; width:100%; text-align:center; margin-bottom:8px;" onclick="copyText('${fullName}', '👤 Name Copied!')">${fullName}</div>
+                <div style="display:flex; gap:8px; margin-bottom:8px;" class="fade-in">
+                    <div class="clickable-data" style="flex:1; text-align:center;" onclick="copyText('${f}', '👤 First Name Copied!')">${f}</div>
+                    <div class="clickable-data" style="flex:1; text-align:center;" onclick="copyText('${l}', '👤 Last Name Copied!')">${l}</div>
+                </div>
+                <div class="clickable-data fade-in" style="font-size: 15px; width:100%; text-align:center;" onclick="copyText('${username}', '📘 Username Copied!')">${username}</div>
+            `;
+        } else if (selPlat === 'ig') {
+            resultTextHTML += `
+                <div class="clickable-data fade-in" style="font-size: 16px; width:100%; text-align:center; margin-bottom:8px;" onclick="copyText('${fullName}', '👤 Name Copied!')">${fullName}</div>
+                <div class="clickable-data fade-in" style="font-size: 15px; width:100%; text-align:center;" onclick="copyText('${username}', '📸 Username Copied!')">${username}</div>
+            `;
+        } else if (selPlat === 'tt') {
+            resultTextHTML += `
+                <div class="clickable-data fade-in" style="font-size: 16px; width:100%; text-align:center; margin-bottom:8px;" onclick="copyText('${fullName}', '👤 Name Copied!')">${fullName}</div>
+                <div class="fade-in" style="font-size:11px; color:var(--text-muted); margin-bottom:4px; font-weight: 500;">Tiktok Username</div>
+                <div class="clickable-data fade-in" style="font-size: 15px; width:100%; text-align:center;" onclick="copyText('${username}', '🎵 Tiktok Username Copied!')">${username}</div>
+            `;
+        }
+
+        let passwordBlockHTML = vaultPassword ? `
+            <div class="divider fade-in" style="margin: 10px 0;"></div>
+            <div class="fade-in" style="font-size:11px; color:var(--text-muted); margin-bottom:6px; font-weight: 500;">Vault Password</div>
+            <div class="clickable-data fade-in" style="font-size: 13px; width:100%; text-align:center;" onclick="copyText('${vaultPassword.replace(/'/g, "\\'")}', '🔑 Password Copied!')">${vaultPassword}</div>
+        ` : '';
+
+        document.getElementById('identity-data-box').innerHTML = resultTextHTML + passwordBlockHTML;
+    }
+
+    function initIdentityView(g) {
+        let pageDynamicTitle = `${countryNames[selCoun]} - ${g.charAt(0).toUpperCase() + g.slice(1)}`;
+        
+        renderView(`
+            <div class="data-card" style="text-align:center; margin-bottom: 14px; min-height: 80px;" id="identity-data-box"></div>
+            
+            ${getCommonBoxesHTML()}
+
+            <div style="margin-top: 10px; width: 100%;">
+                <button class="btn btn-primary" style="width: 100%; margin-bottom: 10px;" onclick="generateIdentityData('${g}')">Generate Again</button>
+                <div class="grid-2">
+                    <button class="btn" onclick="selectCountry(selCoun)">Back</button>
+                    <button class="btn" onclick="showMainMenu()">Hub</button>
+                </div>
+            </div>
+        `, pageDynamicTitle);
+        
+        generateIdentityData(g);
+    }
+
+    showMainMenu();
+</script>
+
+</body>
+</html>

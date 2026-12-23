@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OTP Manager PRO — Premium</title>
+<style>
+:root{
+  --bg:#080d18;--panel:#101a2b;--panel2:#142239;--line:#263852;
+  --text:#eef4ff;--muted:#91a4c1;--blue:#5b8cff;--cyan:#45d5e8;
+  --green:#35d39a;--red:#ff667d;--amber:#f5bd58;
+  --shadow:0 18px 55px rgba(0,0,0,.28)
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:
+radial-gradient(900px 500px at 8% -10%,rgba(65,111,220,.22),transparent 60%),
+radial-gradient(700px 450px at 100% 0%,rgba(41,197,209,.12),transparent 55%),var(--bg);
+color:var(--text);font:14px/1.5 Inter,Segoe UI,Arial,sans-serif}
+.wrap{max-width:1240px;margin:auto;padding:28px 22px 50px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:25px}
+.brand{display:flex;align-items:center;gap:13px}
+.logo{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;
+background:linear-gradient(135deg,#5487ff,#39c9d9);box-shadow:0 8px 25px #3769cc55;font-size:23px}
+h1{font-size:22px;line-height:1.2;margin:0;letter-spacing:.2px}
+.sub{color:var(--muted);font-size:12px;margin-top:4px}
+.status{display:flex;align-items:center;gap:8px;color:#9be8cb;border:1px solid #2c705d;background:#12332988;padding:8px 12px;border-radius:30px;font-size:12px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:18px}
+.stat,.panel{background:linear-gradient(145deg,rgba(20,34,56,.96),rgba(13,24,41,.96));border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.stat{padding:19px 20px;position:relative;overflow:hidden}
+.stat:after{content:"";position:absolute;width:90px;height:90px;border-radius:50%;right:-28px;top:-35px;background:var(--glow);opacity:.13}
+.stat-head{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}
+.stat-icon{width:31px;height:31px;display:grid;place-items:center;border-radius:10px;background:var(--iconbg);font-size:15px}
+.stat strong{display:block;font-size:29px;letter-spacing:.3px;margin-top:9px;font-weight:750}
+.stat small{color:var(--muted);font-size:11px}
+.layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(360px,.92fr);gap:17px;align-items:stretch}
+.panel{padding:20px}
+.panel-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}
+.panel-title h2{font-size:15px;margin:0}
+.panel-title p{font-size:11px;color:var(--muted);margin:4px 0 0}
+.pill{font-size:10px;color:#9bbaff;background:#1a3158;border:1px solid #2c4c7c;padding:5px 9px;border-radius:20px;white-space:nowrap}
+textarea{width:100%;min-height:280px;resize:vertical;background:#091321;border:1px solid #2b405e;border-radius:13px;padding:15px;color:#e8f0ff;outline:none;font:12px/1.7 Consolas,monospace;transition:.2s}
+textarea:focus,input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #5487ff20}
+textarea::placeholder,input::placeholder{color:#667b9b}
+.hint{color:var(--muted);font-size:11px;margin:10px 2px 14px}
+.actions{display:flex;flex-wrap:wrap;gap:9px}
+button{border:0;border-radius:10px;padding:10px 14px;font-weight:650;font-size:12px;cursor:pointer;color:white;transition:.18s}
+button:hover{transform:translateY(-1px);filter:brightness(1.08)}
+button:active{transform:translateY(0)}
+.primary{background:linear-gradient(120deg,#477df2,#3971dd);box-shadow:0 7px 18px #346cdb35}
+.secondary{background:#1b2d48;border:1px solid #304766;color:#dce8ff}
+.success{background:#14523f;border:1px solid #23765b;color:#9af0ce}
+.danger{background:#482333;border:1px solid #743349;color:#ffb2bf}
+.results{margin-top:17px}
+.toolbar{display:flex;gap:10px;align-items:center;margin-bottom:13px}
+.search{flex:1;min-width:0;background:#091321;border:1px solid #2b405e;border-radius:10px;padding:10px 12px;color:var(--text);outline:none}
+.count{font-size:11px;color:var(--muted);white-space:nowrap}
+.table-wrap{overflow:auto;border:1px solid #263a55;border-radius:12px}
+table{width:100%;border-collapse:collapse;min-width:520px}
+th{font-size:10px;text-transform:uppercase;letter-spacing:.7px;color:#91a7c7;background:#14243a;text-align:left;padding:12px}
+td{padding:11px 12px;border-top:1px solid #22344d;font-size:12px}
+tr:hover td{background:#16284066}
+.num{font-family:Consolas,monospace;font-weight:650;color:#dce8ff}
+.otp{font-family:Consolas,monospace;font-weight:800;color:#73e7c0;letter-spacing:1.3px;font-size:14px}
+.copy{padding:6px 9px;font-size:10px;border-radius:7px;background:#1d3555;border:1px solid #355276;color:#cfe0ff}
+.empty{text-align:center;color:var(--muted);padding:32px 15px!important}
+.export-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}
+.export{padding:12px 10px;text-align:left;background:#14263d;border:1px solid #2c4565;border-radius:11px}
+.export b{display:block;font-size:11px;margin-bottom:3px}
+.export span{font-size:10px;color:var(--muted);font-weight:400}
+.note{margin-top:12px;color:var(--muted);font-size:10px}
+.toast{position:fixed;right:22px;bottom:22px;background:#163c33;border:1px solid #2b8065;color:#b5f5dc;padding:11px 16px;border-radius:11px;box-shadow:var(--shadow);opacity:0;transform:translateY(10px);pointer-events:none;transition:.25s;z-index:5}
+.toast.show{opacity:1;transform:translateY(0)}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.stats{gap:10px}.stat{padding:15px}}
+@media(max-width:560px){.wrap{padding:18px 12px 35px}header{align-items:flex-start}.status{font-size:10px;padding:7px 9px}.brand{gap:10px}.logo{width:42px;height:42px}h1{font-size:18px}.stats{grid-template-columns:1fr;gap:9px}.stat{padding:13px 15px}.stat strong{font-size:24px}.panel{padding:15px}textarea{min-height:230px}.export-grid{grid-template-columns:1fr}.toolbar{flex-wrap:wrap}.search{flex-basis:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="logo">⌁</div>
+      <div><h1>OTP Manager <span style="color:#78a4ff">PRO</span></h1><div class="sub">SMS Extractor · Clean · Copy · Export</div></div>
+    </div>
+    <div class="status"><span class="dot"></span> Local Processing</div>
+  </header>
+
+  <section class="stats">
+    <div class="stat" style="--glow:#5b8cff;--iconbg:#1b3560">
+      <div class="stat-head"><span>Total SMS</span><span class="stat-icon">▤</span></div>
+      <strong id="totalSms">0</strong><small>পেস্ট করা মেসেজ</small>
+    </div>
+    <div class="stat" style="--glow:#45d5e8;--iconbg:#153b49">
+      <div class="stat-head"><span>Unique Numbers</span><span class="stat-icon">♙</span></div>
+      <strong id="totalNumbers">0</strong><small>ডুপ্লিকেট বাদে নম্বর</small>
+    </div>
+    <div class="stat" style="--glow:#35d39a;--iconbg:#174638">
+      <div class="stat-head"><span>OTP Extracted</span><span class="stat-icon">✓</span></div>
+      <strong id="totalOtp">0</strong><small>সফলভাবে পাওয়া OTP</small>
+    </div>
+  </section>
+
+  <main class="layout">
+    <section class="panel">
+      <div class="panel-title"><div><h2>SMS Import</h2><p>একসাথে একাধিক SMS পেস্ট করুন</p></div><span class="pill">TXT / RAW SMS</span></div>
+      <textarea id="smsInput" spellcheck="false" placeholder="📩 New SMS&#10;To: 393780209632&#10;From: Facebook&#10;&lt;#&gt; 47276 is your Facebook code&#10;H29Q+Fsn4Sr&#10;Italy Spusu · Dec 11 · 05:51 UTC"></textarea>
+      <div class="hint">To: লাইনের ফোন নম্বর এবং SMS-এর verification code স্বয়ংক্রিয়ভাবে শনাক্ত হবে। একই নম্বর একাধিকবার থাকলে একবারই রাখা হবে।</div>
+      <div class="actions">
+        <button class="primary" id="extractBtn">✦ Extract OTP</button>
+        <button class="secondary" id="sampleBtn">Load Sample</button>
+        <button class="danger" id="clearBtn">Clear All</button>
+      </div>
+      <div class="note">আপনার SMS এই পেজের ব্রাউজারেই প্রসেস হয়; কোনো সার্ভারে পাঠানো হয় না।</div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title"><div><h2>Export Center</h2><p>প্রয়োজন অনুযায়ী TXT ডাউনলোড করুন</p></div><span class="pill">.TXT FILE</span></div>
+      <div style="border:1px solid #2b405e;background:#091523;border-radius:13px;padding:15px">
+        <div style="font-size:11px;color:#9eb2d0;margin-bottom:8px">ALL DATA FORMAT</div>
+        <div style="font:700 15px Consolas,monospace;color:#78e7c1">+393780984004|46893</div>
+        <div style="font-size:10px;color:#7187a6;margin-top:7px">Phone number + pipe separator + OTP · প্রতি লাইনে একটি রেকর্ড</div>
+      </div>
+      <div class="export-grid">
+        <button class="export" id="exportAll"><b>↓ All Data</b><span>+Phone|OTP</span></button>
+        <button class="export" id="exportNumbers"><b>↓ Numbers</b><span>শুধু +Phone</span></button>
+        <button class="export" id="exportOtps"><b>↓ OTP Only</b><span>শুধু OTP code</span></button>
+      </div>
+      <div class="note">ডাউনলোডে কোনো header বা অতিরিক্ত লেখা যোগ হবে না।</div>
+      <div class="results">
+        <div class="panel-title" style="margin:18px 0 10px"><div><h2>Extracted Results</h2><p>নম্বর ও OTP কপি করুন</p></div></div>
+        <div class="toolbar"><input id="searchInput" class="search" placeholder="Search number or OTP..."><span class="count" id="resultCount">0 records</span></div>
+        <div class="table-wrap">
+          <table><thead><tr><th>#</th><th>Phone Number</th><th>OTP</th><th>Copy</th></tr></thead>
+          <tbody id="resultBody"><tr><td class="empty" colspan="4">এখনো কোনো ডাটা নেই — SMS পেস্ট করে Extract OTP চাপুন।</td></tr></tbody></table>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const $ = id => document.getElementById(id);
+let records = [];
+function notify(msg){
+  const t=$('toast');t.textContent=msg;t.classList.add('show');
+  clearTimeout(notify.timer);notify.timer=setTimeout(()=>t.classList.remove('show'),2200);
+}
+function normalizePhone(v){
+  let p=(v||'').replace(/[^\d+]/g,'');
+  if(!p)return '';
+  p=p.replace(/^\+?/,'');
+  return '+'+p;
+}
+function extractMessages(raw){
+  const found = [];
+  const seenRows = new Set();
+
+  // Format A: tab-separated exports. A record begins with a date/time column.
+  // Message cells may wrap onto one or more following physical lines.
+  const lines = raw.replace(/\r/g, '').split('\n');
+  const dateStart = /^\s*\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}\s*\t/;
+  const tabRecords = [];
+  let current = [];
+
+  for (const line of lines) {
+    if (dateStart.test(line)) {
+      if (current.length) tabRecords.push(current.join('\n'));
+      current = [line];
+    } else if (current.length) {
+      current.push(line);
+    }
+  }
+  if (current.length) tabRecords.push(current.join('\n'));
+
+  for (const record of tabRecords) {
+    const cols = record.split('\t');
+    // Expected export columns: Date, Range, Number, Client, CLI, Message, ...
+    if (cols.length < 6) continue;
+    const phone = normalizePhone(cols[2]);
+    const message = cols.slice(5, 6).join('\t') + (cols.length > 6 ? '\n' + cols.slice(6).join('\t') : '');
+    const otp = findOtp(message);
+    if (phone && otp) {
+      const key = phone + '|' + otp;
+      if (!seenRows.has(key)) {
+        seenRows.add(key);
+        found.push({phone, otp});
+      }
+    }
+  }
+
+  // Format B: raw SMS blocks such as "To: number / From: sender / message".
+  // Also supports blocks pasted without the 📩 heading.
+  const rawBlocks = raw.split(/(?=📩\s*New SMS|^\s*To:\s*\+?\d)/gim).filter(x => x.trim());
+  for (const block of rawBlocks) {
+    const pm = block.match(/^\s*To:\s*(\+?[\d][\d\s().-]{5,})/mi);
+    if (!pm) continue;
+    const phone = normalizePhone(pm[1]);
+    const otp = findOtp(block);
+    if (phone && otp) {
+      const key = phone + '|' + otp;
+      if (!seenRows.has(key)) {
+        seenRows.add(key);
+        found.push({phone, otp});
+      }
+    }
+  }
+
+  // Format C: generic tabular/CSV-like rows with a phone number and code on the same row.
+  // This is a fallback for exports with different column labels or ordering.
+  if (!found.length) {
+    for (const line of lines) {
+      if (!line.trim() || /^\s*Date\s*\t/i.test(line)) continue;
+      const cells = line.split(/\t|,/).map(x => x.trim());
+      const phoneCell = cells.find(x => /^\+?\d[\d ().-]{7,}$/.test(x));
+      if (!phoneCell) continue;
+      const phone = normalizePhone(phoneCell);
+      const otp = findOtp(line);
+      if (phone && otp) {
+        const key = phone + '|' + otp;
+        if (!seenRows.has(key)) {
+          seenRows.add(key);
+          found.push({phone, otp});
+        }
+      }
+    }
+  }
+  return found;
+}
+
+function findOtp(text){
+  if (!text) return '';
+  const patterns = [
+    /<#>\s*(\d(?:[\s-]?\d){3,7})/i,
+    /\b(?:your\s+)?(?:verification|security|login|reset|password reset|Facebook|Instagram|WhatsApp)?\s*(?:code|OTP)\s*(?:is|:)?\s*(\d(?:[\s-]?\d){3,7})\b/i,
+    /\b(\d(?:[\s-]?\d){3,7})\s+(?:is\s+)?(?:your\s+)?(?:Facebook|Instagram|WhatsApp)\s+(?:verification\s+)?code\b/i,
+    /\b(?:Facebook|Instagram)\s*:\s*Your code is\s*(\d(?:[\s-]?\d){3,7})\b/i,
+    /\b(\d(?:[\s-]?\d){3,7})\s+est le code\b/i,
+    /\b(\d(?:[\s-]?\d){3,7})\s+es tu c[oó]digo\b/i,
+    /#(\d{4,8})\b/i
+  ];
+  for (const re of patterns) {
+    const m = text.match(re);
+    if (m) return m[1].replace(/[\s-]/g, '');
+  }
+  return '';
+}
+function render(){
+  const q=$('searchInput').value.trim().toLowerCase();
+  const visible=records.filter(x=>x.phone.toLowerCase().includes(q)||x.otp.includes(q));
+  $('totalNumbers').textContent=records.length;
+  $('totalOtp').textContent=records.length;
+  $('resultCount').textContent=visible.length+' records';
+  $('resultBody').innerHTML=visible.length?visible.map((x,i)=>`<tr>
+    <td style="color:#8298b8">${String(records.indexOf(x)+1).padStart(2,'0')}</td>
+    <td class="num">${x.phone}</td><td class="otp">${x.otp}</td>
+    <td><button class="copy" data-copy-phone="${x.phone}">Phone</button> <button class="copy" data-copy-otp="${x.otp}">OTP</button></td>
+  </tr>`).join(''):'<tr><td class="empty" colspan="4">কোনো matching result পাওয়া যায়নি।</td></tr>';
+}
+function extract(){
+  const raw=$('smsInput').value;
+  if(!raw.trim()){notify('আগে SMS পেস্ট করুন');return}
+  const parsed=extractMessages(raw);
+  const map=new Map();
+  parsed.forEach(x=>{if(!map.has(x.phone))map.set(x.phone,x)});
+  records=[...map.values()];
+  $('totalSms').textContent=(raw.match(/📩\s*New SMS/gi)||[]).length || (raw.match(/^\s*\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}\s*\t/gm)||[]).length || parsed.length;
+  render();
+  notify(records.length?`${records.length}টি unique OTP পাওয়া গেছে`:'কোনো OTP পাওয়া যায়নি');
+}
+async function copyText(value){
+  try{await navigator.clipboard.writeText(value)}
+  catch(e){const ta=document.createElement('textarea');ta.value=value;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove()}
+  notify('Copied: '+value);
+}
+function download(name,content){
+  if(!records.length){notify('ডাউনলোড করার মতো ডাটা নেই');return}
+  const blob=new Blob([content],{type:'text/plain;charset=utf-8'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);
+}
+$('extractBtn').addEventListener('click',extract);
+$('clearBtn').addEventListener('click',()=>{
+  $('smsInput').value='';$('searchInput').value='';records=[];
+  $('totalSms').textContent='0';render();notify('সব ডাটা ক্লিয়ার করা হয়েছে');
+});
+$('sampleBtn').addEventListener('click',()=>{
+  $('smsInput').value=`📩 New SMS
+To: 393780209632
+From: Facebook
+<#> 47276 is your Facebook code
+H29Q+Fsn4Sr
+Italy Spusu · Dec 11 · 05:51 UTC
+
+📩 New SMS
+To: 393780543617
+From: Facebook
+<#> 84334 is your Facebook code
+Italy Spusu · Dec 11 · 05:52 UTC`;
+  notify('Sample SMS যোগ হয়েছে');
+});
+$('searchInput').addEventListener('input',render);
+$('resultBody').addEventListener('click',e=>{
+  const p=e.target.dataset.copyPhone,o=e.target.dataset.copyOtp;
+  if(p)copyText(p);if(o)copyText(o);
+});
+$('exportAll').addEventListener('click',()=>download('otp_all.txt',records.map(x=>`${x.phone}|${x.otp}`).join('\r\n')));
+$('exportNumbers').addEventListener('click',()=>download('otp_numbers.txt',records.map(x=>x.phone).join('\r\n')));
+$('exportOtps').addEventListener('click',()=>download('otp_only.txt',records.map(x=>x.otp).join('\r\n')));
+render();
+</script>
+</body>
+</html>

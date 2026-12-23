@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Random Number Generator</title>
+<style>
+:root {
+  --bg:#f4f6f8; --surface:#fff; --surface-soft:#f8fafb; --text:#17212b;
+  --muted:#667482; --line:#e2e8ed; --green:#16845d; --green-dark:#106b4b;
+  --green-soft:#eaf6f0; --warning-bg:#fff8e8; --warning-line:#f0dfb6;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,"Noto Sans Bengali",Arial,sans-serif;min-height:100vh}
+.topbar{height:66px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center}
+.topbar-inner{width:min(1080px,calc(100% - 40px));margin:auto;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:11px;font-weight:700;font-size:16px;letter-spacing:-.2px}
+.brand-mark{width:34px;height:34px;border-radius:9px;background:var(--green-soft);color:var(--green);display:grid;place-items:center;font-size:18px}
+.status{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border:1px solid var(--line);border-radius:20px;color:var(--muted);font-size:12px;background:#fff}
+.status:before{content:"";width:7px;height:7px;border-radius:50%;background:#20a36f}
+main{width:min(900px,calc(100% - 32px));margin:42px auto 30px}
+.page-heading{margin-bottom:22px}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:1.1px;color:var(--green);text-transform:uppercase;margin-bottom:9px}
+h1{font-size:clamp(25px,4vw,32px);letter-spacing:-.8px;margin:0 0 8px;font-weight:750}
+.subtitle{font-size:14px;color:var(--muted);line-height:1.65;margin:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:13px;box-shadow:0 3px 12px rgba(25,42,56,.035);overflow:hidden}
+.card-head{padding:19px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.card-title{font-size:15px;font-weight:700;margin:0}
+.card-description{font-size:12px;color:var(--muted);margin-top:4px}
+.card-body{padding:22px}
+.controls{display:grid;grid-template-columns:1.35fr .8fr auto;gap:14px;align-items:end}
+label{display:block;font-size:13px;font-weight:600;color:#344250;margin:0 0 8px}
+select,input{width:100%;height:44px;border:1px solid #d5dde4;border-radius:8px;background:#fff;color:var(--text);padding:0 12px;font-size:14px;outline:none;transition:border-color .15s,box-shadow .15s}
+select:focus,input:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(22,132,93,.10)}
+button{height:44px;border-radius:8px;padding:0 17px;font-size:13px;font-weight:650;cursor:pointer;transition:background .15s,border-color .15s}
+.primary{border:1px solid var(--green);background:var(--green);color:#fff;min-width:132px}
+.primary:hover{background:var(--green-dark);border-color:var(--green-dark)}
+.secondary{background:#fff;border:1px solid #d8e0e6;color:#344250}
+.secondary:hover{background:#f5f8f9;border-color:#bac7d0}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:24px 0 13px}
+.toolbar-left{display:flex;gap:8px;flex-wrap:wrap}
+.toolbar button{height:37px;padding:0 13px;font-size:12px}
+.stats{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:12px;margin:0 1px 12px}
+#count{font-weight:700;color:#344250}
+.results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:420px;overflow:auto;padding:1px}
+.number{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--line);background:#fff;border-radius:8px;cursor:pointer;user-select:none;transition:border-color .15s,background .15s}
+.number:hover{border-color:#91c8ae;background:#fbfefc}
+.number:active{transform:scale(.995)}
+.number strong{font-size:14px;font-weight:650;letter-spacing:.15px;overflow-wrap:anywhere}
+.copyhint{font-size:11px;color:#87939e;white-space:nowrap}
+.number.copied{border-color:#70b99a;background:var(--green-soft)}
+.empty{text-align:center;color:#778591;padding:42px 16px;border:1px dashed #d5dee5;border-radius:9px;background:var(--surface-soft);grid-column:1/-1;font-size:13px;line-height:1.7}
+.notice{margin-top:18px;padding:12px 14px;background:var(--warning-bg);border:1px solid var(--warning-line);border-radius:8px;color:#765c22;font-size:12px;line-height:1.65}
+footer{text-align:center;color:#8a959e;font-size:11px;margin:18px 0 0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,12px);opacity:0;pointer-events:none;background:#172b23;color:#fff;padding:11px 16px;border-radius:7px;font-size:13px;box-shadow:0 5px 18px #0002;transition:.2s;z-index:5}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:650px){
+  .topbar{height:60px}.topbar-inner{width:calc(100% - 28px)}main{margin:28px auto 22px;width:calc(100% - 24px)}
+  .card-head{padding:16px}.card-body{padding:16px}.controls{grid-template-columns:1fr 1fr;gap:12px}
+  .controls .generate{grid-column:1/-1;width:100%}.results{grid-template-columns:1fr}
+  .toolbar{align-items:flex-start;flex-direction:column}.stats{align-items:flex-start;flex-direction:column;gap:5px}
+}
+@media(max-width:380px){.controls{grid-template-columns:1fr}.controls .generate{grid-column:auto}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><div class="brand-mark">☎</div><span>Number Studio</span></div>
+    <div class="status">Offline tool</div>
+  </div>
+</div>
+<main>
+  <section class="page-heading">
+    <div class="eyebrow">Utility / Generator</div>
+    <h1>Random Number Generator</h1>
+    <p class="subtitle">দেশ নির্বাচন করে প্রয়োজনীয় সংখ্যক নমুনা নম্বর তৈরি করুন।</p>
+  </section>
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <div class="card-title">নম্বর তৈরি করুন</div>
+        <div class="card-description">আপনার পছন্দ অনুযায়ী দেশ ও পরিমাণ নির্বাচন করুন</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="controls">
+        <div>
+          <label for="country">দেশ নির্বাচন</label>
+          <select id="country">
+        <option value="BD">🇧🇩 বাংলাদেশ (+880)</option>
+        <option value="US">🇺🇸 United States (+1)</option>
+        <option value="GB">🇬🇧 United Kingdom (+44)</option>
+        <option value="IN">🇮🇳 India (+91)</option>
+        <option value="PK">🇵🇰 Pakistan (+92)</option>
+        <option value="CA">🇨🇦 Canada (+1)</option>
+        <option value="AU">🇦🇺 Australia (+61)</option>
+        <option value="DE">🇩🇪 Germany (+49)</option>
+        <option value="FR">🇫🇷 France (+33)</option>
+        <option value="IT">🇮🇹 Italy (+39)</option>
+        <option value="ES">🇪🇸 Spain (+34)</option>
+        <option value="SA">🇸🇦 Saudi Arabia (+966)</option>
+        <option value="AE">🇦🇪 UAE (+971)</option>
+        <option value="TR">🇹🇷 Türkiye (+90)</option>
+        <option value="JP">🇯🇵 Japan (+81)</option>
+        <option value="KR">🇰🇷 South Korea (+82)</option>
+        <option value="BR">🇧🇷 Brazil (+55)</option>
+        <option value="MX">🇲🇽 Mexico (+52)</option>
+        <option value="RU">🇷🇺 Russia (+7)</option>
+        <option value="SG">🇸🇬 Singapore (+65)</option>
+        <option value="MY">🇲🇾 Malaysia (+60)</option>
+        <option value="ID">🇮🇩 Indonesia (+62)</option>
+        <option value="TH">🇹🇭 Thailand (+66)</option>
+        <option value="PH">🇵🇭 Philippines (+63)</option>
+        <option value="NL">🇳🇱 Netherlands (+31)</option>
+        <option value="SE">🇸🇪 Sweden (+46)</option>
+        <option value="CH">🇨🇭 Switzerland (+41)</option>
+        <option value="NZ">🇳🇿 New Zealand (+64)</option>
+        <option value="ZA">🇿🇦 South Africa (+27)</option>
+        <option value="EG">🇪🇬 Egypt (+20)</option>
+      </select>
+        </div>
+        <div>
+          <label for="quantity">কতটি তৈরি করবেন (১–১০০০)</label>
+          <input id="quantity" type="number" min="1" max="1000" value="100">
+        </div>
+        <button class="primary generate" id="generate">Generate নম্বর</button>
+      </div>
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <button class="secondary" id="copyAll">সব কপি করুন</button>
+          <button class="secondary" id="download">TXT ডাউনলোড</button>
+        </div>
+        <button class="secondary" id="clear">তালিকা মুছুন</button>
+      </div>
+      <div class="stats"><span id="count">এখনো কিছু তৈরি হয়নি</span><span>যেকোনো নম্বরে ক্লিক করলে কপি হবে</span></div>
+      <div class="results" id="results">
+        <div class="empty">এখনো কোনো নম্বর তৈরি হয়নি।<br>শুরু করতে উপরে দেশ ও পরিমাণ নির্বাচন করুন।</div>
+      </div>
+      <div class="notice">নোট: তৈরি করা নম্বরগুলো র‍্যান্ডম নমুনা ডেটা। শুধুমাত্র UI testing, software testing এবং dummy data হিসেবে ব্যবহার করুন। এগুলো বাস্তব নম্বর বা ব্যবহারযোগ্য অ্যাকাউন্টের নিশ্চয়তা নয়।</div>
+    </div>
+  </section>
+  <footer>Number Studio · HTML, CSS &amp; JavaScript · Works offline</footer>
+</main>
+<div class="toast" id="toast">কপি হয়েছে!</div>
+<script>
+const countryFormats={
+  BD:{code:"+880",digits:10,prefixes:["13","14","15","16","17","18","19"]},
+  US:{code:"+1",digits:10,invalidPrefix:"0"},
+  GB:{code:"+44",digits:10,invalidPrefix:"0"},
+  IN:{code:"+91",digits:10,invalidPrefix:"0"},
+  PK:{code:"+92",digits:10,invalidPrefix:"0"},
+  CA:{code:"+1",digits:10,invalidPrefix:"0"},
+  AU:{code:"+61",digits:9,invalidPrefix:"0"},
+  DE:{code:"+49",digits:10,invalidPrefix:"0"},
+  FR:{code:"+33",digits:9,invalidPrefix:"0"},
+  IT:{code:"+39",digits:10,invalidPrefix:"0"},
+  ES:{code:"+34",digits:9,invalidPrefix:"0"},
+  SA:{code:"+966",digits:9,invalidPrefix:"0"},
+  AE:{code:"+971",digits:9,invalidPrefix:"0"},
+  TR:{code:"+90",digits:10,invalidPrefix:"0"},
+  JP:{code:"+81",digits:10,invalidPrefix:"0"},
+  KR:{code:"+82",digits:10,invalidPrefix:"0"},
+  BR:{code:"+55",digits:10,invalidPrefix:"0"},
+  MX:{code:"+52",digits:10,invalidPrefix:"0"},
+  RU:{code:"+7",digits:10,invalidPrefix:"0"},
+  SG:{code:"+65",digits:8,invalidPrefix:"0"},
+  MY:{code:"+60",digits:9,invalidPrefix:"0"},
+  ID:{code:"+62",digits:10,invalidPrefix:"0"},
+  TH:{code:"+66",digits:9,invalidPrefix:"0"},
+  PH:{code:"+63",digits:10,invalidPrefix:"0"},
+  NL:{code:"+31",digits:9,invalidPrefix:"0"},
+  SE:{code:"+46",digits:9,invalidPrefix:"0"},
+  CH:{code:"+41",digits:9,invalidPrefix:"0"},
+  NZ:{code:"+64",digits:9,invalidPrefix:"0"},
+  ZA:{code:"+27",digits:9,invalidPrefix:"0"},
+  EG:{code:"+20",digits:10,invalidPrefix:"0"}
+};
+let generated=[];
+const $=id=>document.getElementById(id);
+function makeNumbers(){
+  const qty=Number($("quantity").value);
+  if(!Number.isInteger(qty)||qty<1||qty>1000){showToast("১ থেকে ১০০০-এর মধ্যে সংখ্যা দিন");$("quantity").focus();return;}
+  const fmt=countryFormats[$("country").value];
+  generated=Array.from({length:qty},()=>{
+    if(fmt.prefixes){
+      const prefix=fmt.prefixes[Math.floor(Math.random()*fmt.prefixes.length)];
+      let rest="";
+      for(let j=0;j<fmt.digits-prefix.length;j++) rest+=Math.floor(Math.random()*10);
+      return fmt.code+prefix+rest;
+    }
+    let tail=fmt.invalidPrefix;
+    for(let j=1;j<fmt.digits;j++) tail+=Math.floor(Math.random()*10);
+    return fmt.code+tail;
+  });
+  render();
+}
+function render(){
+  const box=$("results");box.innerHTML="";
+  $("count").textContent=`মোট ${generated.length.toLocaleString("en-US")}টি নম্বর`;
+  if(!generated.length){box.innerHTML='<div class="empty">কোনো নম্বর নেই। Generate চাপুন।</div>';return;}
+  const frag=document.createDocumentFragment();
+  generated.forEach((num)=>{
+    const item=document.createElement("div");item.className="number";item.tabIndex=0;item.setAttribute("role","button");item.setAttribute("aria-label",num+" কপি করুন");
+    const value=document.createElement("strong");value.textContent=num;
+    const hint=document.createElement("span");hint.className="copyhint";hint.textContent="ক্লিক করে কপি";
+    item.append(value,hint);
+    const copy=()=>copyText(num).then(()=>{item.classList.add("copied");hint.textContent="Copied ✓";showToast("কপি হয়েছে: "+num);setTimeout(()=>{item.classList.remove("copied");hint.textContent="ক্লিক করে কপি";},1300);});
+    item.addEventListener("click",copy);item.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();copy();}});
+    frag.appendChild(item);
+  });
+  box.appendChild(frag);
+}
+async function copyText(text){
+  try{await navigator.clipboard.writeText(text);}
+  catch(e){const t=document.createElement("textarea");t.value=text;t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();document.execCommand("copy");t.remove();}
+}
+let toastTimer;
+function showToast(message){$("toast").textContent=message;$("toast").classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.remove("show"),1800);}
+$("generate").addEventListener("click",makeNumbers);
+$("quantity").addEventListener("keydown",e=>{if(e.key==="Enter")makeNumbers();});
+$("copyAll").addEventListener("click",async()=>{if(!generated.length){showToast("আগে নম্বর তৈরি করুন");return;}await copyText(generated.join("\n"));showToast("সব নম্বর কপি হয়েছে!");});
+$("download").addEventListener("click",()=>{if(!generated.length){showToast("আগে নম্বর তৈরি করুন");return;}const blob=new Blob(["\uFEFF"+generated.join("\r\n")],{type:"text/plain;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="random-numbers.txt";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);});
+$("clear").addEventListener("click",()=>{generated=[];render();});
+</script>
+</body>
+</html>
