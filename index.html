@@ -1,2004 +1,324 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Website Portal</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%25' stop-color='%23FF5A5F'/><stop offset='100%25' stop-color='%23FF8A3D'/></linearGradient></defs><rect width='32' height='32' rx='8' fill='url(%23g)'/><rect x='7' y='7' width='7' height='7' rx='1.5' fill='white'/><rect x='18' y='7' width='7' height='7' rx='1.5' fill='white'/><rect x='7' y='18' width='7' height='7' rx='1.5' fill='white'/><circle cx='21.5' cy='21.5' r='3.5' fill='white'/></svg>" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg-page: #FAF9F7;
-      --bg-card: #FFFFFF;
-      --bg-search: #F1EFEA;
-      --bg-pill: #FFFFFF;
-      --text-primary: #18181B;
-      --text-secondary: #52525B;
-      --text-muted: #8E8E93;
-      --border-subtle: rgba(0, 0, 0, 0.06);
-      --shadow-card: 0 8px 24px rgba(15, 23, 42, 0.045), 0 1px 3px rgba(15, 23, 42, 0.03);
-      --shadow-card-hover: 0 16px 34px rgba(15, 23, 42, 0.085), 0 3px 8px rgba(15, 23, 42, 0.04);
-      --shadow-pill: 0 2px 10px rgba(0, 0, 0, 0.04);
-      --radius-card: 24px;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: 'Inter', 'Hind Siliguri', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-page);
-      color: var(--text-primary);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* ================= HEADER ================= */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(250, 249, 247, 0.9);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      padding: 18px 32px;
-      display: grid;
-      grid-template-columns: 1fr minmax(240px, 460px) 1fr;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .brand-area {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .menu-btn {
-      width: 36px;
-      height: 36px;
-      border: none;
-      background: transparent;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--text-secondary);
-      cursor: pointer;
-      transition: background 0.18s;
-    }
-
-    .menu-btn:hover {
-      background: rgba(0, 0, 0, 0.05);
-      color: var(--text-primary);
-    }
-
-    .brand-logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--text-primary);
-      user-select: none;
-    }
-
-    .brand-mark {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, #FF5A5F 0%, #FF8A3D 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #FFFFFF;
-      box-shadow: 0 3px 10px rgba(255, 90, 95, 0.28);
-      flex-shrink: 0;
-    }
-
-    .brand-title {
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: #111827;
-      white-space: nowrap;
-    }
-
-    /* Search Bar */
-    .search-wrapper {
-      position: relative;
-      width: 100%;
-    }
-
-    .search-icon {
-      position: absolute;
-      left: 16px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: #9CA3AF;
-      pointer-events: none;
-      display: flex;
-    }
-
-    .search-input {
-      width: 100%;
-      height: 44px;
-      padding: 0 38px 0 44px;
-      border: 1px solid transparent;
-      border-radius: 9999px;
-      background: var(--bg-search);
-      font-family: inherit;
-      font-size: 14px;
-      color: var(--text-primary);
-      outline: none;
-      transition: all 0.2s ease;
-    }
-
-    .search-input::placeholder {
-      color: #8E8E93;
-    }
-
-    .search-input:focus {
-      background: #FFFFFF;
-      border-color: rgba(0, 0, 0, 0.08);
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
-    }
-
-    .search-clear {
-      position: absolute;
-      right: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      border: none;
-      background: rgba(0, 0, 0, 0.08);
-      color: #52525B;
-      font-size: 13px;
-      cursor: pointer;
-      display: none;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .search-clear.visible {
-      display: flex;
-    }
-
-    /* Top Right Controls */
-    .header-actions {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 10px;
-    }
-
-    .view-toggle {
-      display: inline-flex;
-      background: var(--bg-pill);
-      border: 1px solid var(--border-subtle);
-      border-radius: 9999px;
-      padding: 3px;
-      box-shadow: var(--shadow-pill);
-    }
-
-    .view-btn {
-      width: 32px;
-      height: 30px;
-      border: none;
-      background: transparent;
-      border-radius: 9999px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--text-muted);
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-
-    .view-btn:hover {
-      color: var(--text-primary);
-    }
-
-    .view-btn.active {
-      background: #18181B;
-      color: #FFFFFF;
-    }
-
-    .add-pill-btn {
-      height: 38px;
-      padding: 0 16px;
-      border: 1px solid var(--border-subtle);
-      border-radius: 9999px;
-      background: var(--bg-pill);
-      color: var(--text-primary);
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      cursor: pointer;
-      box-shadow: var(--shadow-pill);
-      transition: all 0.2s ease;
-      white-space: nowrap;
-    }
-
-    .add-pill-btn:hover {
-      background: #18181B;
-      color: #FFFFFF;
-      transform: translateY(-1px);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
-    }
-
-    /* ================= MAIN CONTAINER ================= */
-    .main-container {
-      flex: 1;
-      width: 100%;
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 44px 32px 84px;
-    }
-
-    /* GRID LAYOUT (Lumos Style) */
-    .portal-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 40px 28px;
-      justify-items: center;
-    }
-
-    .grid-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      width: 100%;
-      max-width: 156px;
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .grid-card-box {
-      position: relative;
-      width: 126px;
-      height: 126px;
-      background: var(--bg-card);
-      border-radius: var(--radius-card);
-      box-shadow: var(--shadow-card);
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease;
-    }
-
-    .grid-item:hover .grid-card-box {
-      transform: translateY(-5px);
-      box-shadow: var(--shadow-card-hover);
-    }
-
-    .grid-item:active .grid-card-box {
-      transform: translateY(-1px) scale(0.98);
-    }
-
-    .card-actions {
-      position: absolute;
-      top: 8px;
-      right: 8px;
-      display: flex;
-      gap: 4px;
-      opacity: 0;
-      transform: translateY(-2px);
-      transition: opacity 0.18s ease, transform 0.18s ease;
-      z-index: 5;
-    }
-
-    .grid-item:hover .card-actions,
-    .grid-item:focus-within .card-actions {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    @media (hover: none) {
-      .card-actions {
-        opacity: 1;
-        transform: none;
-      }
-    }
-
-    .icon-action-btn {
-      width: 26px;
-      height: 26px;
-      border-radius: 8px;
-      border: 1px solid rgba(0, 0, 0, 0.07);
-      background: rgba(255, 255, 255, 0.95);
-      color: #52525B;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
-      transition: all 0.15s ease;
-    }
-
-    .icon-action-btn.edit:hover {
-      background: #EFF6FF;
-      color: #2563EB;
-      border-color: #BFDBFE;
-    }
-
-    .icon-action-btn.delete:hover {
-      background: #FEF2F2;
-      color: #DC2626;
-      border-color: #FECACA;
-    }
-
-    .site-logo-render {
-      width: 64px;
-      height: 64px;
-      border-radius: 17px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      font-weight: 700;
-      font-size: 24px;
-      color: #FFFFFF;
-      flex-shrink: 0;
-    }
-
-    .site-logo-render img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
-
-    .grid-site-name {
-      margin-top: 13px;
-      font-size: 13.5px;
-      font-weight: 500;
-      color: #3F3F46;
-      text-align: center;
-      width: 100%;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      transition: color 0.18s;
-    }
-
-    .grid-item:hover .grid-site-name {
-      color: #111827;
-      font-weight: 600;
-    }
-
-    /* LIST LAYOUT */
-    .portal-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      max-width: 780px;
-      margin: 0 auto;
-    }
-
-    .list-item {
-      background: var(--bg-card);
-      border-radius: 18px;
-      padding: 14px 20px;
-      box-shadow: var(--shadow-card);
-      border: 1px solid var(--border-subtle);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .list-item:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-card-hover);
-    }
-
-    .list-left {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      min-width: 0;
-    }
-
-    .list-left .site-logo-render {
-      width: 48px;
-      height: 48px;
-      border-radius: 13px;
-      font-size: 19px;
-    }
-
-    .list-info {
-      min-width: 0;
-    }
-
-    .list-site-name {
-      font-size: 15.5px;
-      font-weight: 600;
-      color: var(--text-primary);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .list-site-meta {
-      font-size: 12.5px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .list-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .list-btn {
-      height: 34px;
-      padding: 0 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border-subtle);
-      background: #FAF9F7;
-      color: var(--text-secondary);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 500;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      cursor: pointer;
-      transition: all 0.16s ease;
-    }
-
-    .list-btn.open {
-      background: #F4F4F5;
-      color: #18181B;
-      font-weight: 600;
-    }
-
-    .list-item:hover .list-btn.open {
-      background: #18181B;
-      color: #FFFFFF;
-    }
-
-    .list-btn.edit:hover {
-      background: #EFF6FF;
-      color: #2563EB;
-      border-color: #BFDBFE;
-    }
-
-    .list-btn.delete:hover {
-      background: #FEF2F2;
-      color: #DC2626;
-      border-color: #FECACA;
-    }
-
-    /* Empty State */
-    .empty-state {
-      text-align: center;
-      padding: 72px 20px;
-      max-width: 420px;
-      margin: 0 auto;
-    }
-
-    .empty-icon {
-      width: 64px;
-      height: 64px;
-      border-radius: 20px;
-      background: #FFFFFF;
-      box-shadow: var(--shadow-card);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 18px;
-      color: var(--text-muted);
-    }
-
-    .empty-state h3 {
-      font-size: 17px;
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-
-    .empty-state p {
-      font-size: 14px;
-      color: var(--text-muted);
-      margin-bottom: 20px;
-    }
-
-    /* Bottom Right Floating Link */
-    .floating-upload-link {
-      position: fixed;
-      right: 28px;
-      bottom: 22px;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--border-subtle);
-      padding: 9px 16px;
-      border-radius: 9999px;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--text-secondary);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-      box-shadow: var(--shadow-pill);
-      transition: all 0.2s ease;
-      z-index: 40;
-    }
-
-    .floating-upload-link:hover {
-      color: var(--text-primary);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
-    }
-
-    /* ================= MODALS & DRAWERS ================= */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.35);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 200;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-      animation: fadeIn 0.18s ease;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-
-    .modal-card {
-      background: #FFFFFF;
-      width: 100%;
-      max-width: 470px;
-      border-radius: 24px;
-      padding: 26px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.16);
-      animation: slideUp 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-      max-height: 92vh;
-      overflow-y: auto;
-    }
-
-    @keyframes slideUp {
-      from { opacity: 0; transform: translateY(12px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    .modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 20px;
-    }
-
-    .modal-title {
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-
-    .close-modal-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      border: none;
-      background: #F4F4F5;
-      color: var(--text-secondary);
-      font-size: 18px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .close-modal-btn:hover {
-      background: #E4E4E7;
-      color: var(--text-primary);
-    }
-
-    .form-group {
-      margin-bottom: 16px;
-    }
-
-    .form-label {
-      display: block;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-secondary);
-      margin-bottom: 7px;
-    }
-
-    .form-input {
-      width: 100%;
-      height: 42px;
-      padding: 0 14px;
-      border: 1px solid #E4E4E7;
-      border-radius: 12px;
-      font-family: inherit;
-      font-size: 14px;
-      color: var(--text-primary);
-      background: #FAF9F7;
-      outline: none;
-      transition: border-color 0.18s, background 0.18s;
-    }
-
-    .form-input:focus {
-      background: #FFFFFF;
-      border-color: #18181B;
-    }
-
-    .file-upload-box {
-      border: 1.5px dashed #D4D4D8;
-      border-radius: 14px;
-      padding: 18px;
-      text-align: center;
-      background: #FAF9F7;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-
-    .file-upload-box:hover {
-      border-color: #18181B;
-      background: #F4F4F5;
-    }
-
-    .file-upload-box.has-file {
-      border-style: solid;
-      border-color: #22C55E;
-      background: #F0FDF4;
-    }
-
-    .file-upload-title {
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    .file-upload-sub {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-top: 3px;
-    }
-
-    .logo-config-row {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .logo-preview-box {
-      width: 64px;
-      height: 64px;
-      border-radius: 18px;
-      background: #FAF9F7;
-      border: 1px solid #E4E4E7;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      overflow: hidden;
-    }
-
-    .logo-controls {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .small-btn-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .mini-btn {
-      padding: 6px 11px;
-      border-radius: 8px;
-      border: 1px solid #E4E4E7;
-      background: #FFFFFF;
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-primary);
-      cursor: pointer;
-    }
-
-    .mini-btn:hover {
-      background: #F4F4F5;
-    }
-
-    .color-swatches {
-      display: flex;
-      gap: 7px;
-      flex-wrap: wrap;
-    }
-
-    .swatch {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      border: 2px solid transparent;
-      cursor: pointer;
-      transition: transform 0.15s;
-    }
-
-    .swatch:hover {
-      transform: scale(1.12);
-    }
-
-    .swatch.active {
-      border-color: #18181B;
-      transform: scale(1.12);
-    }
-
-    .modal-footer {
-      display: flex;
-      justify-content: flex-end;
-      gap: 10px;
-      margin-top: 22px;
-    }
-
-    .btn-secondary {
-      height: 40px;
-      padding: 0 16px;
-      border-radius: 12px;
-      border: 1px solid #E4E4E7;
-      background: #FFFFFF;
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--text-secondary);
-      cursor: pointer;
-    }
-
-    .btn-primary {
-      height: 40px;
-      padding: 0 20px;
-      border-radius: 12px;
-      border: none;
-      background: #18181B;
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 600;
-      color: #FFFFFF;
-      cursor: pointer;
-    }
-
-    .btn-primary:hover {
-      background: #27272A;
-    }
-
-    .btn-danger {
-      height: 40px;
-      padding: 0 20px;
-      border-radius: 12px;
-      border: none;
-      background: #DC2626;
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 600;
-      color: #FFFFFF;
-      cursor: pointer;
-    }
-
-    /* ================= FULLSCREEN LAUNCHER VIEWER ================= */
-    .launcher-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 500;
-      background: #FFFFFF;
-      display: none;
-      flex-direction: column;
-    }
-
-    .launcher-overlay.open {
-      display: flex;
-    }
-
-    .launcher-bar {
-      height: 50px;
-      background: #FAF9F7;
-      border-bottom: 1px solid #E4E4E7;
-      padding: 0 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-shrink: 0;
-    }
-
-    .launcher-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-
-    .back-portal-btn {
-      height: 34px;
-      padding: 0 13px;
-      border-radius: 9999px;
-      border: 1px solid #E4E4E7;
-      background: #FFFFFF;
-      color: #18181B;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-      transition: background 0.15s;
-    }
-
-    .back-portal-btn:hover {
-      background: #18181B;
-      color: #FFFFFF;
-    }
-
-    .launcher-site-info {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 14px;
-      font-weight: 600;
-      color: #18181B;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .launcher-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    #siteViewerFrame {
-      flex: 1;
-      width: 100%;
-      border: none;
-      background: #FFFFFF;
-    }
-
-    /* ================= SIDEBAR DRAWER ================= */
-    .drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.25);
-      z-index: 150;
-      display: none;
-    }
-
-    .drawer-backdrop.open {
-      display: block;
-    }
-
-    .side-drawer {
-      position: fixed;
-      top: 0;
-      left: 0;
-      bottom: 0;
-      width: 300px;
-      background: #FFFFFF;
-      box-shadow: 12px 0 40px rgba(0, 0, 0, 0.1);
-      padding: 24px 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transform: translateX(-100%);
-      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-      z-index: 160;
-    }
-
-    .side-drawer.open {
-      transform: translateX(0);
-    }
-
-    .drawer-item {
-      width: 100%;
-      padding: 11px 14px;
-      border: none;
-      background: transparent;
-      border-radius: 12px;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--text-primary);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      cursor: pointer;
-      text-align: left;
-      margin-bottom: 6px;
-    }
-
-    .drawer-item:hover {
-      background: #FAF9F7;
-    }
-
-    /* Drag & Drop Indicator */
-    .drop-overlay {
-      position: fixed;
-      inset: 14px;
-      border: 2.5px dashed #2563EB;
-      border-radius: 24px;
-      background: rgba(250, 249, 247, 0.94);
-      z-index: 900;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      gap: 10px;
-      pointer-events: none;
-    }
-
-    .drop-overlay.active {
-      display: flex;
-    }
-
-    /* Toast */
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: #18181B;
-      color: #FFFFFF;
-      padding: 10px 18px;
-      border-radius: 9999px;
-      font-size: 13.5px;
-      font-weight: 500;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.22s ease;
-      z-index: 999;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    /* ================= RESPONSIVE ================= */
-    @media (max-width: 768px) {
-      .topbar {
-        grid-template-columns: auto 1fr auto;
-        padding: 14px 16px;
-        gap: 10px;
-      }
-      .brand-title {
-        font-size: 17px;
-      }
-      .main-container {
-        padding: 28px 16px 80px;
-      }
-      .portal-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 24px 14px;
-      }
-      .grid-card-box {
-        width: 98px;
-        height: 98px;
-        border-radius: 20px;
-      }
-      .site-logo-render {
-        width: 50px;
-        height: 50px;
-      }
-      .add-pill-btn span {
-        display: none;
-      }
-      .add-pill-btn {
-        padding: 0 12px;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .topbar {
-        grid-template-columns: 1fr auto;
-        grid-template-rows: auto auto;
-      }
-      .search-wrapper {
-        grid-column: 1 / -1;
-        order: 3;
-      }
-      .portal-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-  </style>
-</head>
-<body>
-
-  <!-- TOP NAVIGATION BAR -->
-  <header class="topbar">
-    <div class="brand-area">
-      <button class="menu-btn" id="openDrawerBtn" title="Menu & Settings" aria-label="Menu">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-          <line x1="4" y1="7" x2="20" y2="7"></line>
-          <line x1="4" y1="12" x2="20" y2="12"></line>
-          <line x1="4" y1="17" x2="20" y2="17"></line>
-        </svg>
-      </button>
-      <a href="#" class="brand-logo" onclick="resetSearch(event)">
-        <div class="brand-mark">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
-            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
-            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
-            <circle cx="17.5" cy="17.5" r="3.5"></circle>
-          </svg>
-        </div>
-        <span class="brand-title">Website Portal</span>
-      </a>
-    </div>
-
-    <!-- SEARCH BAR -->
-    <div class="search-wrapper">
-      <span class="search-icon">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="11" cy="11" r="8"></circle>
-          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-        </svg>
-      </span>
-      <input type="text" id="searchInput" class="search-input" placeholder="Search websites..." autocomplete="off" />
-      <button class="search-clear" id="searchClearBtn" title="Clear">&times;</button>
-    </div>
-
-    <!-- RIGHT CONTROLS: GRID/LIST SWITCHER + ADD HTML -->
-    <div class="header-actions">
-      <div class="view-toggle" role="group" aria-label="Layout Switcher">
-        <button class="view-btn active" id="gridViewBtn" title="Grid Layout" onclick="setLayout('grid')">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
-            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
-            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
-            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
-          </svg>
-        </button>
-        <button class="view-btn" id="listViewBtn" title="List Layout" onclick="setLayout('list')">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="8" y1="6" x2="21" y2="6"></line>
-            <line x1="8" y1="12" x2="21" y2="12"></line>
-            <line x1="8" y1="18" x2="21" y2="18"></line>
-            <circle cx="4" cy="6" r="1"></circle>
-            <circle cx="4" cy="12" r="1"></circle>
-            <circle cx="4" cy="18" r="1"></circle>
-          </svg>
-        </button>
-      </div>
-
-      <button class="add-pill-btn" onclick="openAddModal()">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
-          <line x1="12" y1="5" x2="12" y2="19"></line>
-          <line x1="5" y1="12" x2="19" y2="12"></line>
-        </svg>
-        <span>Add HTML</span>
-      </button>
-    </div>
-  </header>
-
-  <!-- MAIN PORTAL AREA -->
-  <main class="main-container">
-    <div id="portalContainer" class="portal-grid"></div>
-  </main>
-
-  <!-- BOTTOM RIGHT FLOATING UPLOAD LINK -->
-  <button class="floating-upload-link" onclick="openAddModal()">
-    <span>+ Upload HTML File</span>
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-      <polyline points="9 18 15 12 9 6"></polyline>
-    </svg>
-  </button>
-
-  <!-- SIDEBAR DRAWER -->
-  <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()"></div>
-  <aside class="side-drawer" id="sideDrawer">
-    <div>
-      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:24px;">
-        <span style="font-weight:700; font-size:17px;">Website Portal</span>
-        <button class="close-modal-btn" onclick="closeDrawer()">&times;</button>
-      </div>
-      <button class="drawer-item" onclick="closeDrawer(); openAddModal();">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-        Upload New HTML File
-      </button>
-      <button class="drawer-item" onclick="exportBackup()">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        Backup All Sites (.json)
-      </button>
-      <button class="drawer-item" onclick="document.getElementById('importJsonInput').click()">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg>
-        Restore Backup (.json)
-      </button>
-      <button class="drawer-item" onclick="resetToGitHubDefaults()">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
-        Reset Default Sites
-      </button>
-      <input type="file" id="importJsonInput" accept=".json" style="display:none" onchange="importBackup(event)" />
-    </div>
-    <div style="font-size:12px; color:var(--text-muted); line-height:1.5; border-top:1px solid #F4F4F5; padding-top:14px;">
-      GitHub Pages-এ হোস্ট করা সবগুলো ওয়েবসাইট এখানে যুক্ত আছে। এছাড়াও আপনি ব্রাউজার থেকে নতুন HTML ফাইল আপলোড, এডিট ও ডিলিট করতে পারবেন।
-    </div>
-  </aside>
-
-  <!-- ADD / EDIT WEBSITE MODAL -->
-  <div class="modal-backdrop" id="siteModal">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h2 class="modal-title" id="modalTitle">নতুন HTML ওয়েবসাইট যোগ করুন</h2>
-        <button class="close-modal-btn" onclick="closeSiteModal()">&times;</button>
-      </div>
-
-      <form id="siteForm" onsubmit="handleSaveSite(event)">
-        <input type="hidden" id="editSiteId" />
-
-        <!-- HTML FILE UPLOAD -->
-        <div class="form-group">
-          <label class="form-label" id="htmlFileLabel">HTML ফাইল আপলোড করুন (.html)</label>
-          <div class="file-upload-box" id="htmlDropZone" onclick="document.getElementById('htmlFileInput').click()">
-            <div class="file-upload-title" id="htmlFileNameDisplay">ফাইল নির্বাচন করতে ক্লিক করুন</div>
-            <div class="file-upload-sub" id="htmlFileSubDisplay">সাপোর্টেড ফরম্যাট: .html, .htm</div>
-          </div>
-          <input type="file" id="htmlFileInput" accept=".html,.htm" style="display:none" onchange="handleHtmlFileSelect(event)" />
-        </div>
-
-        <!-- WEBSITE NAME -->
-        <div class="form-group">
-          <label class="form-label" for="websiteNameInput">Website Name (ওয়েবসাইটের নাম)</label>
-          <input type="text" id="websiteNameInput" class="form-input" placeholder="যেমন: AuthGenix Suite" required />
-        </div>
-
-        <!-- LOGO UPLOAD & COLOR -->
-        <div class="form-group">
-          <label class="form-label">Logo (লোগো ছবি আপলোড বা আইকন কালার)</label>
-          <div class="logo-config-row">
-            <div class="logo-preview-box" id="logoPreviewBox"></div>
-            <div class="logo-controls">
-              <div class="small-btn-row">
-                <button type="button" class="mini-btn" onclick="document.getElementById('logoFileInput').click()">Upload Logo</button>
-                <button type="button" class="mini-btn" id="clearLogoBtn" style="display:none; color:#DC2626;" onclick="clearUploadedLogo()">Remove Image</button>
-                <input type="file" id="logoFileInput" accept="image/*" style="display:none" onchange="handleLogoFileSelect(event)" />
-              </div>
-              <div class="color-swatches" id="colorSwatches"></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="modal-footer">
-          <button type="button" class="btn-secondary" onclick="closeSiteModal()">Cancel</button>
-          <button type="submit" class="btn-primary" id="saveSiteBtn">Save Website</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- DELETE CONFIRMATION MODAL -->
-  <div class="modal-backdrop" id="deleteModal">
-    <div class="modal-card" style="max-width: 390px;">
-      <div class="modal-header" style="margin-bottom: 12px;">
-        <h2 class="modal-title">ওয়েবসাইট ডিলিট করবেন?</h2>
-        <button class="close-modal-btn" onclick="closeDeleteModal()">&times;</button>
-      </div>
-      <p style="font-size:14px; color:var(--text-secondary); line-height:1.5;">
-        আপনি কি নিশ্চিতভাবে <strong id="deleteTargetName"></strong> পোর্টাল থেকে মুছে ফেলতে চান?
-      </p>
-      <div class="modal-footer">
-        <button type="button" class="btn-secondary" onclick="closeDeleteModal()">Cancel</button>
-        <button type="button" class="btn-danger" id="confirmDeleteBtn">Delete</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- FULLSCREEN WEBSITE LAUNCHER OVERLAY -->
-  <div class="launcher-overlay" id="launcherOverlay">
-    <div class="launcher-bar">
-      <div class="launcher-left">
-        <button class="back-portal-btn" onclick="closeLauncher()">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="19" y1="12" x2="5" y2="12"></line>
-            <polyline points="12 19 5 12 12 5"></polyline>
-          </svg>
-          <span>Portal</span>
-        </button>
-        <div class="launcher-site-info" id="launcherSiteInfo"></div>
-      </div>
-      <div class="launcher-right">
-        <button class="list-btn edit" id="launcherEditBtn">Edit</button>
-        <button class="list-btn open" onclick="openCurrentInNewTab()">Open in New Tab ↗</button>
-      </div>
-    </div>
-    <iframe id="siteViewerFrame"></iframe>
-  </div>
-
-  <!-- FULL WINDOW DRAG & DROP OVERLAY -->
-  <div class="drop-overlay" id="dropOverlay">
-    <div style="width:60px; height:60px; border-radius:18px; background:#2563EB; color:#fff; display:flex; align-items:center; justify-content:center;">
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-    </div>
-    <div style="font-size:18px; font-weight:700; color:#18181B;">Drop HTML File Here</div>
-    <div style="font-size:13.5px; color:#52525B;">ফাইলটি পোর্টালে যোগ করতে ছেড়ে দিন</div>
-  </div>
-
-  <!-- TOAST -->
-  <div class="toast" id="toast"></div>
-
-  <script>
-    /* ================= PRE-BUNDLED GITHUB PAGES SITES ================= */
-    const DEFAULT_GITHUB_SITES = [
-  {
-    "id": "builtin_one_line_formatter",
-    "name": "One-Line Formatter",
-    "fileName": "One-Line-Formatter.html",
-    "url": "sites/one-line-formatter/index.html",
-    "color": "#3B82F6",
-    "iconType": "formatter",
-    "logoUrl": "",
-    "isBuiltIn": true,
-    "order": 1
-  },
-  {
-    "id": "builtin_sms_range_finder",
-    "name": "SMS Range Finder",
-    "fileName": "SMS-Range-Finder.html",
-    "url": "sites/sms-range-finder/index.html",
-    "color": "#10B981",
-    "iconType": "sms",
-    "logoUrl": "",
-    "isBuiltIn": true,
-    "order": 2
-  },
-  {
-    "id": "builtin_otp_manager_pro",
-    "name": "OTP Manager PRO",
-    "fileName": "OTP-Manager-PRO.html",
-    "url": "sites/otp-manager-pro/index.html",
-    "color": "#8B5CF6",
-    "iconType": "otp",
-    "logoUrl": "",
-    "isBuiltIn": true,
-    "order": 3
-  },
-  {
-    "id": "builtin_tempmail_hub",
-    "name": "TempMail Hub",
-    "fileName": "TempMail-Hub.html",
-    "url": "sites/tempmail-hub/index.html",
-    "color": "#F97316",
-    "iconType": "mail",
-    "logoUrl": "",
-    "isBuiltIn": true,
-    "order": 4
-  },
-  {
-    "id": "builtin_authgenix",
-    "name": "AuthGenix",
-    "fileName": "AuthGenix.html",
-    "url": "sites/authgenix/index.html",
-    "color": "#2563EB",
-    "iconType": "shield",
-    "logoUrl": "",
-    "isBuiltIn": true,
-    "order": 5
-  },
-  {
-    "id": "builtin_instagram_viewer",
-    "name": "Instagram Viewer",
-    "fileName": "Instagram-Profile-Viewer.html",
-    "url": "sites/instagram-viewer/index.html",
-    "color": "#EC4899",
-    "iconType": "insta",
-    "logoUrl": "",
-    "isBuiltIn": true,
-    "order": 6
-  },
-  {
-    "id": "builtin_synccore_pro",
-    "name": "SyncCore Pro",
-    "fileName": "SyncCore-Pro.html",
-    "url": "sites/synccore-pro/index.html",
-    "color": "#6366F1",
-    "iconType": "synccore",
-    "logoUrl": "",
-    "isBuiltIn": true,
-    "order": 7
-  },
-  {
-    "id": "builtin_number_generator",
-    "name": "Number Generator",
-    "fileName": "random-number-generator.html",
-    "url": "sites/number-generator/index.html",
-    "color": "#14B8A6",
-    "iconType": "number",
-    "logoUrl": "",
-    "isBuiltIn": true,
-    "order": 8
-  }
-];
-
-    const BUILTIN_SVGS = {
-      formatter: `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="14" y2="15"/><polyline points="17 13 20 15 17 17"/></svg>`,
-      sms: `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><circle cx="9" cy="10" r="1" fill="white"/><circle cx="12" cy="10" r="1" fill="white"/><circle cx="15" cy="10" r="1" fill="white"/></svg>`,
-      otp: `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16" r="1.5" fill="white"/></svg>`,
-      mail: `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>`,
-      shield: `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>`,
-      insta: `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>`,
-      synccore: `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>`,
-      number: `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></svg>`
-    };
-
-    /* ================= STATE & INDEXEDDB STORAGE ================= */
-    const DB_NAME = 'WebsitePortalGH_DB_v1';
-    const DB_VERSION = 1;
-    const STORE_NAME = 'websites';
-
-    const PALETTE = [
-      '#3B82F6', // Blue
-      '#10B981', // Emerald
-      '#8B5CF6', // Purple
-      '#F97316', // Coral/Orange
-      '#2563EB', // Royal Blue
-      '#EC4899', // Pink
-      '#6366F1', // Indigo
-      '#14B8A6'  // Teal
-    ];
-
-    let db = null;
-    let websites = [];
-    let currentLayout = localStorage.getItem('portal_layout') || 'grid';
-    let searchQuery = '';
-    let activeSiteId = null;
-    let deleteTargetId = null;
-
-    // Form temporary states
-    let pendingHtmlContent = '';
-    let pendingSiteUrl = '';
-    let pendingFileName = '';
-    let pendingLogoDataUrl = '';
-    let pendingIconType = '';
-    let selectedColor = PALETTE[0];
-
-    function initDB() {
-      return new Promise((resolve, reject) => {
-        const request = indexedDB.open(DB_NAME, DB_VERSION);
-        request.onupgradeneeded = (e) => {
-          const database = e.target.result;
-          if (!database.objectStoreNames.contains(STORE_NAME)) {
-            database.createObjectStore(STORE_NAME, { keyPath: 'id' });
-          }
-        };
-        request.onsuccess = (e) => {
-          db = e.target.result;
-          resolve(db);
-        };
-        request.onerror = (e) => reject(e.target.error);
-      });
-    }
-
-    function getAllWebsites() {
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_NAME, 'readonly');
-        const store = tx.objectStore(STORE_NAME);
-        const req = store.getAll();
-        req.onsuccess = () => {
-          const list = req.result || [];
-          list.sort((a, b) => (a.order ?? a.createdAt ?? 0) - (b.order ?? b.createdAt ?? 0));
-          resolve(list);
-        };
-        req.onerror = () => reject(req.error);
-      });
-    }
-
-    function putWebsite(site) {
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_NAME, 'readwrite');
-        const store = tx.objectStore(STORE_NAME);
-        const req = store.put(site);
-        req.onsuccess = () => resolve();
-        req.onerror = () => reject(req.error);
-      });
-    }
-
-    function removeWebsite(id) {
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_NAME, 'readwrite');
-        const store = tx.objectStore(STORE_NAME);
-        const req = store.delete(id);
-        req.onsuccess = () => resolve();
-        req.onerror = () => reject(req.error);
-      });
-    }
-
-    function clearAllWebsites() {
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_NAME, 'readwrite');
-        const store = tx.objectStore(STORE_NAME);
-        const req = store.clear();
-        req.onsuccess = () => resolve();
-        req.onerror = () => reject(req.error);
-      });
-    }
-
-    async function ensureDefaultSitesLoaded() {
-      const seeded = localStorage.getItem('gh_portal_seeded_v1');
-      if (!seeded && websites.length === 0) {
-        for (const s of DEFAULT_GITHUB_SITES) {
-          await putWebsite({ ...s, createdAt: Date.now() });
-        }
-        localStorage.setItem('gh_portal_seeded_v1', 'true');
-        websites = await getAllWebsites();
-      }
-    }
-
-    async function resetToGitHubDefaults() {
-      await clearAllWebsites();
-      for (const s of DEFAULT_GITHUB_SITES) {
-        await putWebsite({ ...s, createdAt: Date.now() });
-      }
-      localStorage.setItem('gh_portal_seeded_v1', 'true');
-      websites = await getAllWebsites();
-      closeDrawer();
-      renderPortal();
-      showToast('সবগুলো ডিফল্ট ওয়েবসাইট রিসেট হয়েছে');
-    }
-
-    /* ================= RENDERING ================= */
-    function escapeHtml(str) {
-      const div = document.createElement('div');
-      div.textContent = str;
-      return div.innerHTML;
-    }
-
-    function getInitials(name) {
-      const clean = (name || 'W').trim();
-      const words = clean.split(/\s+/);
-      if (words.length >= 2) {
-        return (words[0][0] + words[1][0]).toUpperCase();
-      }
-      return clean.slice(0, 2).toUpperCase();
-    }
-
-    function renderLogoMarkup(site) {
-      if (site.logoUrl) {
-        return `<div class="site-logo-render" style="background:transparent;"><img src="${site.logoUrl}" alt="${escapeHtml(site.name)}" /></div>`;
-      }
-      const bg = site.color || '#3B82F6';
-      if (site.iconType && BUILTIN_SVGS[site.iconType]) {
-        return `<div class="site-logo-render" style="background:${bg}; box-shadow: 0 8px 18px ${bg}38;">${BUILTIN_SVGS[site.iconType]}</div>`;
-      }
-      return `<div class="site-logo-render" style="background:${bg}; box-shadow: 0 8px 18px ${bg}38;">${escapeHtml(getInitials(site.name))}</div>`;
-    }
-
-    function renderPortal() {
-      const container = document.getElementById('portalContainer');
-      const filtered = websites.filter(s =>
-        s.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        (s.fileName && s.fileName.toLowerCase().includes(searchQuery.toLowerCase()))
-      );
-
-      document.getElementById('gridViewBtn').classList.toggle('active', currentLayout === 'grid');
-      document.getElementById('listViewBtn').classList.toggle('active', currentLayout === 'list');
-
-      if (filtered.length === 0) {
-        container.className = '';
-        container.innerHTML = `
-          <div class="empty-state">
-            <div class="empty-icon">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                <rect x="3" y="3" width="18" height="18" rx="4"></rect>
-                <line x1="12" y1="8" x2="12" y2="16"></line>
-                <line x1="8" y1="12" x2="16" y2="12"></line>
-              </svg>
-            </div>
-            <h3>${searchQuery ? 'কোনো ওয়েবসাইট পাওয়া যায়নি' : 'কোনো HTML ফাইল নেই'}</h3>
-            <p>${searchQuery ? 'অন্য নাম দিয়ে সার্চ করে দেখুন।' : 'নতুন HTML ফাইল আপলোড করে আপনার পোর্টাল সাজান।'}</p>
-            ${searchQuery ? '' : `<button class="btn-primary" onclick="openAddModal()">+ Add HTML File</button>`}
-          </div>
-        `;
-        return;
-      }
-
-      if (currentLayout === 'grid') {
-        container.className = 'portal-grid';
-        container.innerHTML = filtered.map(site => `
-          <div class="grid-item" onclick="launchSite('${site.id}')" title="${escapeHtml(site.name)}">
-            <div class="grid-card-box">
-              <div class="card-actions" onclick="event.stopPropagation()">
-                <button class="icon-action-btn edit" title="Edit" onclick="openEditModal('${site.id}')">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
-                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
-                  </svg>
-                </button>
-                <button class="icon-action-btn delete" title="Delete" onclick="openDeleteModal('${site.id}')">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="3 6 5 6 21 6"></polyline>
-                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
-                  </svg>
-                </button>
-              </div>
-              ${renderLogoMarkup(site)}
-            </div>
-            <div class="grid-site-name">${escapeHtml(site.name)}</div>
-          </div>
-        `).join('');
-      } else {
-        container.className = 'portal-list';
-        container.innerHTML = filtered.map(site => `
-          <div class="list-item" onclick="launchSite('${site.id}')">
-            <div class="list-left">
-              ${renderLogoMarkup(site)}
-              <div class="list-info">
-                <div class="list-site-name">${escapeHtml(site.name)}</div>
-                <div class="list-site-meta">${escapeHtml(site.fileName || 'index.html')}</div>
-              </div>
-            </div>
-            <div class="list-actions" onclick="event.stopPropagation()">
-              <button class="list-btn open" onclick="launchSite('${site.id}')">Open</button>
-              <button class="list-btn edit" onclick="openEditModal('${site.id}')">Edit</button>
-              <button class="list-btn delete" onclick="openDeleteModal('${site.id}')">Delete</button>
-            </div>
-          </div>
-        `).join('');
-      }
-    }
-
-    function setLayout(mode) {
-      currentLayout = mode;
-      localStorage.setItem('portal_layout', mode);
-      renderPortal();
-    }
-
-    /* ================= SEARCH ================= */
-    const searchInput = document.getElementById('searchInput');
-    const searchClearBtn = document.getElementById('searchClearBtn');
-
-    searchInput.addEventListener('input', (e) => {
-      searchQuery = e.target.value;
-      searchClearBtn.classList.toggle('visible', searchQuery.length > 0);
-      renderPortal();
-    });
-
-    searchClearBtn.addEventListener('click', () => {
-      searchQuery = '';
-      searchInput.value = '';
-      searchClearBtn.classList.remove('visible');
-      renderPortal();
-      searchInput.focus();
-    });
-
-    function resetSearch(e) {
-      if (e) e.preventDefault();
-      searchQuery = '';
-      searchInput.value = '';
-      searchClearBtn.classList.remove('visible');
-      renderPortal();
-    }
-
-    /* ================= ADD & EDIT MODAL LOGIC ================= */
-    function renderColorSwatches() {
-      const container = document.getElementById('colorSwatches');
-      container.innerHTML = PALETTE.map(hex => `
-        <button type="button" class="swatch ${hex === selectedColor ? 'active' : ''}"
-          style="background:${hex};"
-          onclick="selectSwatchColor('${hex}')"></button>
-      `).join('');
-    }
-
-    function selectSwatchColor(hex) {
-      selectedColor = hex;
-      renderColorSwatches();
-      updateLogoPreview();
-    }
-
-    function updateLogoPreview() {
-      const preview = document.getElementById('logoPreviewBox');
-      const clearBtn = document.getElementById('clearLogoBtn');
-      const currentName = document.getElementById('websiteNameInput').value || 'Web';
-
-      if (pendingLogoDataUrl) {
-        preview.innerHTML = `<img src="${pendingLogoDataUrl}" style="width:48px; height:48px; object-fit:contain; border-radius:12px;" />`;
-        clearBtn.style.display = 'inline-block';
-      } else if (pendingIconType && BUILTIN_SVGS[pendingIconType]) {
-        preview.innerHTML = `<div style="width:46px; height:46px; border-radius:13px; background:${selectedColor}; color:#fff; display:flex; align-items:center; justify-content:center;">${BUILTIN_SVGS[pendingIconType]}</div>`;
-        clearBtn.style.display = 'none';
-      } else {
-        preview.innerHTML = `<div style="width:46px; height:46px; border-radius:13px; background:${selectedColor}; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:18px;">${escapeHtml(getInitials(currentName))}</div>`;
-        clearBtn.style.display = 'none';
-      }
-    }
-
-    document.getElementById('websiteNameInput').addEventListener('input', updateLogoPreview);
-
-    function openAddModal(preloadedFile = null) {
-      document.getElementById('editSiteId').value = '';
-      document.getElementById('modalTitle').textContent = 'নতুন HTML ওয়েবসাইট যোগ করুন';
-      document.getElementById('saveSiteBtn').textContent = 'Add Website';
-      document.getElementById('htmlFileLabel').textContent = 'HTML ফাইল আপলোড করুন (.html)';
-      document.getElementById('websiteNameInput').value = '';
-      document.getElementById('htmlFileInput').value = '';
-      document.getElementById('logoFileInput').value = '';
-
-      pendingHtmlContent = '';
-      pendingSiteUrl = '';
-      pendingFileName = '';
-      pendingLogoDataUrl = '';
-      pendingIconType = '';
-      selectedColor = PALETTE[websites.length % PALETTE.length];
-
-      const dropZone = document.getElementById('htmlDropZone');
-      dropZone.classList.remove('has-file');
-      document.getElementById('htmlFileNameDisplay').textContent = 'ফাইল নির্বাচন করতে ক্লিক করুন';
-      document.getElementById('htmlFileSubDisplay').textContent = 'সাপোর্টেড ফরম্যাট: .html, .htm';
-
-      renderColorSwatches();
-      updateLogoPreview();
-      document.getElementById('siteModal').classList.add('open');
-
-      if (preloadedFile) {
-        processHtmlFile(preloadedFile);
-      }
-    }
-
-    function openEditModal(id) {
-      const site = websites.find(s => s.id === id);
-      if (!site) return;
-
-      document.getElementById('editSiteId').value = site.id;
-      document.getElementById('modalTitle').textContent = 'ওয়েবসাইট এডিট করুন';
-      document.getElementById('saveSiteBtn').textContent = 'Update Website';
-      document.getElementById('htmlFileLabel').textContent = 'HTML ফাইল পরিবর্তন করুন (ঐচ্ছিক)';
-      document.getElementById('websiteNameInput').value = site.name;
-      document.getElementById('htmlFileInput').value = '';
-      document.getElementById('logoFileInput').value = '';
-
-      pendingHtmlContent = site.htmlContent || '';
-      pendingSiteUrl = site.url || '';
-      pendingFileName = site.fileName || 'index.html';
-      pendingLogoDataUrl = site.logoUrl || '';
-      pendingIconType = site.iconType || '';
-      selectedColor = site.color || PALETTE[0];
-
-      const dropZone = document.getElementById('htmlDropZone');
-      dropZone.classList.add('has-file');
-      document.getElementById('htmlFileNameDisplay').textContent = `বর্তমান ফাইল: ${pendingFileName}`;
-      document.getElementById('htmlFileSubDisplay').textContent = 'নতুন ফাইল আপলোড করতে চাইলে এখানে ক্লিক করুন';
-
-      renderColorSwatches();
-      updateLogoPreview();
-      document.getElementById('siteModal').classList.add('open');
-    }
-
-    function closeSiteModal() {
-      document.getElementById('siteModal').classList.remove('open');
-    }
-
-    function handleHtmlFileSelect(e) {
-      const file = e.target.files[0];
-      if (file) processHtmlFile(file);
-    }
-
-    function processHtmlFile(file) {
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        pendingHtmlContent = ev.target.result;
-        pendingSiteUrl = ''; // Override with uploaded HTML content
-        pendingFileName = file.name;
-
-        const dropZone = document.getElementById('htmlDropZone');
-        dropZone.classList.add('has-file');
-        document.getElementById('htmlFileNameDisplay').textContent = file.name;
-        document.getElementById('htmlFileSubDisplay').textContent = `${(file.size / 1024).toFixed(1)} KB • আপলোডের জন্য প্রস্তুত`;
-
-        const nameInput = document.getElementById('websiteNameInput');
-        if (!nameInput.value.trim()) {
-          const titleMatch = pendingHtmlContent.match(/<title[^>]*>([^<]+)<\/title>/i);
-          if (titleMatch && titleMatch[1].trim()) {
-            nameInput.value = titleMatch[1].trim();
-          } else {
-            nameInput.value = file.name.replace(/\.(html|htm)$/i, '');
-          }
-          updateLogoPreview();
-        }
-      };
-      reader.readAsText(file);
-    }
-
-    function handleLogoFileSelect(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        const img = new Image();
-        img.onload = () => {
-          const canvas = document.createElement('canvas');
-          const maxDim = 160;
-          let w = img.width;
-          let h = img.height;
-          if (w > maxDim || h > maxDim) {
-            if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
-            else { w = Math.round(w * maxDim / h); h = maxDim; }
-          }
-          canvas.width = w;
-          canvas.height = h;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, w, h);
-          pendingLogoDataUrl = canvas.toDataURL('image/png');
-          updateLogoPreview();
-        };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function clearUploadedLogo() {
-      pendingLogoDataUrl = '';
-      document.getElementById('logoFileInput').value = '';
-      updateLogoPreview();
-    }
-
-    async function handleSaveSite(e) {
-      e.preventDefault();
-      const editId = document.getElementById('editSiteId').value;
-      const name = document.getElementById('websiteNameInput').value.trim();
-
-      if (!name) {
-        showToast('অনুগ্রহ করে ওয়েবসাইটের নাম দিন');
-        return;
-      }
-
-      if (!pendingHtmlContent && !pendingSiteUrl) {
-        showToast('অনুগ্রহ করে একটি HTML ফাইল নির্বাচন করুন');
-        return;
-      }
-
-      if (editId) {
-        const existing = websites.find(s => s.id === editId);
-        const updated = {
-          ...existing,
-          name,
-          fileName: pendingFileName,
-          htmlContent: pendingHtmlContent,
-          url: pendingSiteUrl,
-          logoUrl: pendingLogoDataUrl,
-          iconType: pendingIconType,
-          color: selectedColor,
-          updatedAt: Date.now()
-        };
-        await putWebsite(updated);
-        showToast('ওয়েবসাইট আপডেট হয়েছে');
-      } else {
-        const newSite = {
-          id: 'site_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-          name,
-          fileName: pendingFileName,
-          htmlContent: pendingHtmlContent,
-          url: '',
-          logoUrl: pendingLogoDataUrl,
-          iconType: '',
-          color: selectedColor,
-          createdAt: Date.now(),
-          order: websites.length + 1
-        };
-        await putWebsite(newSite);
-        localStorage.setItem('gh_portal_seeded_v1', 'true');
-        showToast('নতুন ওয়েবসাইট যোগ হয়েছে');
-      }
-
-      websites = await getAllWebsites();
-      closeSiteModal();
-      renderPortal();
-    }
-
-    /* ================= DELETE LOGIC ================= */
-    function openDeleteModal(id) {
-      const site = websites.find(s => s.id === id);
-      if (!site) return;
-      deleteTargetId = id;
-      document.getElementById('deleteTargetName').textContent = site.name;
-      document.getElementById('deleteModal').classList.add('open');
-    }
-
-    function closeDeleteModal() {
-      deleteTargetId = null;
-      document.getElementById('deleteModal').classList.remove('open');
-    }
-
-    document.getElementById('confirmDeleteBtn').addEventListener('click', async () => {
-      if (!deleteTargetId) return;
-      await removeWebsite(deleteTargetId);
-      websites = await getAllWebsites();
-      closeDeleteModal();
-      renderPortal();
-      showToast('ওয়েবসাইট ডিলিট করা হয়েছে');
-    });
-
-    /* ================= LAUNCHER VIEWER ================= */
-    function launchSite(id) {
-      const site = websites.find(s => s.id === id);
-      if (!site) return;
-      activeSiteId = id;
-
-      const info = document.getElementById('launcherSiteInfo');
-      let miniIcon = '';
-      if (site.logoUrl) {
-        miniIcon = `<img src="${site.logoUrl}" style="width:100%;height:100%;object-fit:contain;">`;
-      } else if (site.iconType && BUILTIN_SVGS[site.iconType]) {
-        miniIcon = `<div style="transform:scale(0.55);display:flex;">${BUILTIN_SVGS[site.iconType]}</div>`;
-      } else {
-        miniIcon = escapeHtml(getInitials(site.name));
-      }
-
-      info.innerHTML = `
-        <div style="width:26px; height:26px; border-radius:7px; overflow:hidden; display:flex; align-items:center; justify-content:center; background:${site.logoUrl ? 'transparent' : site.color}; color:#fff; font-size:11px; font-weight:700;">
-          ${miniIcon}
-        </div>
-        <span>${escapeHtml(site.name)}</span>
-      `;
-
-      document.getElementById('launcherEditBtn').onclick = () => {
-        closeLauncher();
-        openEditModal(id);
-      };
-
-      const frame = document.getElementById('siteViewerFrame');
-      if (site.htmlContent) {
-        frame.removeAttribute('src');
-        frame.srcdoc = site.htmlContent;
-      } else if (site.url) {
-        frame.removeAttribute('srcdoc');
-        frame.src = site.url;
-      }
-
-      document.getElementById('launcherOverlay').classList.add('open');
-    }
-
-    function closeLauncher() {
-      document.getElementById('launcherOverlay').classList.remove('open');
-      const frame = document.getElementById('siteViewerFrame');
-      frame.removeAttribute('src');
-      frame.removeAttribute('srcdoc');
-      activeSiteId = null;
-    }
-
-    function openCurrentInNewTab() {
-      const site = websites.find(s => s.id === activeSiteId);
-      if (!site) return;
-      if (site.htmlContent) {
-        const blob = new Blob([site.htmlContent], { type: 'text/html;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        window.open(url, '_blank');
-      } else if (site.url) {
-        window.open(site.url, '_blank');
-      }
-    }
-
-    /* ================= DRAWER & BACKUP ================= */
-    document.getElementById('openDrawerBtn').addEventListener('click', () => {
-      document.getElementById('drawerBackdrop').classList.add('open');
-      document.getElementById('sideDrawer').classList.add('open');
-    });
-
-    function closeDrawer() {
-      document.getElementById('drawerBackdrop').classList.remove('open');
-      document.getElementById('sideDrawer').classList.remove('open');
-    }
-
-    function exportBackup() {
-      const payload = JSON.stringify({ version: 1, exportedAt: new Date().toISOString(), websites }, null, 2);
-      const blob = new Blob([payload], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `website-portal-backup-${new Date().toISOString().slice(0, 10)}.json`;
-      a.click();
-      closeDrawer();
-      showToast('ব্যাকআপ ফাইল ডাউনলোড হয়েছে');
-    }
-
-    function importBackup(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = async (ev) => {
-        try {
-          const data = JSON.parse(ev.target.result);
-          if (Array.isArray(data.websites)) {
-            for (const site of data.websites) {
-              await putWebsite(site);
-            }
-            localStorage.setItem('gh_portal_seeded_v1', 'true');
-            websites = await getAllWebsites();
-            renderPortal();
-            showToast(`${data.websites.length}টি ওয়েবসাইট রিস্টোর হয়েছে`);
-          }
-        } catch (err) {
-          showToast('ভুল ব্যাকআপ ফাইল!');
-        }
-        closeDrawer();
-      };
-      reader.readAsText(file);
-    }
-
-    /* ================= DRAG & DROP ANYWHERE ================= */
-    let dragCounter = 0;
-    window.addEventListener('dragenter', (e) => {
-      e.preventDefault();
-      dragCounter++;
-      document.getElementById('dropOverlay').classList.add('active');
-    });
-    window.addEventListener('dragleave', (e) => {
-      e.preventDefault();
-      dragCounter--;
-      if (dragCounter <= 0) {
-        dragCounter = 0;
-        document.getElementById('dropOverlay').classList.remove('active');
-      }
-    });
-    window.addEventListener('dragover', (e) => e.preventDefault());
-    window.addEventListener('drop', (e) => {
-      e.preventDefault();
-      dragCounter = 0;
-      document.getElementById('dropOverlay').classList.remove('active');
-      const file = e.dataTransfer.files[0];
-      if (file && /\.(html|htm)$/i.test(file.name)) {
-        openAddModal(file);
-      } else if (file) {
-        showToast('শুধুমাত্র .html ফাইল ড্রপ করুন');
-      }
-    });
-
-    /* Escape Key Handler */
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        if (document.getElementById('launcherOverlay').classList.contains('open')) closeLauncher();
-        else if (document.getElementById('siteModal').classList.contains('open')) closeSiteModal();
-        else if (document.getElementById('deleteModal').classList.contains('open')) closeDeleteModal();
-        else if (document.getElementById('sideDrawer').classList.contains('open')) closeDrawer();
-      }
-    });
-
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      toast.textContent = msg;
-      toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 2600);
-    }
-
-    /* ================= INIT ================= */
-    (async function boot() {
-      await initDB();
-      websites = await getAllWebsites();
-      await ensureDefaultSitesLoaded();
-      renderPortal();
-    })();
-  </script>
-</body>
-</html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10172a">
+<title>TempMail Hub — Temporary Email Directory</title>
+<style>
+:root{color-scheme:dark;--bg:#0a1020;--panel:#121c32;--panel2:#17243e;--text:#f3f6ff;--muted:#a6b4d0;--line:#2b3b5e;--accent:#a9c4ff;--accent2:#7c9df5;--good:#83dfc1}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#263d70 0,transparent 45%),linear-gradient(180deg,#0a1020,#0d1426 55%,#0a1020);color:var(--text);font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+.wrap{width:min(1160px,calc(100% - 34px));margin:auto;padding:30px 0 55px}.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 0 22px}.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.2px}.brandmark{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,#a9c4ff,#7899ed);color:#101a32;box-shadow:0 8px 24px #7899ed35}.brand small{display:block;color:var(--muted);font-size:11px;font-weight:600;letter-spacing:1.3px;text-transform:uppercase}.navtag{border:1px solid #3a4e78;background:#172440;color:#c9d8ff;padding:7px 12px;border-radius:99px;font-size:12px}
+.hero{text-align:center;padding:48px 12px 28px}.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid #3b507b;background:#14213a;color:#cbd9ff;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:700;letter-spacing:.7px}.dot{width:7px;height:7px;background:var(--good);border-radius:50%;box-shadow:0 0 0 4px #83dfc11c}h1{font-size:clamp(34px,6vw,58px);line-height:1.08;letter-spacing:-1.8px;margin:19px 0 13px}.gradient{background:linear-gradient(90deg,#dce7ff,#91b3ff 55%,#b9a8ff);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{max-width:690px;margin:0 auto;color:var(--muted);font-size:16px}
+.panel{margin:26px auto 20px;padding:17px;border:1px solid var(--line);border-radius:19px;background:#111b30d9;box-shadow:0 18px 55px #0003;backdrop-filter:blur(12px)}.tools{display:grid;grid-template-columns:1fr 220px;gap:11px}.field{position:relative}.field svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);opacity:.65}.tools input,.tools select{width:100%;min-width:0;background:#0c1528;border:1px solid #304263;color:var(--text);border-radius:12px;padding:13px 15px;font:inherit;outline:none}.tools input{padding-left:44px}.tools input:focus,.tools select:focus{border-color:var(--accent2);box-shadow:0 0 0 3px #7c9df522}.tools input::placeholder{color:#8090af}.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:13px}.stat{display:flex;align-items:center;gap:8px;padding:7px 11px;border-radius:10px;background:#182641;color:var(--muted);font-size:12px}.stat strong{color:#edf3ff;font-size:14px}.stat .mini{color:var(--good)}
+.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:30px 2px 15px}.sectionhead h2{font-size:19px;margin:0;letter-spacing:-.3px}.sectionhead p{margin:3px 0 0;color:var(--muted);font-size:12px}.sortnote{color:var(--muted);font-size:12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:14px}.card{position:relative;overflow:hidden;background:linear-gradient(145deg,#17243d,#111b30 78%);border:1px solid #2a3b5d;border-radius:17px;padding:17px;display:flex;flex-direction:column;min-height:178px;transition:transform .2s,border-color .2s,box-shadow .2s}.card:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,#8eafff,transparent);opacity:0;transition:opacity .2s}.card:hover{transform:translateY(-4px);border-color:#647fb7;box-shadow:0 14px 30px #0003}.card:hover:before{opacity:1}.top{display:flex;align-items:center;gap:12px}.logo{width:43px;height:43px;flex:none;border-radius:13px;background:linear-gradient(145deg,#2c4169,#1c2b49);border:1px solid #405982;display:grid;place-items:center;font-weight:800;color:#d5e2ff;font-size:13px}.top h2{font-size:15px;margin:0 0 2px}.domain{font-size:12px;color:#9eafd0;overflow-wrap:anywhere}.desc{font-size:13px;color:var(--muted);margin:14px 0;flex:1}.visit{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:#101a31;background:linear-gradient(100deg,#c6d7ff,#94b2ff);font-weight:800;border-radius:10px;padding:9px 13px;font-size:13px;transition:filter .2s}.visit:hover{filter:brightness(1.08)}.empty{display:none;text-align:center;color:var(--muted);padding:45px 15px;border:1px dashed #344767;border-radius:16px}.empty strong{display:block;color:var(--text);font-size:16px;margin-bottom:5px}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:23px}.infobox{background:#121d32;border:1px solid var(--line);border-radius:15px;padding:15px 17px;color:var(--muted);font-size:12px}.infobox b{display:block;color:#e7eeff;font-size:13px;margin-bottom:4px}.footer{border-top:1px solid #263654;margin-top:27px;padding-top:17px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:#8292b1;font-size:11px}.footer a{color:#b7caff;text-decoration:none}.footer a:hover{text-decoration:underline}
+@media(max-width:650px){.wrap{width:min(100% - 24px,1160px);padding-top:15px}.nav{padding-bottom:8px}.navtag{font-size:10px}.hero{padding:42px 4px 20px}.hero p{font-size:14px}.tools{grid-template-columns:1fr}.sectionhead{align-items:start;flex-direction:column}.sortnote{display:none}.info{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.card{min-height:165px}}
+</style></head>
+<body><main class="wrap">
+<nav class="nav"><div class="brand"><div class="brandmark">✉</div><div>TempMail Hub<small>Directory &amp; quick access</small></div></div><span class="navtag">TEMPORARY EMAIL DIRECTORY</span></nav>
+<header class="hero"><span class="eyebrow"><i class="dot"></i> SIMPLE · QUICK · ORGANIZED</span><h1>Temporary Email<br><span class="gradient">Directory</span></h1><p>অস্থায়ী ইমেইল ইনবক্সের ওয়েবসাইটগুলো এক জায়গায়। নাম বা ডোমেইন দিয়ে খুঁজুন, ক্যাটাগরি বেছে নিন এবং সরাসরি ওয়েবসাইটে যান।</p></header>
+<section class="panel"><div class="tools"><div class="field"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="search" type="search" placeholder="নাম বা ডোমেইন দিয়ে খুঁজুন…" aria-label="Search websites"></div><select id="category" aria-label="Category"><option value="all">সব ওয়েবসাইট</option><option value="quick">দ্রুত / স্বল্পমেয়াদি</option><option value="inbox">Temporary inbox</option><option value="alias">Email Alias / Forwarding</option><option value="directory">Directories &amp; Lists</option></select></div><div class="stats"><div class="stat">মোট ওয়েবসাইট <strong id="total">0</strong></div><div class="stat">ফলাফল <strong id="shown">0</strong></div><div class="stat"><span class="mini">●</span> সার্চ ও ফিল্টার চালু</div></div></section>
+<div class="sectionhead"><div><h2>ওয়েবসাইট তালিকা</h2><p>পছন্দের সাইটটি বেছে Visit Website চাপুন</p></div><span class="sortnote">লিংকগুলো নতুন ট্যাবে খুলবে ↗</span></div>
+<section class="grid" id="grid">
+
+<!-- 1. Original Sites -->
+<article class="card" data-cat="quick" data-search="10 minute mail 10minutemail.com দ্রুত, স্বল্পমেয়াদি ইনবক্স">
+<div class="top"><div class="logo">1M</div><div><h2>10 Minute Mail</h2><div class="domain">10minutemail.com</div></div></div><p class="desc">দ্রুত, স্বল্পমেয়াদি ইনবক্স</p><a class="visit" href="https://10minutemail.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="quick" data-search="10 minute mail (net) 10minutemail.net স্বল্পমেয়াদি অস্থায়ী ইমেইল">
+<div class="top"><div class="logo">1M</div><div><h2>10 Minute Mail (net)</h2><div class="domain">10minutemail.net</div></div></div><p class="desc">স্বল্পমেয়াদি অস্থায়ী ইমেইল</p><a class="visit" href="https://10minutemail.net/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="quick" data-search="10minemail 10minemail.com temporary email service">
+<div class="top"><div class="logo">1</div><div><h2>10minemail</h2><div class="domain">10minemail.com</div></div></div><p class="desc">Temporary email service</p><a class="visit" href="https://10minemail.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="temp-mail temp-mail.org জনপ্রিয় disposable inbox">
+<div class="top"><div class="logo">TM</div><div><h2>Temp-Mail</h2><div class="domain">temp-mail.org</div></div></div><p class="desc">জনপ্রিয় disposable inbox</p><a class="visit" href="https://temp-mail.org/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="temp-mail.io temp-mail.io temporary address ও inbox">
+<div class="top"><div class="logo">TM</div><div><h2>Temp-Mail.io</h2><div class="domain">temp-mail.io</div></div></div><p class="desc">Temporary address ও inbox</p><a class="visit" href="https://temp-mail.io/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="yopmail yopmail.com সহজ disposable inbox">
+<div class="top"><div class="logo">Y</div><div><h2>YOPmail</h2><div class="domain">yopmail.com</div></div></div><p class="desc">সহজ disposable inbox</p><a class="visit" href="https://yopmail.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="yopmail (net) yopmail.net yopmail-এর বিকল্প ডোমেইন">
+<div class="top"><div class="logo">YN</div><div><h2>YOPmail (net)</h2><div class="domain">yopmail.net</div></div></div><p class="desc">YOPmail-এর বিকল্প ডোমেইন</p><a class="visit" href="https://yopmail.net/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="guerrilla mail www.guerrillamail.com অস্থায়ী ইমেইল ও ইনবক্স">
+<div class="top"><div class="logo">GM</div><div><h2>Guerrilla Mail</h2><div class="domain">www.guerrillamail.com</div></div></div><p class="desc">অস্থায়ী ইমেইল ও ইনবক্স</p><a class="visit" href="https://www.guerrillamail.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="mailinator www.mailinator.com public disposable inbox">
+<div class="top"><div class="logo">M</div><div><h2>Mailinator</h2><div class="domain">www.mailinator.com</div></div></div><p class="desc">Public disposable inbox</p><a class="visit" href="https://www.mailinator.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="emailondeck www.emailondeck.com temporary email address">
+<div class="top"><div class="logo">E</div><div><h2>EmailOnDeck</h2><div class="domain">www.emailondeck.com</div></div></div><p class="desc">Temporary email address</p><a class="visit" href="https://www.emailondeck.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="dropmail dropmail.me disposable inbox ও ঠিকানা">
+<div class="top"><div class="logo">D</div><div><h2>DropMail</h2><div class="domain">dropmail.me</div></div></div><p class="desc">Disposable inbox ও ঠিকানা</p><a class="visit" href="https://dropmail.me/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="getnada getnada.com অস্থায়ী ইমেইল ইনবক্স">
+<div class="top"><div class="logo">G</div><div><h2>GetNada</h2><div class="domain">getnada.com</div></div></div><p class="desc">অস্থায়ী ইমেইল ইনবক্স</p><a class="visit" href="https://getnada.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="mail.tm mail.tm disposable email ও api">
+<div class="top"><div class="logo">MT</div><div><h2>Mail.tm</h2><div class="domain">mail.tm</div></div></div><p class="desc">Disposable email ও API</p><a class="visit" href="https://mail.tm/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="mohmal www.mohmal.com temporary inbox">
+<div class="top"><div class="logo">M</div><div><h2>Mohmal</h2><div class="domain">www.mohmal.com</div></div></div><p class="desc">Temporary inbox</p><a class="visit" href="https://www.mohmal.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="tempmailo tempmailo.com temporary email service">
+<div class="top"><div class="logo">T</div><div><h2>Tempmailo</h2><div class="domain">tempmailo.com</div></div></div><p class="desc">Temporary email service</p><a class="visit" href="https://tempmailo.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="quick" data-search="minuteinbox minuteinbox.com স্বল্প সময়ের ইনবক্স">
+<div class="top"><div class="logo">M</div><div><h2>MinuteInbox</h2><div class="domain">minuteinbox.com</div></div></div><p class="desc">স্বল্প সময়ের ইনবক্স</p><a class="visit" href="https://minuteinbox.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="maildrop maildrop.cc no-signup disposable inbox">
+<div class="top"><div class="logo">M</div><div><h2>Maildrop</h2><div class="domain">maildrop.cc</div></div></div><p class="desc">No-signup disposable inbox</p><a class="visit" href="https://maildrop.cc/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="inboxes inboxes.com temporary inbox service">
+<div class="top"><div class="logo">I</div><div><h2>Inboxes</h2><div class="domain">inboxes.com</div></div></div><p class="desc">Temporary inbox service</p><a class="visit" href="https://inboxes.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="emailnator www.emailnator.com disposable email address">
+<div class="top"><div class="logo">E</div><div><h2>Emailnator</h2><div class="domain">www.emailnator.com</div></div></div><p class="desc">Disposable email address</p><a class="visit" href="https://www.emailnator.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="generator.email generator.email ইমেইল জেনারেটর ও ইনবক্স">
+<div class="top"><div class="logo">GE</div><div><h2>Generator.email</h2><div class="domain">generator.email</div></div></div><p class="desc">ইমেইল জেনারেটর ও ইনবক্স</p><a class="visit" href="https://generator.email/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="fakermail www.fakermail.com temporary inbox service">
+<div class="top"><div class="logo">F</div><div><h2>FakerMail</h2><div class="domain">www.fakermail.com</div></div></div><p class="desc">Temporary inbox service</p><a class="visit" href="https://www.fakermail.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="tmailor tmailor.com temporary email service">
+<div class="top"><div class="logo">T</div><div><h2>Tmailor</h2><div class="domain">tmailor.com</div></div></div><p class="desc">Temporary email service</p><a class="visit" href="https://tmailor.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="priyo email priyo.email disposable email provider">
+<div class="top"><div class="logo">PE</div><div><h2>Priyo Email</h2><div class="domain">priyo.email</div></div></div><p class="desc">Disposable email provider</p><a class="visit" href="https://priyo.email/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="quick" data-search="1secmail www.1secmail.com দ্রুত disposable inbox">
+<div class="top"><div class="logo">1</div><div><h2>1secmail</h2><div class="domain">www.1secmail.com</div></div></div><p class="desc">দ্রুত disposable inbox</p><a class="visit" href="https://www.1secmail.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="quick" data-search="tempmail ninja tempmail.ninja temporary email provider">
+<div class="top"><div class="logo">TN</div><div><h2>Tempmail Ninja</h2><div class="domain">tempmail.ninja</div></div></div><p class="desc">Temporary email provider</p><a class="visit" href="https://tempmail.ninja/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="quick" data-search="temporary-mail temporary-mail.net temporary email service">
+<div class="top"><div class="logo">TM</div><div><h2>Temporary-Mail</h2><div class="domain">temporary-mail.net</div></div></div><p class="desc">Temporary email service</p><a class="visit" href="https://temporary-mail.net/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="mail.gw mail.gw disposable email provider">
+<div class="top"><div class="logo">MG</div><div><h2>Mail.gw</h2><div class="domain">mail.gw</div></div></div><p class="desc">Disposable email provider</p><a class="visit" href="https://mail.gw/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="mailsac mailsac.com inbox ও testing service">
+<div class="top"><div class="logo">M</div><div><h2>Mailsac</h2><div class="domain">mailsac.com</div></div></div><p class="desc">Inbox ও testing service</p><a class="visit" href="https://mailsac.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="kuku.lu m.kuku.lu disposable email service">
+<div class="top"><div class="logo">KL</div><div><h2>Kuku.lu</h2><div class="domain">m.kuku.lu</div></div></div><p class="desc">Disposable email service</p><a class="visit" href="https://m.kuku.lu/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="muellmail muellmail.com temporary inbox">
+<div class="top"><div class="logo">M</div><div><h2>Muellmail</h2><div class="domain">muellmail.com</div></div></div><p class="desc">Temporary inbox</p><a class="visit" href="https://muellmail.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="tempr.email tempr.email temporary email inbox">
+<div class="top"><div class="logo">TE</div><div><h2>Tempr.email</h2><div class="domain">tempr.email</div></div></div><p class="desc">Temporary email inbox</p><a class="visit" href="https://tempr.email/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="boomlify boomlify.com temporary email service">
+<div class="top"><div class="logo">B</div><div><h2>Boomlify</h2><div class="domain">boomlify.com</div></div></div><p class="desc">Temporary email service</p><a class="visit" href="https://boomlify.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="mail7 mail7.io temporary email service; availability may vary">
+<div class="top"><div class="logo">M</div><div><h2>Mail7</h2><div class="domain">mail7.io</div></div></div><p class="desc">Temporary email service</p><a class="visit" href="https://mail7.io/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="altaddress altaddress.org alternative email address service">
+<div class="top"><div class="logo">A</div><div><h2>AltAddress</h2><div class="domain">altaddress.org</div></div></div><p class="desc">Alternative email address service</p><a class="visit" href="https://altaddress.org/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="cryptogmail cryptogmail.com disposable email service">
+<div class="top"><div class="logo">C</div><div><h2>Cryptogmail</h2><div class="domain">cryptogmail.com</div></div></div><p class="desc">Disposable email service</p><a class="visit" href="https://cryptogmail.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="mailnesia mailnesia.com temporary inbox">
+<div class="top"><div class="logo">M</div><div><h2>Mailnesia</h2><div class="domain">mailnesia.com</div></div></div><p class="desc">Temporary inbox</p><a class="visit" href="https://mailnesia.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="tempail tempail.com temporary email inbox">
+<div class="top"><div class="logo">T</div><div><h2>Tempail</h2><div class="domain">tempail.com</div></div></div><p class="desc">Temporary email inbox</p><a class="visit" href="https://tempail.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="emailfake emailfake.com disposable email provider">
+<div class="top"><div class="logo">E</div><div><h2>EmailFake</h2><div class="domain">emailfake.com</div></div></div><p class="desc">Disposable email provider</p><a class="visit" href="https://emailfake.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="mail-fake mail-fake.com disposable email provider">
+<div class="top"><div class="logo">MF</div><div><h2>Mail-Fake</h2><div class="domain">mail-fake.com</div></div></div><p class="desc">Disposable email provider</p><a class="visit" href="https://mail-fake.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="email-fake email-fake.com disposable email provider">
+<div class="top"><div class="logo">EF</div><div><h2>Email-Fake</h2><div class="domain">email-fake.com</div></div></div><p class="desc">Disposable email provider</p><a class="visit" href="https://email-fake.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="tempm tempm.com disposable email provider">
+<div class="top"><div class="logo">T</div><div><h2>Tempm</h2><div class="domain">tempm.com</div></div></div><p class="desc">Disposable email provider</p><a class="visit" href="https://tempm.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="mail-temp mail-temp.com disposable email provider">
+<div class="top"><div class="logo">MT</div><div><h2>Mail-Temp</h2><div class="domain">mail-temp.com</div></div></div><p class="desc">Disposable email provider</p><a class="visit" href="https://mail-temp.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="dispostable www.dispostable.com disposable email inbox">
+<div class="top"><div class="logo">D</div><div><h2>Dispostable</h2><div class="domain">www.dispostable.com</div></div></div><p class="desc">Disposable email inbox</p><a class="visit" href="https://www.dispostable.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="throwawaymail www.throwawaymail.com temporary email service">
+<div class="top"><div class="logo">T</div><div><h2>ThrowAwayMail</h2><div class="domain">www.throwawaymail.com</div></div></div><p class="desc">Temporary email service</p><a class="visit" href="https://www.throwawaymail.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="fakemail www.fakemail.net disposable email inbox">
+<div class="top"><div class="logo">F</div><div><h2>FakeMail</h2><div class="domain">www.fakemail.net</div></div></div><p class="desc">Disposable email inbox</p><a class="visit" href="https://www.fakemail.net/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="mailpoof www.mailpoof.com temporary email service">
+<div class="top"><div class="logo">M</div><div><h2>MailPoof</h2><div class="domain">www.mailpoof.com</div></div></div><p class="desc">Temporary email service</p><a class="visit" href="https://www.mailpoof.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="throwaway email www.throwaway.email disposable email inbox">
+<div class="top"><div class="logo">TE</div><div><h2>ThrowAway Email</h2><div class="domain">www.throwaway.email</div></div></div><p class="desc">Disposable email inbox</p><a class="visit" href="https://www.throwaway.email/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="mail.cx mail.cx temporary email inbox">
+<div class="top"><div class="logo">MC</div><div><h2>Mail.cx</h2><div class="domain">mail.cx</div></div></div><p class="desc">Temporary email inbox</p><a class="visit" href="https://mail.cx/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="mailcatch www.mailcatch.com disposable email service">
+<div class="top"><div class="logo">M</div><div><h2>MailCatch</h2><div class="domain">www.mailcatch.com</div></div></div><p class="desc">Disposable email service</p><a class="visit" href="https://www.mailcatch.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="securetempmail securetempmail.com receive-only disposable inbox">
+<div class="top"><div class="logo">S</div><div><h2>SecureTempMail</h2><div class="domain">securetempmail.com</div></div></div><p class="desc">Receive-only disposable inbox</p><a class="visit" href="https://securetempmail.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="inboxkitten inboxkitten.com temporary public inbox">
+<div class="top"><div class="logo">I</div><div><h2>InboxKitten</h2><div class="domain">inboxkitten.com</div></div></div><p class="desc">Temporary public inbox</p><a class="visit" href="https://inboxkitten.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="moakt moakt.com temporary email provider">
+<div class="top"><div class="logo">M</div><div><h2>MOAKT</h2><div class="domain">moakt.com</div></div></div><p class="desc">Temporary email provider</p><a class="visit" href="https://moakt.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="temp postal temppostal.com temporary email service">
+<div class="top"><div class="logo">TP</div><div><h2>Temp Postal</h2><div class="domain">temppostal.com</div></div></div><p class="desc">Temporary email service</p><a class="visit" href="https://temppostal.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="temporaryemail.dev temporaryemail.dev temporary email and testing service">
+<div class="top"><div class="logo">TD</div><div><h2>TemporaryEmail.dev</h2><div class="domain">temporaryemail.dev</div></div></div><p class="desc">Temporary email and testing service</p><a class="visit" href="https://temporaryemail.dev/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="1secemail 1secemail.cc temporary email service">
+<div class="top"><div class="logo">1</div><div><h2>1SecEmail</h2><div class="domain">1secemail.cc</div></div></div><p class="desc">Temporary email service</p><a class="visit" href="https://1secemail.cc/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="alias" data-search="spamgourmet spamgourmet.com limited-use email aliases">
+<div class="top"><div class="logo">S</div><div><h2>SpamGourmet</h2><div class="domain">spamgourmet.com</div></div></div><p class="desc">Limited-use email aliases</p><a class="visit" href="https://spamgourmet.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="mytemp.email mytemp.email temporary email inbox">
+<div class="top"><div class="logo">ME</div><div><h2>MyTemp.email</h2><div class="domain">mytemp.email</div></div></div><p class="desc">Temporary email inbox</p><a class="visit" href="https://mytemp.email/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="fakeinbox fakeinbox.com disposable inbox">
+<div class="top"><div class="logo">F</div><div><h2>FakeInbox</h2><div class="domain">fakeinbox.com</div></div></div><p class="desc">Disposable inbox</p><a class="visit" href="https://fakeinbox.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="spambog spambog.com temporary inbox">
+<div class="top"><div class="logo">S</div><div><h2>Spambog</h2><div class="domain">spambog.com</div></div></div><p class="desc">Temporary inbox</p><a class="visit" href="https://spambog.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="spambog.de spambog.de temporary inbox">
+<div class="top"><div class="logo">SD</div><div><h2>Spambog.de</h2><div class="domain">spambog.de</div></div></div><p class="desc">Temporary inbox</p><a class="visit" href="https://spambog.de/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="spambox spambox.us disposable email service">
+<div class="top"><div class="logo">S</div><div><h2>Spambox</h2><div class="domain">spambox.us</div></div></div><p class="desc">Disposable email service</p><a class="visit" href="https://spambox.us/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="alias" data-search="trashmail www.trashmail.com disposable forwarding aliases">
+<div class="top"><div class="logo">T</div><div><h2>TrashMail</h2><div class="domain">www.trashmail.com</div></div></div><p class="desc">Disposable forwarding aliases</p><a class="visit" href="https://www.trashmail.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="alias" data-search="jetable www.jetable.org disposable email forwarding">
+<div class="top"><div class="logo">J</div><div><h2>Jetable</h2><div class="domain">www.jetable.org</div></div></div><p class="desc">Disposable email forwarding</p><a class="visit" href="https://www.jetable.org/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="mailnull www.mailnull.com disposable email service">
+<div class="top"><div class="logo">M</div><div><h2>MailNull</h2><div class="domain">www.mailnull.com</div></div></div><p class="desc">Disposable email service</p><a class="visit" href="https://www.mailnull.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="mintemail www.mintemail.com temporary email inbox">
+<div class="top"><div class="logo">M</div><div><h2>MintEmail</h2><div class="domain">www.mintemail.com</div></div></div><p class="desc">Temporary email inbox</p><a class="visit" href="https://www.mintemail.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="tempinbox www.tempinbox.com temporary email inbox">
+<div class="top"><div class="logo">T</div><div><h2>TempInbox</h2><div class="domain">www.tempinbox.com</div></div></div><p class="desc">Temporary email inbox</p><a class="visit" href="https://www.tempinbox.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="nada www.nada.ltd temporary email inbox">
+<div class="top"><div class="logo">N</div><div><h2>Nada</h2><div class="domain">www.nada.ltd</div></div></div><p class="desc">Temporary email inbox</p><a class="visit" href="https://www.nada.ltd/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="alias" data-search="addy.io addy.io privacy-focused email alias and forwarding">
+<div class="top"><div class="logo">AI</div><div><h2>Addy.io</h2><div class="domain">addy.io</div></div></div><p class="desc">Privacy-focused email alias and forwarding</p><a class="visit" href="https://addy.io/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="alias" data-search="simplelogin simplelogin.io email aliases that forward to your inbox">
+<div class="top"><div class="logo">S</div><div><h2>SimpleLogin</h2><div class="domain">simplelogin.io</div></div></div><p class="desc">Email aliases that forward to your inbox</p><a class="visit" href="https://simplelogin.io/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="alias" data-search="duckduckgo email protection duckduckgo.com private email aliases and tracker removal">
+<div class="top"><div class="logo">DE</div><div><h2>DuckDuckGo Email Protection</h2><div class="domain">duckduckgo.com</div></div></div><p class="desc">Private email aliases and tracker removal</p><a class="visit" href="https://duckduckgo.com/email/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="alias" data-search="firefox relay relay.firefox.com email masking and forwarding">
+<div class="top"><div class="logo">FR</div><div><h2>Firefox Relay</h2><div class="domain">relay.firefox.com</div></div></div><p class="desc">Email masking and forwarding</p><a class="visit" href="https://relay.firefox.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="alias" data-search="proton pass email aliases proton.me email aliases with proton pass">
+<div class="top"><div class="logo">PP</div><div><h2>Proton Pass Email Aliases</h2><div class="domain">proton.me</div></div></div><p class="desc">Email aliases with Proton Pass</p><a class="visit" href="https://proton.me/pass" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+
+<article class="card" data-cat="directory" data-search="alternativeto – temp mail alternatives alternativeto.net directory of alternative services">
+<div class="top"><div class="logo">AT</div><div><h2>AlternativeTo – Temp Mail</h2><div class="domain">alternativeto.net</div></div></div><p class="desc">Directory of alternative services</p><a class="visit" href="https://alternativeto.net/software/temp-mail/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="directory" data-search="stopreg – disposable email directory www.stopreg.com disposable email provider directory">
+<div class="top"><div class="logo">SD</div><div><h2>StopReg – Directory</h2><div class="domain">www.stopreg.com</div></div></div><p class="desc">Disposable email provider directory</p><a class="visit" href="https://www.stopreg.com/providers" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="directory" data-search="shieldsignup – provider directory www.shieldsignup.com temporary email and relay provider directory">
+<div class="top"><div class="logo">SP</div><div><h2>ShieldSignup</h2><div class="domain">www.shieldsignup.com</div></div></div><p class="desc">Temporary email and relay directory</p><a class="visit" href="https://www.shieldsignup.com/providers" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="directory" data-search="bouncecheck – 325+ providers bouncecheck.email disposable email provider directory">
+<div class="top"><div class="logo">B3</div><div><h2>BounceCheck (325+)</h2><div class="domain">bouncecheck.email</div></div></div><p class="desc">Disposable email provider directory</p><a class="visit" href="https://bouncecheck.email/tools/providers" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="directory" data-search="temporary email services directory www.inferse.com temporary email comparison directory">
+<div class="top"><div class="logo">TE</div><div><h2>Inferse Directory</h2><div class="domain">www.inferse.com</div></div></div><p class="desc">Temporary email comparison directory</p><a class="visit" href="https://www.inferse.com/best/temporary-email-services/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="directory" data-search="itechfaqs – temp mail list www.itechfaqs.com temporary email comparison directory">
+<div class="top"><div class="logo">IT</div><div><h2>iTechFAQs List</h2><div class="domain">www.itechfaqs.com</div></div></div><p class="desc">Temporary email comparison directory</p><a class="visit" href="https://www.itechfaqs.com/best/temporary-email-services/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+
+<article class="card" data-cat="inbox" data-search="freecustom.email freecustom.email temporary inbox with guest and account options">
+<div class="top"><div class="logo">FE</div><div><h2>FreeCustom.Email</h2><div class="domain">freecustom.email</div></div></div><p class="desc">Temporary inbox with guest options</p><a class="visit" href="https://freecustom.email/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="temp-mail.gg temp-mail.gg temporary email inbox">
+<div class="top"><div class="logo">TM</div><div><h2>Temp-Mail.gg</h2><div class="domain">temp-mail.gg</div></div></div><p class="desc">Temporary email inbox</p><a class="visit" href="https://temp-mail.gg/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="temp1mail temp1mail.com disposable email inbox">
+<div class="top"><div class="logo">T</div><div><h2>Temp1Mail</h2><div class="domain">temp1mail.com</div></div></div><p class="desc">Disposable email inbox</p><a class="visit" href="https://temp1mail.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="mailmomy mailmomy.com temporary email service">
+<div class="top"><div class="logo">M</div><div><h2>MailMomy</h2><div class="domain">mailmomy.com</div></div></div><p class="desc">Temporary email service</p><a class="visit" href="https://mailmomy.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="temporarymail.com temporarymail.com temporary email inbox">
+<div class="top"><div class="logo">TC</div><div><h2>TemporaryMail.com</h2><div class="domain">temporarymail.com</div></div></div><p class="desc">Temporary email inbox</p><a class="visit" href="https://temporarymail.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="xeramail xeramail.com disposable mailbox">
+<div class="top"><div class="logo">X</div><div><h2>Xeramail</h2><div class="domain">xeramail.com</div></div></div><p class="desc">Disposable mailbox</p><a class="visit" href="https://xeramail.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="quick" data-search="inboxdrop inbox-drop.com short-lived disposable inbox">
+<div class="top"><div class="logo">I</div><div><h2>InboxDrop</h2><div class="domain">inbox-drop.com</div></div></div><p class="desc">Short-lived disposable inbox</p><a class="visit" href="https://inbox-drop.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="tempmailito tempmailito.shop disposable inbox with otp and api features">
+<div class="top"><div class="logo">T</div><div><h2>TempMailito</h2><div class="domain">tempmailito.shop</div></div></div><p class="desc">Disposable inbox with OTP and API</p><a class="visit" href="https://tempmailito.shop/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="alias" data-search="33mail 33mail.com email alias forwarding service">
+<div class="top"><div class="logo">3</div><div><h2>33Mail</h2><div class="domain">33mail.com</div></div></div><p class="desc">Email alias forwarding service</p><a class="visit" href="https://33mail.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="alias" data-search="e4ward www.e4ward.com email forwarding aliases">
+<div class="top"><div class="logo">E</div><div><h2>E4ward</h2><div class="domain">www.e4ward.com</div></div></div><p class="desc">Email forwarding aliases</p><a class="visit" href="https://www.e4ward.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+
+<!-- 2. The Next 40+ Sites -->
+<article class="card" data-cat="alias" data-search="burner mail burnermail.io email alias browser extension">
+<div class="top"><div class="logo">BM</div><div><h2>Burner Mail</h2><div class="domain">burnermail.io</div></div></div><p class="desc">ব্রাউজার এক্সটেনশন সহ প্রাইভেট ইমেইল এলিয়াস</p><a class="visit" href="https://burnermail.io/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="smailpro smailpro.com temporary email generator and gmail">
+<div class="top"><div class="logo">SP</div><div><h2>Smailpro</h2><div class="domain">smailpro.com</div></div></div><p class="desc">অস্থায়ী জিমেইল এবং ইমেইল জেনারেটর</p><a class="visit" href="https://smailpro.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="tempmail.plus tempmail.plus secure temporary email inbox pin code">
+<div class="top"><div class="logo">TP</div><div><h2>TempMail.plus</h2><div class="domain">tempmail.plus</div></div></div><p class="desc">পিন কোড সহ সুরক্ষিত ডিসপোজেবল মেইল</p><a class="visit" href="https://tempmail.plus/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="quick" data-search="crazymailing crazymailing.com fast temporary email 10 minutes">
+<div class="top"><div class="logo">CM</div><div><h2>CrazyMailing</h2><div class="domain">crazymailing.com</div></div></div><p class="desc">১০ মিনিটের জন্য দ্রুত অস্থায়ী মেইল</p><a class="visit" href="https://www.crazymailing.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="mailto.space mailto.space free disposable email inbox">
+<div class="top"><div class="logo">MS</div><div><h2>MailTo.space</h2><div class="domain">mailto.space</div></div></div><p class="desc">সহজ ও ক্লিন ডিসপোজেবল ইমেইল ইনবক্স</p><a class="visit" href="https://mailto.space/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="alias" data-search="forward cat forward.cat free email forwarding alias">
+<div class="top"><div class="logo">FC</div><div><h2>Forward Cat</h2><div class="domain">forward.cat</div></div></div><p class="desc">সহজ অস্থায়ী ইমেইল ফরোয়ার্ডিং সার্ভিস</p><a class="visit" href="https://forward.cat/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="harakirimail harakirimail.com free disposable email">
+<div class="top"><div class="logo">HM</div><div><h2>HarakiriMail</h2><div class="domain">harakirimail.com</div></div></div><p class="desc">iOS অ্যাপ সহ ফ্রি ডিসপোজেবল ইমেইল</p><a class="visit" href="https://harakirimail.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="owlymail owlymail.com free temp mail alert">
+<div class="top"><div class="logo">OM</div><div><h2>OwlyMail</h2><div class="domain">owlymail.com</div></div></div><p class="desc">ওয়েব নোটিফিকেশন সহ টেম্প মেইল</p><a class="visit" href="https://owlymail.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="luxusmail luxusmail.org disposable email">
+<div class="top"><div class="logo">LM</div><div><h2>LuxusMail</h2><div class="domain">luxusmail.org</div></div></div><p class="desc">ফ্রি অস্থায়ী ইমেইল ইনবক্স</p><a class="visit" href="https://luxusmail.org/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="emaildrop emaildrop.io free disposable email provider">
+<div class="top"><div class="logo">ED</div><div><h2>Emaildrop</h2><div class="domain">emaildrop.io</div></div></div><p class="desc">স্প্যাম মুক্ত ডিসপোজেবল ইনবক্স</p><a class="visit" href="https://emaildrop.io/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="alias" data-search="altmails altmails.com unlimited email aliases">
+<div class="top"><div class="logo">AM</div><div><h2>Altmails</h2><div class="domain">altmails.com</div></div></div><p class="desc">আনলিমিটেড ফ্রি ইমেইল এলিয়াস ও ফরোয়ার্ডিং</p><a class="visit" href="https://altmails.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="alias" data-search="icloud hide my email icloud.com apple email alias">
+<div class="top"><div class="logo">IC</div><div><h2>iCloud Hide My Email</h2><div class="domain">icloud.com</div></div></div><p class="desc">অ্যাপল ব্যবহারকারীদের জন্য প্রাইভেট ইমেইল এলিয়াস</p><a class="visit" href="https://www.icloud.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="internxt temp mail internxt.com/temporary-email secure disposable mail">
+<div class="top"><div class="logo">IN</div><div><h2>Internxt Temp Mail</h2><div class="domain">internxt.com</div></div></div><p class="desc">ইন্টারনেক্সট-এর সুরক্ষিত টেম্প মেইল সেবা</p><a class="visit" href="https://internxt.com/temporary-email" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="alias" data-search="improvmx improvmx.com custom domain email forwarding">
+<div class="top"><div class="logo">IM</div><div><h2>ImprovMX</h2><div class="domain">improvmx.com</div></div></div><p class="desc">কাস্টম ডোমেইনের জন্য ফ্রি ইমেইল ফরোয়ার্ডিং</p><a class="visit" href="https://improvmx.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="alias" data-search="forwardemail forwardemail.net open source email forwarding">
+<div class="top"><div class="logo">FE</div><div><h2>ForwardEmail</h2><div class="domain">forwardemail.net</div></div></div><p class="desc">ওপেন সোর্স প্রাইভেসি ফোকাসড ইমেইল ফরোয়ার্ডিং</p><a class="visit" href="https://forwardemail.net/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="inboxes.app inboxes.app temporary email inbox">
+<div class="top"><div class="logo">IA</div><div><h2>Inboxes.app</h2><div class="domain">inboxes.app</div></div></div><p class="desc">ক্লিন ও ফাস্ট টেম্পোরারি ইনবক্স</p><a class="visit" href="https://inboxes.app/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="tempmail.be tempmail.be disposable email">
+<div class="top"><div class="logo">TB</div><div><h2>TempMail.be</h2><div class="domain">tempmail.be</div></div></div><p class="desc">সহজ অস্থায়ী ইমেইল সেবা</p><a class="visit" href="https://tempmail.be/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="mails.wtf mails.wtf temporary email generator">
+<div class="top"><div class="logo">MW</div><div><h2>Mails.wtf</h2><div class="domain">mails.wtf</div></div></div><p class="desc">মজার ডোমেইন সহ টেম্প মেইল</p><a class="visit" href="https://mails.wtf/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="alias" data-search="bulc.club bulc.club email alias and filtering">
+<div class="top"><div class="logo">BC</div><div><h2>Bulc.club</h2><div class="domain">bulc.club</div></div></div><p class="desc">স্প্যাম ফিল্টারিং ও আনলিমিটেড ইমেইল এলিয়াস</p><a class="visit" href="https://bulc.club/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="disposable.email disposable.email temp inbox">
+<div class="top"><div class="logo">DE</div><div><h2>Disposable.email</h2><div class="domain">disposable.email</div></div></div><p class="desc">সহজ ডিসপোজেবল ইমেইল ইনবক্স</p><a class="visit" href="https://disposable.email/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="alias" data-search="spamex spamex.com disposable email addresses">
+<div class="top"><div class="logo">SX</div><div><h2>Spamex</h2><div class="domain">spamex.com</div></div></div><p class="desc">স্প্যামেক্স ডিসপোজেবল ইমেইল অ্যাড্রেস</p><a class="visit" href="https://spamex.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="tmpmail.net tmpmail.net disposable email">
+<div class="top"><div class="logo">TN</div><div><h2>TmpMail.net</h2><div class="domain">tmpmail.net</div></div></div><p class="desc">ফাস্ট ও ফ্রি টেম্প মেইল ইনবক্স</p><a class="visit" href="https://tmpmail.net/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="fake-mail.net fake-mail.net temporary email">
+<div class="top"><div class="logo">FM</div><div><h2>Fake-mail.net</h2><div class="domain">fake-mail.net</div></div></div><p class="desc">অস্থায়ী ফেক ইমেইল ইনবক্স</p><a class="visit" href="https://fake-mail.net/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="tempemail.co tempemail.co disposable email">
+<div class="top"><div class="logo">TC</div><div><h2>TempEmail.co</h2><div class="domain">tempemail.co</div></div></div><p class="desc">ওয়ান-টাইম ডিসপোজেবল ইমেইল</p><a class="visit" href="https://tempemail.co/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="get-temp-mail.com get-temp-mail.com disposable email">
+<div class="top"><div class="logo">GT</div><div><h2>Get-Temp-Mail</h2><div class="domain">get-temp-mail.com</div></div></div><p class="desc">দ্রুত অস্থায়ী ইমেইল জেনারেটর</p><a class="visit" href="https://get-temp-mail.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="tempmailin tempmailin.com receive email online">
+<div class="top"><div class="logo">TI</div><div><h2>TempMailin</h2><div class="domain">tempmailin.com</div></div></div><p class="desc">অনলাইনে ফ্রি ইমেইল রিসিভ করুন</p><a class="visit" href="https://tempmailin.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="temp-mail.vip temp-mail.vip premium temp mail">
+<div class="top"><div class="logo">TV</div><div><h2>Temp-mail.vip</h2><div class="domain">temp-mail.vip</div></div></div><p class="desc">ভিআইপি ডোমেইন সহ টেম্প মেইল</p><a class="visit" href="https://temp-mail.vip/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="tempmail.cool tempmail.cool temp inbox">
+<div class="top"><div class="logo">TC</div><div><h2>Tempmail.cool</h2><div class="domain">tempmail.cool</div></div></div><p class="desc">কুল ডোমেইন নেম সহ অস্থায়ী মেইল</p><a class="visit" href="https://tempmail.cool/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="tempmail.id tempmail.id disposable address">
+<div class="top"><div class="logo">TI</div><div><h2>Tempmail.id</h2><div class="domain">tempmail.id</div></div></div><p class="desc">সহজ ডিসপোজেবল ইমেইল অ্যাড্রেস</p><a class="visit" href="https://tempmail.id/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="tempmail.sbs tempmail.sbs temp email generator">
+<div class="top"><div class="logo">TS</div><div><h2>TempMail.sbs</h2><div class="domain">tempmail.sbs</div></div></div><p class="desc">টেম্পোরারি ইমেইল জেনারেটর</p><a class="visit" href="https://tempmail.sbs/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="temp-mailbox.com temp-mailbox.com anonymous email">
+<div class="top"><div class="logo">TM</div><div><h2>Temp-mailbox</h2><div class="domain">temp-mailbox.com</div></div></div><p class="desc">অ্যানোনিমাস ডিসপোজেবল মেইলবক্স</p><a class="visit" href="https://temp-mailbox.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="mail-bull.com mail-bull.com temporary email">
+<div class="top"><div class="logo">MB</div><div><h2>Mail-bull</h2><div class="domain">mail-bull.com</div></div></div><p class="desc">বিনা নিবন্ধনে অস্থায়ী ইমেইল</p><a class="visit" href="https://mail-bull.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="alias" data-search="bouncr bouncr.com disposeable email forwarding">
+<div class="top"><div class="logo">BR</div><div><h2>Bouncr</h2><div class="domain">bouncr.com</div></div></div><p class="desc">ডিসপোজেবল ইমেইল ফরোয়ার্ডিং সার্ভিস</p><a class="visit" href="https://bouncr.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="quick" data-search="mail-tester mail-tester.com test email spam score">
+<div class="top"><div class="logo">MT</div><div><h2>Mail-tester</h2><div class="domain">mail-tester.com</div></div></div><p class="desc">ইমেইল স্প্যাম স্কোর টেস্টিং ইনবক্স</p><a class="visit" href="https://www.mail-tester.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="trash-mail.com trash-mail.com disposable email">
+<div class="top"><div class="logo">TM</div><div><h2>Trash-mail.com</h2><div class="domain">trash-mail.com</div></div></div><p class="desc">ট্র্যাশ মেইল ফ্রি ইনবক্স</p><a class="visit" href="https://trash-mail.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="deadaddress deadaddress.com disposable email">
+<div class="top"><div class="logo">DA</div><div><h2>Deadaddress</h2><div class="domain">deadaddress.com</div></div></div><p class="desc">ফ্রি ডিসপোজেবল ইমেইল অ্যাড্রেস</p><a class="visit" href="https://deadaddress.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="alias" data-search="mutemail mutemail.com email forwarding">
+<div class="top"><div class="logo">MM</div><div><h2>Mutemail</h2><div class="domain">mutemail.com</div></div></div><p class="desc">ইমেইল মিউট ও ফরোয়ার্ডিং সেবা</p><a class="visit" href="https://mutemail.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="alias" data-search="ironvest blur ironvest.com masked emails">
+<div class="top"><div class="logo">IV</div><div><h2>IronVest Masked Email</h2><div class="domain">ironvest.com</div></div></div><p class="desc">প্রাইভেসি প্রোটেকশন ও মাস্কড ইমেইল</p><a class="visit" href="https://ironvest.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="alias" data-search="sneakemail sneakemail.com private email">
+<div class="top"><div class="logo">SE</div><div><h2>Sneakemail</h2><div class="domain">sneakemail.com</div></div></div><p class="desc">পুরোনো ও বিশ্বস্ত প্রাইভেট ইমেইল এলিয়াস</p><a class="visit" href="https://sneakemail.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+
+<!-- 3. Even More New Additions (Extra Bonus Sites) -->
+<article class="card" data-cat="inbox" data-search="anonymousemail anonymousemail.me temporary email provider">
+<div class="top"><div class="logo">AE</div><div><h2>AnonymousEmail</h2><div class="domain">anonymousemail.me</div></div></div><p class="desc">অ্যানোনিমাস অস্থায়ী ইমেইল</p><a class="visit" href="https://anonymousemail.me/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="gatormail gatormail.org disposable temporary email">
+<div class="top"><div class="logo">GM</div><div><h2>GatorMail</h2><div class="domain">gatormail.org</div></div></div><p class="desc">সহজ ডিসপোজেবল ইমেইল অ্যাড্রেস</p><a class="visit" href="https://gatormail.org/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="mailbox.org mailbox.org secure private email aliases">
+<div class="top"><div class="logo">MO</div><div><h2>Mailbox.org</h2><div class="domain">mailbox.org</div></div></div><p class="desc">নিরাপদ প্রাইভেট ইমেইল এলিয়াস (পেইড/ফ্রি-ট্রায়াল)</p><a class="visit" href="https://mailbox.org/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="fast-mail.org fast-mail.org temporary email generator">
+<div class="top"><div class="logo">FM</div><div><h2>Fast-Mail.org</h2><div class="domain">fast-mail.org</div></div></div><p class="desc">ফাস্ট টেম্প মেইল জেনারেটর</p><a class="visit" href="https://fast-mail.org/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="fakemailgenerator fakemailgenerator.com random email generator">
+<div class="top"><div class="logo">FG</div><div><h2>FakeMailGenerator</h2><div class="domain">fakemailgenerator.com</div></div></div><p class="desc">র‍্যান্ডম ইমেইল ইনবক্স জেনারেটর</p><a class="visit" href="http://www.fakemailgenerator.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="emailgenerator emailgenerator.org random temporary email">
+<div class="top"><div class="logo">EG</div><div><h2>EmailGenerator</h2><div class="domain">emailgenerator.org</div></div></div><p class="desc">ফেক এবং অস্থায়ী ইমেইল জেনারেটর</p><a class="visit" href="https://emailgenerator.org/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="tempmailaddress tempmailaddress.com simple temp email">
+<div class="top"><div class="logo">TA</div><div><h2>TempMailAddress</h2><div class="domain">tempmailaddress.com</div></div></div><p class="desc">সিম্পল টেম্পোরারি ইমেইল অ্যাড্রেস</p><a class="visit" href="https://tempmailaddress.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="quick" data-search="10minutemail.pro 10minutemail.pro quick professional temp mail">
+<div class="top"><div class="logo">1P</div><div><h2>10MinuteMail.pro</h2><div class="domain">10minutemail.pro</div></div></div><p class="desc">১০ মিনিটের প্রফেশনাল টেম্প মেইল</p><a class="visit" href="https://10minutemail.pro/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="alias" data-search="anonaddy anonaddy.com open source anonymous email forwarding">
+<div class="top"><div class="logo">AA</div><div><h2>AnonAddy</h2><div class="domain">anonaddy.com</div></div></div><p class="desc">ওপেন সোর্স অ্যানোনিমাস ইমেইল ফরোয়ার্ডিং</p><a class="visit" href="https://anonaddy.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="mailnesia mailnesia.com temporary email with auto click">
+<div class="top"><div class="logo">MN</div><div><h2>Mailnesia (Alt)</h2><div class="domain">mailnesia.com</div></div></div><p class="desc">অটো-অ্যাক্টিভেশন লিংক ক্লিকার সুবিধা</p><a class="visit" href="https://mailnesia.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="temp-mails temp-mails.com fast web temporary email">
+<div class="top"><div class="logo">TM</div><div><h2>Temp-Mails</h2><div class="domain">temp-mails.com</div></div></div><p class="desc">ফাস্ট ওয়েব টেম্পোরারি ইমেইল</p><a class="visit" href="https://temp-mails.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="guerrillamail.biz guerrillamail.biz alternate guerrilla domain">
+<div class="top"><div class="logo">GB</div><div><h2>GuerrillaMail (Biz)</h2><div class="domain">guerrillamail.biz</div></div></div><p class="desc">গেরিলা মেইলের অল্টারনেট ডোমেইন</p><a class="visit" href="https://www.guerrillamail.biz/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="mytrashmail mytrashmail.com public disposable email">
+<div class="top"><div class="logo">MT</div><div><h2>MyTrashMail</h2><div class="domain">mytrashmail.com</div></div></div><p class="desc">পাবলিক ডিসপোজেবল ইমেইল ইনবক্স</p><a class="visit" href="http://mytrashmail.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="inbox" data-search="tempmail.alt tempmail.alt temporary alternative email">
+<div class="top"><div class="logo">TA</div><div><h2>TempMail Alt</h2><div class="domain">tempmail.alt</div></div></div><p class="desc">অস্থায়ী ইমেইলের বিকল্প ঠিকানা</p><a class="visit" href="https://tempmail.alt/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+<article class="card" data-cat="quick" data-search="5minutemail 5minutemail.com super fast short email">
+<div class="top"><div class="logo">5M</div><div><h2>5MinuteMail</h2><div class="domain">5minutemail.com</div></div></div><p class="desc">খুব দ্রুত ৫ মিনিটের অস্থায়ী মেইল</p><a class="visit" href="https://5minutemail.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+
+</section><div class="empty" id="empty"><strong>কোনো ফলাফল পাওয়া যায়নি</strong>অন্য নাম বা ডোমেইন দিয়ে সার্চ করুন।</div>
+<section class="info"><div class="infobox"><b>ব্যবহারের আগে যাচাই করুন</b>প্রতিটি সাইটের সুবিধা, মেয়াদ, গোপনীয়তা নীতি ও বিনামূল্যের সীমা আলাদা হতে পারে।</div><div class="infobox"><b>নিরাপত্তা সতর্কতা</b>পাবলিক বা অস্থায়ী ইনবক্সে পাসওয়ার্ড রিসেট, ব্যাংকিং কিংবা সংবেদনশীল তথ্য গ্রহণ করবেন না।</div></section>
+<footer class="footer"><span>© TempMail Hub · ওয়েবসাইট ডিরেক্টরি</span><span>এটি লিংক ডিরেক্টরি; কোনো ইনবক্স এখানে হোস্ট করা হয় না।</span></footer>
+</main><script>
+const cards=[...document.querySelectorAll('.card')],search=document.getElementById('search'),category=document.getElementById('category');
+document.getElementById('total').textContent=cards.length;
+function filter(){const q=search.value.trim().toLowerCase(),c=category.value;let n=0;cards.forEach(card=>{const ok=(c==='all'||card.dataset.cat===c)&&((card.innerText+' '+(card.dataset.search||'')).toLowerCase().includes(q));card.style.display=ok?'flex':'none';if(ok)n++;});document.getElementById('shown').textContent=n;document.getElementById('empty').style.display=n?'none':'block';}
+search.addEventListener('input',filter);category.addEventListener('change',filter);filter();
+</script></body></html>
