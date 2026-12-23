@@ -387,181 +387,185 @@
 <div id="toast">✅ Copied</div>
 
 <script>
-    // ── SEED POOLS FOR RANDOM NAME & MATCHING USERNAME GENERATION ──
+    // ── UPDATED SEED POOLS FOR ALL COUNTRIES (FORMAT: Ashik Adnan -> ashik_adnan_er_31) ──
     const seedPools = {
         bd: {
             male: [
-                "Tanvir", "Rakib", "Sajid", "Fahim", "Naim", "Arif", "Zahid", "Mahmud", "Shakil", "Rohan",
-                "Mehedi", "Tarek", "Imran", "Sabbir", "Ashik", "Rayhan", "Nadim", "Farhan", "Tamim", "Arafat",
-                "Rifat", "Siam", "Abir", "Nayeem", "Hasib", "Jubayer", "Maruf", "Nasim", "Shuvo", "Tawsif",
-                "Mushfiq", "Taskin", "Litton", "Soumya", "Najmul", "Afif", "Taijul", "Rubel", "Anamul", "Imrul",
-                "Nafees", "Alok", "Tapash", "Aftab", "Naeem", "Shafiul", "Nazmul", "Nasir", "Sohag", "Mithun",
-                "Nurul", "Mahedi", "Naimur", "Ariful", "Abu", "Khaled", "Yasir", "Shadman", "Zakir", "Towhid",
-                "Tanzid", "Parvez", "Shamim", "Rishad", "Tanzim", "Nahid", "Jaker", "Salman", "Adnan", "Sadman",
-                "Tahmid", "Ishfaq", "Abrar", "Ahnaf", "Daiyan", "Zayan", "Ayman", "Safwan", "Redwan", "Ridwan",
-                "Arman", "Kamran", "Irfan", "Zishan", "Rashed", "Faisal", "Sohel", "Jihad", "Shanto", "hridoy"
+                "Ashik", "Adnan", "Tariq", "Saif", "Fardin", "Nafis", "Raihan", "Mahir", "Zarif", "Shafin",
+                "Wasif", "Arian", "Nabil", "Rafi", "Labib", "Sadat", "Wasi", "Zayed", "Ahnaf", "Ehsan",
+                "Faiyaz", "Hamza", "Ibrahim", "Junaid", "Kawsar", "Limon", "Masud", "Noman", "Omar", "Parvej",
+                "Qazi", "Rasel", "Saad", "Talha", "Umar", "Wahid", "Yusuf", "Zia", "Akash", "Babar",
+                "Delwar", "Enam", "Faruk", "Golam", "Habib", "Iqbal", "Jamal", "Kamal", "Liton", "Mizan",
+                "Nasir", "Osman", "Polash", "Ripon", "Sumon", "Tuhin", "Alamin", "Bappy", "Didar", "Emran",
+                "Forhad", "Hridoy", "Istiak", "Jahid", "Khairul", "Mamun", "Nahian", "Opu", "Pavel", "Riaz",
+                "Sajib", "Tanmoy", "Utsho", "Yeasin", "Zobayer", "Afnan", "Bishal", "Dipu", "Fahad", "Rony"
             ],
             female: [
-                "Nusrat", "Sadia", "Tasnim", "Farzana", "Mim", "Sumaiya", "Jannat", "Tanjina", "Samia", "Lamia",
-                "Mahiya", "Anika", "Nadia", "Raisa", "Maliha", "Humaira", "Sanjida", "Afia", "Tahmina", "Sharmin",
-                "Faria", "Sabrina", "Laboni", "Nabila", "Ishrat", "Tania", "Rupa", "Puja", "Promi", "Mithila",
-                "Tanjin", "Safa", "Sabila", "Tasnuba", "Arin", "Pori", "Mahi", "Bidya", "Joya", "Dilara",
-                "Suborna", "Shomi", "Bipasha", "Aupee", "Richi", "Tisha", "Bindu", "Shokh", "Sarika", "Orsha",
-                "Purnima", "Apu", "Bubly", "Keya", "Toma", "Airin", "Nigar", "Salma", "Rumana", "Fargana",
-                "Nahida", "Ritu", "Fahima", "Shamima", "Lata", "Khadija", "Panna", "Sultana", "Rabeya", "Marufa",
-                "Zarin", "Tasnia", "Fabiha", "Maisa", "Samiha", "Nawshin", "Zeba", "Bushra", "Muntaha", "Atiya",
-                "Ayesha", "Fatema", "Mariam", "Halima", "Amina", "Rukaiya", "Sumona", "Nishi", "Tumpa", "Moni"
+                "Tasfia", "Noshin", "Maisha", "Raida", "Subah", "Zoya", "Ananya", "Mehnaz", "Fariha", "Sadia",
+                "Orpita", "Nafisa", "Tabassum", "Samira", "Afsana", "Brishti", "Chaity", "Dipa", "Eshita", "Farhana",
+                "Giti", "Hena", "Israt", "Jui", "Kakoli", "Liza", "Mitu", "Nipa", "Oishi", "Priya",
+                "Rima", "Shila", "Trisha", "Urmi", "Varsha", "Zakia", "Afrin", "Bithi", "Champa", "Dola",
+                "Eva", "Ferdousi", "Hasna", "Jhumur", "Kaniz", "Laila", "Monira", "Nazia", "Popy", "Roksana",
+                "Sonia", "Tania", "Yasmin", "Zinnia", "Adiba", "Bushra", "Dina", "Elma", "Faria", "Humayra",
+                "Inaya", "Jannatul", "Kazi", "Lubna", "Mahbuba", "Nadia", "Paromita", "Raisa", "Saima", "Tamanna",
+                "Umme", "Warda", "Yusra", "Zarin", "Alisha", "Borna", "Diya", "Ema", "Fatima", "Noor"
             ],
             last: [
-                "Ahmed", "Hossain", "Islam", "Rahman", "Khan", "Hasan", "Mahmud", "Alam", "Sikder", "Sarkar",
-                "Uddin", "Mia", "Sheikh", "Munshi", "Kabir", "Azad", "Bashar", "Haque", "Karim", "Latif",
-                "Molla", "Mannan", "Rana", "Akter", "Begum", "Khatun", "Sultana", "Parvin", "Nahar", "Jahan",
-                "Mirza", "Dewan", "Gazi", "Kazi", "Syed", "Mir", "Shah", "Roy", "Das", "Saha",
-                "Sen", "Bose", "Dutta", "Mondal", "Biswas", "Halder", "Bari", "Fakir", "ali", "miah"
+                "Adnan", "Siddiqui", "Chowdhury", "Talukder", "Bhuiyan", "Mazumder", "Patwary", "Howlader", "Khandaker", "Miah",
+                "Sarder", "Prodhan", "Tarafder", "Joarder", "Bepari", "Matubber", "Mridha", "Shikder", "Akanda", "Pramanik",
+                "Mandal", "Sarker", "Debnath", "Nandi", "Pal", "Karmakar", "Barua", "Chakma", "Marma", "Tripura",
+                "Alamgir", "Farooq", "Zaman", "Hossain", "Rahman", "Kabir", "Mahbub", "Anwar", "Mostafa", "Rashid",
+                "Sattar", "Mannan", "Hannan", "Quddus", "Sobhan", "Tofazzal", "Mofazzal", "Reza", "Habib", "Amin"
             ]
         },
         usa: {
             male: [
-                "Liam", "Noah", "Oliver", "Elijah", "James", "William", "Lucas", "Henry", "Jack", "Levi",
-                "Mateo", "Daniel", "Michael", "Mason", "Ethan", "Logan", "Owen", "Samuel", "Jacob", "Asher",
-                "Aiden", "John", "Joseph", "Wyatt", "David", "Leo", "Luke", "Julian", "Hudson", "Matthew",
-                "Ezra", "Gabriel", "Carter", "Isaac", "Jayden", "Luca", "Anthony", "Dylan", "Lincoln", "Thomas",
-                "Elias", "Josiah", "Charles", "Caleb", "Miles", "Jaxon", "Isaiah", "Andrew", "Joshua", "Nathan",
-                "Nolan", "Adrian", "Eli", "Aaron", "Ryan", "Angel", "Cooper", "Waylon", "Easton", "Kai",
-                "Landon", "Colton", "Roman", "Axel", "Brooks", "Robert", "Ian", "Wesley", "Hunter", "Jordan",
-                "Jose", "Silas", "Parker", "Beau", "Weston", "Austin", "Connor", "Carson", "Xavier", "Cole"
+                "Caden", "Grayson", "Chase", "Brayden", "Tyler", "Gavin", "Kevin", "Brandon", "Justin", "Zachary",
+                "Christian", "Cameron", "Jace", "Evan", "Jason", "Eric", "Bentley", "Dominic", "Tristan", "Alex",
+                "Braxton", "Adam", "Maverick", "Bryson", "Sawyer", "Declan", "Emmett", "Harrison", "Bennett", "Max",
+                "Rowan", "Elliot", "Graham", "Finn", "Grant", "Tucker", "Brody", "Cole", "Preston", "Hayden",
+                "Brady", "Jake", "Sean", "Travis", "Spencer", "Garrett", "Cody", "Tanner", "Seth", "Trevor",
+                "Shane", "Brett", "Cory", "Derek", "Dustin", "Scott", "Jared", "Kyle", "Mitchell", "Phillip",
+                "Ross", "Steven", "Timothy", "Victor", "Walter", "Bradley", "Chad", "Craig", "Curtis", "Dean"
             ],
             female: [
-                "Olivia", "Emma", "Amelia", "Sophia", "Ava", "Mia", "Evelyn", "Luna", "Harper", "Camila",
-                "Sofia", "Emily", "Chloe", "Mila", "Violet", "Gianna", "Aria", "Ella", "Avery", "Hazel",
-                "Nora", "Layla", "Lily", "Aurora", "Nova", "Ellie", "Grace", "Isla", "Willow", "Zoe",
-                "Riley", "Stella", "Eliana", "Ivy", "Emilia", "Zoey", "Naomi", "Hannah", "Lucy", "Elena",
-                "Maya", "Leah", "Paisley", "Addison", "Natalie", "Everly", "Delilah", "Kinsley", "Ruby", "Sophie",
-                "Alice", "Claire", "Audrey", "Sadie", "Autumn", "Quinn", "Cora", "Athena", "Hailey", "Aubrey",
-                "Emery", "Anna", "Iris", "Bella", "Eloise", "Skylar", "Jade", "Arianna", "Maria", "Lydia",
-                "Sarah", "Nevaeh", "Ayla", "vera", "rose", "daisy", "haley", "brooke", "paige", "fiona"
+                "Madison", "Lauren", "Kayla", "Taylor", "Megan", "Alexis", "Samantha", "Jessica", "Ashley", "Amanda",
+                "Brittany", "Amber", "Danielle", "Rachel", "Rebecca", "Stephanie", "Nicole", "Heather", "Tiffany", "Crystal",
+                "Kimberly", "Michelle", "Jennifer", "Melissa", "Angela", "Amy", "Kathryn", "Christine", "Kelly", "Allison",
+                "Shannon", "Courtney", "Lindsay", "Erica", "Kristen", "Julie", "Monica", "Vanessa", "Brianna", "Sierra",
+                "Cheyenne", "Savannah", "Destiny", "Bailey", "Morgan", "Sydney", "Mackenzie", "Jordyn", "Payton", "Reagan",
+                "Kennedy", "Peyton", "London", "Brooklyn", "Skyler", "Kendall", "Rylee", "Hadley", "Piper", "Emerson",
+                "Finley", "Charlie", "Sawyer", "Rowan", "Teagan", "Sloane", "Blakely", "Camryn", "Dylan", "Presley"
             ],
             last: [
-                "Smith", "Johnson", "Brown", "Jones", "Garcia", "Miller", "Davis", "Wilson", "Thomas", "Taylor",
-                "Moore", "Jackson", "Martin", "Lee", "Perez", "White", "Harris", "Clark", "Lewis", "Walker",
-                "Young", "Allen", "King", "Wright", "Scott", "Torres", "Nguyen", "Hill", "Flores", "Green",
-                "Adams", "Nelson", "Baker", "Hall", "Rivera", "Mitchell", "Carter", "Roberts", "Gomez", "Evans",
-                "Turner", "Diaz", "Parker", "Cruz", "Edwards", "Collins", "Reyes", "Cook", "Morgan", "Bell"
+                "Anderson", "Thompson", "Martinez", "Robinson", "Rodriguez", "Hernandez", "Lopez", "Gonzalez", "Campbell", "Stewart",
+                "Sanchez", "Morris", "Rogers", "Reed", "Bailey", "Cooper", "Richardson", "Cox", "Howard", "Ward",
+                "Peterson", "Gray", "Ramirez", "James", "Watson", "Brooks", "Kelly", "Sanders", "Price", "Bennett",
+                "Wood", "Barnes", "Ross", "Henderson", "Coleman", "Jenkins", "Perry", "Powell", "Long", "Patterson",
+                "Hughes", "Butler", "Simmons", "Foster", "Bryant", "Alexander", "Russell", "Griffin", "Hayes", "Myers"
             ]
         },
         uk: {
             male: [
-                "Arthur", "George", "Harry", "Charlie", "Leo", "Finley", "Alfie", "Freddie", "Archie", "Theo",
-                "Oscar", "Edward", "Toby", "Jude", "Rory", "Tommy", "Hugo", "Callum", "Reuben", "Louie",
-                "Jasper", "Felix", "Ollie", "Stanley", "Albie", "Angus", "Caleb", "Dylan", "Reggie", "Rupert",
-                "Oakley", "Sonny", "Blake", "Brody", "Jenson", "Harvey", "Alex", "Frankie", "Ronnie", "Ralph",
-                "Milo", "Kian", "Luka", "Elliot", "Ezra", "Rowan", "Chester", "Hector", "Otis", "Leon",
-                "Myles", "Jesse", "Ellis", "Lewis", "Kyle", "Craig", "Ross", "Kieran", "Declan", "Conor",
-                "Sean", "Niall", "Gareth", "Rhys", "Owen", "Lloyd", "Alec", "Fraser", "Hamish", "Gavin"
+                "Sebastian", "Samuel", "Benjamin", "Joseph", "Daniel", "Matthew", "David", "James", "William", "Thomas",
+                "Joshua", "Luke", "Nathan", "Bradley", "Cameron", "Stuart", "Simon", "Peter", "Stephen", "Andrew",
+                "Philip", "Colin", "Keith", "Brian", "Alan", "Neil", "Clive", "Trevor", "Barry", "Terence",
+                "Raymond", "Norman", "Albert", "Ernest", "Walter", "Harold", "Leonard", "Adrian", "Julian", "Dominic",
+                "Marcus", "Giles", "Crispin", "Barnaby", "Toby", "Miles", "Alistair", "Ewan", "Duncan", "Gregor",
+                "Iain", "Malcolm", "Douglas", "Kenneth", "Gordon", "Bruce", "Donald", "Roderick", "Lachlan", "Finlay",
+                "Struan", "Arran", "Brodie", "Harris", "Oran", "Ruaridh", "Cian", "Darragh", "Eoin", "Padraig"
             ],
             female: [
-                "Isla", "Freya", "Willow", "Rosie", "Grace", "Daisy", "Sienna", "Poppy", "Elsie", "Phoebe",
-                "Evie", "Maisie", "Imogen", "Alice", "Ruby", "Millie", "Esme", "Maya", "Bonnie", "Harriet",
-                "Molly", "Bella", "Zara", "Erin", "Mabel", "Robyn", "Holly", "Clara", "Nancy", "Violet",
-                "Amber", "Orla", "Rose", "Darcey", "Lyla", "Iris", "Thea", "Hallie", "Maeve", "Lottie",
-                "Heidi", "Eliza", "Emilia", "Nia", "Ayla", "Katie", "Lauren", "Hannah", "Amy", "Megan",
-                "Gemma", "Hayley", "Jade", "Kelly", "Nicola", "Rachel", "Zoe", "Caitlin", "Fiona", "Georgia"
+                "Charlotte", "Eleanor", "Victoria", "Rebecca", "Catherine", "Alexandra", "Philippa", "Georgina", "Natasha", "Samantha",
+                "Louise", "Claire", "Sarah", "Emma", "Helen", "Joanna", "Amanda", "Alison", "Caroline", "Fiona",
+                "Jennifer", "Karen", "Lesley", "Linda", "Margaret", "Patricia", "Sandra", "Sharon", "Susan", "Tracey",
+                "Wendy", "Yvonne", "Gillian", "Jacqueline", "Janice", "Jeanette", "Julie", "Kerry", "Lorraine", "Mandy",
+                "Melanie", "Michelle", "Natalie", "Paula", "Sabrina", "Stacey", "Tanya", "Teresa", "Tina", "Vicky",
+                "Zoe", "Abigail", "Bethany", "Courtney", "Danielle", "Ellie", "Francesca", "Gabrielle", "Heather", "Jodie"
             ],
             last: [
-                "Davies", "Evans", "Walker", "Wright", "Hall", "Green", "Wood", "Bailey", "Cooper", "Ward",
-                "Turner", "Watson", "Morgan", "Bell", "Hunter", "Stewart", "Murray", "Bennett", "Shaw", "Simpson",
-                "Ellis", "Graham", "Chapman", "Palmer", "Knight", "Mason", "Gray", "Hunt", "Powell", "Cox",
-                "Holmes", "Mills", "Barnes", "Pearson", "Lloyd", "Butler", "Russell", "Barker", "Fisher", "Stevens",
-                "Jenkins", "Dixon", "Foster", "Rogers", "Reid", "Price", "Hughes", "Owen", "Ross", "Thomson"
+                "Taylor", "Williams", "Brown", "Wilson", "Johnson", "Robinson", "Thompson", "White", "Edwards", "Harris",
+                "Martin", "Jackson", "Clarke", "Clark", "Lewis", "King", "Scott", "Adams", "Baker", "Hill",
+                "Moore", "Young", "Allen", "Mitchell", "Carter", "Phillips", "Parker", "Collins", "Griffiths", "Morris",
+                "Kelly", "Cook", "Bailey", "Bell", "Ward", "Turner", "Watson", "Morgan", "Cooper", "Richardson",
+                "Cox", "Howard", "Marshall", "Shaw", "Simpson", "Harrison", "Gibson", "Wallace", "Campbell", "Grant"
             ]
         },
         fr: {
             male: [
-                "Gabriel", "Leo", "Raphael", "Louis", "Mael", "Jules", "Adam", "Lucas", "Hugo", "Sacha",
-                "Liam", "Paul", "Ethan", "Nolan", "Timeo", "Aaron", "Gabin", "Enzo", "Victor", "Mathis",
-                "Antoine", "Clement", "Maxime", "Theo", "Romain", "Bastien", "Arthur", "Tiago", "Nael", "Malo",
-                "Eliott", "Marcel", "Noah", "Eden", "Leon", "Gaspard", "Robin", "Charles", "Marius", "Milo",
-                "Martin", "Lyam", "Amir", "Evan", "Simon", "Yanis", "Nino", "Camille", "Nicolas", "Julien",
-                "Pierre", "Thomas", "Benoit", "Vincent", "Jerome", "David", "Olivier", "Laurent", "Patrick", "Michel"
+                "Alexandre", "Sebastien", "Christophe", "Stephane", "Frederic", "Philippe", "Pascal", "Alain", "Jean", "Jacques",
+                "Bernard", "Claude", "Daniel", "Gerard", "Andre", "Rene", "Roger", "Robert", "Henri", "Georges",
+                "Maurice", "Albert", "Raymond", "Lucien", "Yves", "Serge", "Christian", "Franck", "Eric", "Bruno",
+                "Didier", "Fabrice", "Gilles", "Herve", "Joel", "Marc", "Patrice", "Thierry", "Xavier", "Yannick",
+                "Arnaud", "Cedric", "Damien", "Fabien", "Florian", "Guillaume", "Jeremy", "Kevin", "Loic", "Mathieu",
+                "Mickael", "Morgan", "Quentin", "Remi", "Sylvain", "Tristan", "Valentin", "William", "Adrien", "Alexis"
             ],
             female: [
-                "Jade", "Louise", "Ambre", "Alba", "Emma", "Rose", "Alice", "Romy", "Anna", "Lina",
-                "Chloe", "Mia", "Lea", "Ines", "Julia", "Iris", "Giulia", "Agathe", "Lou", "Manon",
-                "Camille", "Sarah", "Eva", "Zoe", "Nina", "Jeanne", "Leonie", "Adele", "Alma", "Charlie",
-                "Louna", "Margaux", "Olivia", "Alix", "Elena", "Romane", "Celia", "Anais", "Oceane", "Pauline",
-                "Laura", "Marine", "Julie", "Marion", "Lucie", "Claire", "Amelie", "Audrey", "Celine", "Elodie"
+                "Marie", "Nathalie", "Isabelle", "Sylvie", "Catherine", "Francoise", "Monique", "Martine", "Nicole", "Christine",
+                "Valerie", "Sandrine", "Veronique", "Corinne", "Dominique", "Patricia", "Brigitte", "Chantal", "Annie", "Danielle",
+                "Jacqueline", "Jeannine", "Madeleine", "Marguerite", "Simone", "Suzanne", "Therese", "Yvette", "Celine", "Delphine",
+                "Emilie", "Estelle", "Fabienne", "Florence", "Geraldine", "Helene", "Karine", "Laetitia", "Laurence", "Magali",
+                "Melanie", "Mireille", "Muriel", "Nadine", "Pascale", "Sabine", "Severine", "Sophie", "Virginie", "Alexia",
+                "Amandine", "Aurelie", "Caroline", "Charlotte", "Clarisse", "Coralie", "Deborah", "Elise", "Fanny", "Manon"
             ],
             last: [
-                "Martin", "Bernard", "Thomas", "Petit", "Robert", "Richard", "Durand", "Dubois", "Moreau", "Laurent",
-                "Simon", "Michel", "Leroy", "Roux", "David", "Morel", "Girard", "Bonnet", "Dupont", "Lambert",
-                "Rousseau", "Vincent", "Muller", "Faure", "Andre", "Mercier", "Blanc", "Guerin", "Boyer", "Garnier",
-                "Francois", "Legrand", "Garcia", "Perrin", "Robin", "Clement", "Morin", "Nicolas", "Henry", "Roussel",
-                "Mathieu", "Gautier", "Masson", "Duval", "Denis", "Dumont", "Marie", "Lemaire", "Noel", "Meyer"
+                "Lefebvre", "Fontaine", "Chevalier", "Roussel", "Marchand", "Barbier", "Arnaud", "Giraud", "Renard", "Schmitt",
+                "Leroux", "Colin", "Vidal", "Caron", "Picard", "Roger", "Fabre", "Aubert", "Lemoine", "Renaud",
+                "Dumas", "Lacroix", "Olivier", "Philippe", "Bourgeois", "Pierre", "Benoit", "Rey", "Leclerc", "Payet",
+                "Rolland", "Leclercq", "Guillaume", "Lecomte", "Lopez", "Jean", "Dupuy", "Guillot", "Hubert", "Berger",
+                "Carpentier", "Sanchez", "Dupuis", "Moulin", "Louis", "Deschamps", "Huet", "Vasseur", "Perez", "Boucher"
             ]
         },
         in: {
             male: [
-                "Aarav", "Vivaan", "Aditya", "Vihaan", "Arjun", "Sai", "Reyansh", "Ayaan", "Krishna", "Ishaan",
-                "Shaurya", "Atharv", "Advik", "Pranav", "Aaryan", "Dhruv", "Kabir", "Ritvik", "Aarush", "Kian",
-                "Darsh", "Veer", "Rohan", "Rahul", "Karan", "Vikram", "Nikhil", "Rishabh", "Yash", "Harsh",
-                "Ayush", "Tushar", "Gaurav", "Ankit", "Manish", "Saurabh", "Shubham", "Deepak", "Pankaj", "Amit",
-                "Sumit", "Vikas", "Rajesh", "Suresh", "Ramesh", "Mahesh", "Dinesh", "Sanjay", "Ajay", "Vijay",
-                "Manoj", "Vinod", "Ashok", "Anil", "Sunil", "Prakash", "Santosh", "Sachin", "Virat", "Rohit"
+                "Siddharth", "Abhishek", "Varun", "Kunal", "Mayank", "Tarun", "Akash", "Naveen", "Prashant", "Hemant",
+                "Alok", "Vivek", "Rakesh", "Mukesh", "Umesh", "Naresh", "Ganesh", "Girish", "Harish", "Satish",
+                "Manish", "Nitin", "Jatin", "Sachin", "Chetan", "Ketan", "Mithun", "Nikhil", "Akhil", "Sahil",
+                "Kapil", "Sunil", "Anil", "Salil", "Mohit", "Rohit", "Sumit", "Amit", "Lalit", "Pulkit",
+                "Mudit", "Udit", "Arpit", "Ankit", "Sanket", "Kamlesh", "Ritesh", "Hitesh", "Mitesh", "Jignesh",
+                "Bhavesh", "Paresh", "Yogesh", "Brijesh", "Rajeev", "Sanjeev", "Parag", "Chirag", "Anurag", "Soham"
             ],
             female: [
-                "Saanvi", "Aanya", "Aadhya", "Ananya", "Pari", "Anika", "Navya", "Diya", "Myra", "Sara",
-                "Ira", "Ahana", "Anvi", "Prisha", "Riya", "Aarohi", "Meera", "Pooja", "Neha", "Shreya",
-                "Kavya", "Nisha", "Tanvi", "Sneha", "Kritika", "Divya", "Aditi", "Tanya", "Ishita", "Priya",
-                "Anjali", "Swati", "Komal", "Payal", "Roshni", "Simran", "Muskan", "Khushi", "Palak", "Mansi",
-                "Nikita", "Shruti", "Bhavna", "Garima", "Sakshi", "Shivani", "Sonali", "Rupali", "Deepika", "Alia"
+                "Aishwarya", "Kareena", "Katrina", "Priyanka", "Anushka", "Shraddha", "Kriti", "Kiara", "Tara", "Janhvi",
+                "Sara", "Bhumi", "Taapsee", "Kangana", "Vidya", "Rani", "Kajol", "Madhuri", "Juhi", "Karisma",
+                "Raveena", "Shilpa", "Preity", "Bipasha", "Lara", "Dia", "Sushmita", "Tabu", "Konkona", "Kalki",
+                "Radhika", "Richa", "Huma", "Swara", "Yami", "Ileana", "Tamannaah", "Samantha", "Rashmika", "Nayanthara",
+                "Trisha", "Anupama", "Keerthy", "Pallavi", "Mrunal", "Sanya", "Fatima", "Zaira", "Mithila", "Prajakta",
+                "Niharika", "Aparna", "Gayatri", "Lakshmi", "Saraswati", "Parvati", "Durga", "Nandini", "Vaishnavi", "Ankita"
             ],
             last: [
-                "Sharma", "Verma", "Gupta", "Bhatia", "Saxena", "Kapoor", "Singh", "Patel", "Reddy", "Nair",
-                "Iyer", "Joshi", "Mehta", "Shah", "Agarwal", "Mishra", "Pandey", "Tiwari", "Chauhan", "Rathore",
-                "Yadav", "Sinha", "Dubey", "Sen", "Bose", "Das", "Roy", "Ghosh", "Datta", "Mitra",
-                "Naidu", "Rao", "Gowda", "Hegde", "Shetty", "Menon", "Pillai", "Kurup", "Gill", "Dhillon",
-                "Sidhu", "Sandhu", "Grewal", "Bajwa", "Cheema", "Brar", "Chawla", "kumar", "verma", "rana"
+                "Kulkarni", "Deshmukh", "Patil", "Jadhav", "Shinde", "Pawar", "Chavan", "More", "Gaikwad", "Kadam",
+                "Gokhale", "Joshi", "Apte", "Tilak", "Ranade", "Phadke", "Chitale", "Kher", "Deshpande", "Bhave",
+                "Rane", "Sawant", "Parab", "Naik", "Kamat", "Pai", "Shenoy", "Prabhu", "Bhat", "Kini",
+                "Mallya", "Holla", "Acharya", "Upadhyay", "Trivedi", "Dwivedi", "Dubey", "Tiwari", "Tripathi", "Shukla",
+                "Bajpai", "Awasthi", "Dixit", "Pathak", "Vajpayee", "Malviya", "Choudhary", "Bishnoi", "Rathore", "Solanki"
             ]
         },
         cn: {
             male: [
-                "Wei", "Hao", "Yi", "Yu", "Jie", "Bo", "Feng", "Lei", "Yang", "Jian",
-                "Ming", "Jun", "Tao", "Peng", "Xiang", "Chao", "Xuan", "Chen", "Liang", "Zhi",
-                "Kai", "Long", "Rui", "Gang", "Bin", "Heng", "Kun", "Sen", "Zhen", "Hong",
-                "Zihan", "Yuxuan", "Haoran", "Zixuan", "Yichen", "Haoyu", "Zimo", "Yinuo", "Yuhang", "Zihao",
-                "Junjie", "Ziang", "Jiahao", "Tianyu", "Zeyu", "Mingze", "Wenbo", "Yubo", "Zhihao", "Junhao"
+                "Haoran", "Zihan", "Yuxuan", "Zixuan", "Yichen", "Haoyu", "Zimo", "Yinuo", "Yuhang", "Zihao",
+                "Junjie", "Ziang", "Jiahao", "Tianyu", "Zeyu", "Mingze", "Wenbo", "Yubo", "Zhihao", "Junhao",
+                "Ruize", "Zixiang", "Yuchen", "Haoxuan", "Ziming", "Yifan", "Zirui", "Jiarui", "Haoming", "Ziteng",
+                "Yize", "Zixiao", "Junxi", "Haotian", "Ziyuan", "Yuhong", "Zixun", "Jianing", "Haolin", "Zhiyuan",
+                "Donghai", "Guowei", "Hongwei", "Jianguo", "Jianhua", "Jianjun", "Jianming", "Jianping", "Jianwei", "Jinfeng"
             ],
             female: [
-                "Fang", "Na", "Min", "Jing", "Li", "Qiang", "Yan", "Juan", "Xia", "Xiu",
-                "Ling", "Ying", "Hui", "Mei", "Lan", "Qian", "Xin", "Yun", "Ting", "Yue",
-                "Shan", "Dan", "Rong", "Xue", "Lin", "Ping", "Hong", "Shu", "Wen", "Zhen",
                 "Yinuo", "Yuxuan", "Zihan", "Yutong", "Xinyi", "Zixuan", "Kexin", "Yuhan", "Shihan", "Mengyao",
-                "Chenxi", "Zitong", "Yuxi", "Xiyan", "Ruoxi", "Yuning", "Jiaqi", "Yuqi", "Siqi", "Ziqi"
+                "Chenxi", "Zitong", "Yuxi", "Xiyan", "Ruoxi", "Yuning", "Jiaqi", "Yuqi", "Siqi", "Ziqi",
+                "Anqi", "Mengqi", "Jiaxin", "Yuxin", "Xinyan", "Xinyu", "Zixin", "Hanxue", "Yingying", "Tingting",
+                "Jingjing", "Fangfang", "Yuanyuan", "Huanhuan", "Lele", "Beibei", "Nini", "Dandan", "Shanshan", "Meimei",
+                "Lili", "Xiaomei", "Xiaohong", "Xiaoyan", "Xiaoli", "Xiaojing", "Xiaomin", "Xiaolan", "Xiaoping", "Xiaoyu"
             ],
             last: [
-                "Wang", "Li", "Zhang", "Liu", "Chen", "Yang", "Huang", "Zhao", "Wu", "Zhou",
-                "Xu", "Sun", "Ma", "Zhu", "Hu", "Guo", "He", "Gao", "Lin", "Luo",
-                "Zheng", "Liang", "Xie", "Song", "Tang", "Han", "Feng", "Deng", "Cao", "Peng",
-                "Zeng", "Xiao", "Tian", "Dong", "Yuan", "Pan", "Yu", "Jiang", "Cai", "Du",
-                "Ye", "Cheng", "Su", "Wei", "Lv", "Ding", "Ren", "Shen", "Yao", "Lu"
+                "Qian", "Feng", "Chu", "Wei", "Jiang", "Shen", "Han", "Yang", "Zhu", "Qin",
+                "You", "Xu", "He", "Lu", "Shi", "Zhang", "Kong", "Cao", "Yan", "Hua",
+                "Jin", "Tao", "Qi", "Xie", "Zou", "Yu", "Bai", "Shui", "Dou", "Yun",
+                "Su", "Pan", "Ge", "Xi", "Fan", "Peng", "Lang", "Chang", "Ma", "Miao",
+                "Fang", "Ren", "Yuan", "Liu", "Bao", "Tang", "Song", "Zheng", "Liang", "Deng"
             ]
         }
     };
 
-    const MAX_USERNAME_LEN = 17; // Matches length of "jihad_hasan_01255" (17 chars max)
+    const MAX_USERNAME_LEN = 20; // Fits format like "ashik_adnan_er_31" (17 chars) cleanly
 
     function capitalizeClean(str) {
         const clean = (str || '').replace(/[^a-zA-Z]/g, '');
-        if (!clean) return "Alex";
+        if (!clean) return "Ashik";
         return clean.charAt(0).toUpperCase() + clean.slice(1).toLowerCase();
     }
 
-    // Builds username from exact first & last name + 2-digit random number, capped at 17 chars max
+    function randomTwoLetters() {
+        const letters = 'abcdefghijklmnopqrstuvwxyz';
+        return letters[Math.floor(Math.random() * 26)] + letters[Math.floor(Math.random() * 26)];
+    }
+
+    // Builds username in format: firstname_lastname_xx_00 (e.g., ashik_adnan_er_31)
     function buildBoundedUsername(firstName, lastName) {
         const fClean = firstName.toLowerCase().replace(/[^a-z0-9]/g, '');
         const lClean = lastName.toLowerCase().replace(/[^a-z0-9]/g, '');
+        const rand2Letters = randomTwoLetters();
         const rand2Digit = Math.floor(10 + Math.random() * 90); // Always 2 digits (10-99)
-        const suffix = `_${rand2Digit}`; // 3 chars (e.g. "_48")
+        const suffix = `_${rand2Letters}_${rand2Digit}`; // 6 chars (e.g. "_er_31")
         
         let base = lClean ? `${fClean}_${lClean}` : fClean;
         const maxBaseLength = MAX_USERNAME_LEN - suffix.length; // 14 chars max for name part
@@ -572,16 +576,16 @@
         return `${base}${suffix}`;
     }
 
-    // Picks a random Full Name & matching bounded Username (ensuring First+Last fits cleanly)
+    // Picks a random Full Name & matching username (firstname_lastname_xx_00)
     function getRandomIdentity(country, gender) {
         const pool = seedPools[country] || seedPools.bd;
         const firstPool = pool[gender] || pool.male;
         const lastPool = pool.last;
 
-        let f = "Jihad";
-        let l = "Hasan";
+        let f = "Ashik";
+        let l = "Adnan";
 
-        for (let attempt = 0; attempt < 25; attempt++) {
+        for (let attempt = 0; attempt < 30; attempt++) {
             const candidateF = capitalizeClean(firstPool[Math.floor(Math.random() * firstPool.length)]);
             const candidateL = capitalizeClean(lastPool[Math.floor(Math.random() * lastPool.length)]);
             if ((candidateF.length + 1 + candidateL.length) <= 14) {
@@ -966,10 +970,11 @@
     }
 
     function showMainMenu() {
+        const escapedPass = vaultPassword.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
         renderView(`
             <div class="data-card">
                 <h3 style="font-size: 14px; margin-bottom: 10px;">Vault Configuration</h3>
-                <input type="text" class="input-box" placeholder="Set global password here..." value="${vaultPassword}" oninput="saveVaultPassword(this.value)">
+                <input type="text" class="input-box" placeholder="Set global password here..." value="${escapedPass}" oninput="saveVaultPassword(this.value)">
                 <div style="display: flex; justify-content: flex-start; align-items: center; margin-top: 12px; padding: 0 4px;">
                     <a href="javascript:void(0)" style="color: var(--primary); font-size: 11px; font-weight: 700; text-decoration: none; letter-spacing: 0.5px;">Contact Developer (JIH4D)</a>
                 </div>
@@ -986,10 +991,10 @@
 
     function showCustomNameView() {
         renderView(`
-            <p class="desc">Enter a custom name to generate matching random 2-digit usernames.</p>
+            <p class="desc">Enter a custom name to generate matching usernames (e.g., ashik_adnan_er_31).</p>
             
             <div class="data-card">
-                <input type="text" id="customNameInput" class="input-box" placeholder="Enter Custom Name (e.g., Jihad Hasan)">
+                <input type="text" id="customNameInput" class="input-box" placeholder="Enter Custom Name (e.g., Ashik Adnan)">
                 <button class="btn btn-primary" style="margin-top: 10px;" onclick="generateCustomIdentity()">Generate Username</button>
             </div>
 
